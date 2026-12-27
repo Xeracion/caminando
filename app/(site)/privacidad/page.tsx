@@ -13,6 +13,8 @@ export const metadata: Metadata = {
 export default function PrivacidadPage() {
   // The newsletter is described only while the form is really there.
   const describesNewsletter = isNewsletterEnabled || showsLegalDraft;
+  // Add `isStatsEnabled ||` when lib/stats is merged, so this appears once visits are really counted.
+  const describesStats = showsLegalDraft;
 
   return (
     <LegalPage
@@ -32,6 +34,24 @@ export default function PrivacidadPage() {
         abusos. No los usamos para averiguar quién eres.
       </p>
       <p>Base legal: nuestro interés legítimo en ofrecer una web que funcione y sea segura.</p>
+
+      {describesStats ? (
+        <>
+          <h3>Al contar las visitas</h3>
+          <p>
+            Contamos cuántas veces se visita cada página, desde qué web o red social se llega, desde qué país y si es con
+            móvil u ordenador. También sumamos los filtros que se eligen al buscar, las becas que se guardan y los clics
+            hacia las webs oficiales. No registramos lo que escribes en el buscador.
+          </p>
+          <p>
+            Solo guardamos totales por día, que no permiten saber qué hizo cada persona. Para obtenerlos, el servidor
+            deduce el país a partir de la dirección IP y lee el tipo de dispositivo que indica tu navegador. Usa esos
+            datos en el momento y no los guarda en las estadísticas. Los totales se conservan sin un plazo fijo, y solo
+            los ve el equipo de Caminando.lat.
+          </p>
+          <p>Base legal: nuestro interés legítimo en saber qué contenidos son útiles y mejorar la web.</p>
+        </>
+      ) : null}
 
       <h3>Al guardar becas</h3>
       <p>
@@ -67,6 +87,9 @@ export default function PrivacidadPage() {
       <p>
         Caminando.lat no usa cookies de publicidad ni de seguimiento, y por eso no te muestra un aviso para aceptarlas.
         Solo utiliza el almacenamiento de tu navegador para recordar las becas que decides guardar.
+        {describesStats
+          ? " Las visitas se cuentan sin cookies. La única que existe es técnica y mantiene abierta la sesión de quien administra la web."
+          : null}
       </p>
 
       <h2>Quién más recibe datos</h2>
@@ -76,6 +99,12 @@ export default function PrivacidadPage() {
           Vercel Inc. (Estados Unidos), que aloja la web.{" "}
           <a href="https://vercel.com/legal/privacy-notice">Su política de privacidad</a>.
         </li>
+        {describesStats ? (
+          <li>
+            Upstash, Inc. (Estados Unidos), que almacena los totales de visitas.{" "}
+            <a href="https://upstash.com/trust/privacy">Su política de privacidad</a>.
+          </li>
+        ) : null}
         {describesNewsletter ? (
           <li>
             Kit Inc. (Estados Unidos), que gestiona el boletín. <a href="https://kit.com/privacy">Su política de privacidad</a>.

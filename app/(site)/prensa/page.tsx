@@ -45,7 +45,7 @@ export default async function PrensaPage() {
         <div className="mt-12 grid grid-cols-2 gap-6 border-y border-line py-10 sm:grid-cols-4">
           {facts.map((f) => (
             <div key={f.label} data-reveal>
-              <p className="font-data text-2xl font-semibold text-navy-light">{f.value}</p>
+              <p className="font-data text-2xl font-semibold text-wine">{f.value}</p>
               <p className="mt-1 text-xs text-ink-muted">{f.label}</p>
             </div>
           ))}
@@ -56,8 +56,7 @@ export default async function PrensaPage() {
             <h2 className="text-xl font-semibold">Logotipo</h2>
             <p className="mt-2 text-sm text-ink-muted">
               El kit de logotipos descargables está en preparación. Mientras tanto, el wordmark oficial es{" "}
-              <Wordmark className="text-base align-middle" /> — azul marino con &quot;.lat&quot; en naranja sobre
-              blanco, o blanco con &quot;.lat&quot; en naranja sobre azul marino. Escribe a prensa para recibir los
+              <Wordmark className="text-base align-middle" />, en burgundy sobre blanco o en blanco sobre burgundy. Escribe a prensa para recibir los
               archivos directamente.
             </p>
           </div>
@@ -66,7 +65,7 @@ export default async function PrensaPage() {
             <p className="mt-2 text-sm text-ink-muted">Para entrevistas, datos o comentarios de fuente.</p>
             <a
               href="mailto:prensa@caminando.lat"
-              className="mt-3 inline-block font-data text-sm font-semibold text-navy-light hover:underline"
+              className="mt-3 inline-block font-data text-sm font-semibold text-wine hover:underline"
             >
               prensa@caminando.lat
             </a>

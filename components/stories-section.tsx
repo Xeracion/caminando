@@ -6,24 +6,27 @@ export async function StoriesSection() {
   const stories = await getStories();
   const [first, ...rest] = stories;
 
-  return (
-    <section className="mx-auto max-w-6xl px-6 py-20">
-      <div data-reveal className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="font-body text-xs font-bold uppercase tracking-[0.14em] text-navy-light">Reportajes</p>
-          <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Historias reales</h2>
-        </div>
-        <Link href="/historias" className="text-sm font-semibold text-navy-light hover:underline">
-          Ver todas →
-        </Link>
-      </div>
+  if (!first) return null;
 
-      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2">
-        <StoryCard story={first} large />
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-1">
-          {rest.slice(0, 2).map((s) => (
-            <StoryCard key={s.slug} story={s} />
-          ))}
+  return (
+    <section className="border-t border-line">
+      <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+        <div className="flex flex-wrap items-end justify-between gap-4 pb-10">
+          <h2 className="text-4xl font-medium tracking-[-0.01em] sm:text-5xl">Historias de quienes ya se fueron</h2>
+          <Link href="/historias" className="font-semibold text-wine underline underline-offset-4">
+            Ver todas
+          </Link>
+        </div>
+
+        <div className={rest.length > 0 ? "grid gap-12 lg:grid-cols-[1.6fr_1fr]" : ""}>
+          <StoryCard story={first} large />
+          {rest.length > 0 ? (
+            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-1">
+              {rest.slice(0, 2).map((s) => (
+                <StoryCard key={s.slug} story={s} />
+              ))}
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

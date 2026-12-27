@@ -8,108 +8,157 @@ import { getAccessibleExternalLinkProps } from "@/lib/a11y";
 
 export const metadata: Metadata = {
   title: "Sobre Pam Guerrero",
-  description: "Quién fundó Caminando.lat y por qué — la historia detrás de la plataforma.",
+  description: "Pam Guerrero, doctora en Turismo, ganó cinco becas y fundó Caminando.lat. Su trayectoria y cómo se verifica cada convocatoria.",
   alternates: { canonical: "/sobre-pam" },
 };
 
-const DEFAULT_TIMELINE = [
+/** Her own account (2026-12-27), completed with her CV and the Universitat de Girona's thesis list. */
+const SCHOLARSHIPS = [
+  { place: "Ecuador", text: "Pregrado: Ingeniería en Dirección y Administración de Empresas Turísticas y Hoteleras, UNIANDES." },
+  { place: "España", text: "Máster en Turismo Cultural, mención en Patrimonio, Universidad de Girona." },
+  { place: "China", text: "Formación en gestión de destinos turísticos, con beca del Gobierno de China." },
+  { place: "Malta", text: "Estudios de inglés." },
+  { place: "Unión Europea", text: "La más reciente." },
+];
+
+const THESIS_URL = "https://www.udg.edu/es/ed/Tesis-doctorals/llista-de-tesis/codi/350130913";
+
+const METHOD = [
   {
-    year: "Antes",
-    text: "Pam construye su propio camino fuera de Latinoamérica, sin mapa y sin la persona que hoy pregunta \"¿cómo le hiciste?\".",
+    title: "Partimos de la fuente",
+    text: "Cada ficha enlaza la página de la universidad, el gobierno o la entidad de donde salen los datos.",
   },
   {
-    year: "El problema",
-    text: "La misma pregunta, una y otra vez, de gente con talento que no sabía por dónde empezar a buscar.",
+    title: "Decimos lo que no sabemos",
+    text: "Si una convocatoria no publica una fecha o una nacionalidad, la ficha lo indica en lugar de suponerlo.",
   },
   {
-    year: "Caminando.lat",
-    text: "Lo que antes eran respuestas privadas se convierte en una plataforma pública: becas reales, procesos de visa, lo que nadie cuenta.",
+    title: "Fechamos la revisión",
+    text: "La última verificación aparece en la ficha cuando existe, para que sepas si conviene comprobarla de nuevo.",
   },
 ];
 
 export default async function SobrePamPage() {
   const settings = await getSiteSettings();
-  const timeline = settings.timeline && settings.timeline.length > 0 ? settings.timeline : DEFAULT_TIMELINE;
 
   return (
     <main>
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-6 py-16 lg:grid-cols-[0.85fr_1fr] lg:items-start lg:py-24">
-        <EditorialPhoto
-          src={settings.founderImageUrl}
-          alt={settings.founderImageAlt ?? "Pam Guerrero"}
-          dataAttribute={settings.founderImageDataAttribute}
-          tone="warm"
-          className="aspect-[4/5]"
-        />
-
-        <div>
-          <p className="font-body text-xs font-bold uppercase tracking-[0.14em] text-navy-light">
-            {settings.aboutPageEyebrow || "La fundadora"}
-          </p>
-          <h1 className="mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl">
-            {settings.aboutPageTitle || "Sobre Pam Guerrero"}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ProfilePage",
+            mainEntity: {
+              "@type": "Person",
+              name: "Pam Guerrero",
+              jobTitle: "Fundadora de Caminando.lat",
+              description: "Doctora en Turismo por la Universidad de Girona y ganadora de cinco becas",
+              alumniOf: ["Universidad de Girona", "Universidad Regional Autónoma de los Andes (UNIANDES)"],
+              knowsAbout: ["Becas internacionales", "Turismo", "Migración"],
+              image: settings.founderImageUrl,
+              sameAs: [PAM_GUERRERO_WEBSITE, PAM_GUERRERO_INSTAGRAM],
+            },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
+      <div
+        className={`mx-auto grid max-w-6xl gap-12 px-6 py-14 lg:py-20 ${settings.founderImageUrl ? "lg:grid-cols-[1fr_0.75fr]" : ""}`}
+      >
+        <div className="lg:self-end">
+          {settings.aboutPageEyebrow ? <p className="mb-3 text-ink-muted">{settings.aboutPageEyebrow}</p> : null}
+          <h1 className="text-[2.6rem] font-medium leading-[1.05] tracking-[-0.015em] text-wine sm:text-6xl">
+            {settings.aboutPageTitle || "Pam Guerrero ganó cinco becas. Ahora te ayuda con la tuya."}
           </h1>
-          <p className="mt-6 text-lg leading-relaxed text-ink-muted">
-            {settings.aboutPageIntro || (
-              <>
-                Pam Guerrero construyó su propio camino fuera de Latinoamérica y descubrió, en el proceso, que la
-                información que más importa casi nunca está donde uno la busca primero. Caminando.lat existe para
-                cerrar esa distancia: convertir años de aprender a las malas en un lugar donde ese primer paso no
-                dependa de conocer a la persona correcta.
-              </>
-            )}
+          <p className="mt-6 text-xl leading-relaxed">
+            {settings.aboutPageIntro ||
+              "Buscó becas, las ganó y estudió con ellas en Ecuador, España, China y Malta. Hoy es doctora en Turismo por la Universidad de Girona y dirige Caminando.lat para que encontrar una beca no dependa de conocer a la persona correcta."}
           </p>
-          <p className="mt-4 text-ink-muted">
+          <p className="mt-4 text-lg text-ink-muted">
             {settings.aboutPageMission ||
               "La misión es simple: que ningún latinoamericano con talento se quede sin intentarlo por no saber que la oportunidad ya existía."}
           </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link
-              href="/prensa"
-              className="inline-flex rounded-lg bg-sun px-5 py-2.5 font-body text-sm font-bold text-navy-deep"
-            >
-              {settings.aboutPageCtaLabel || "Kit de prensa"}
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Link href="/becas" className="bg-wine px-7 py-4 font-semibold text-paper hover:bg-wine-deep">
+              {settings.aboutPageCtaLabel || "Buscar becas"}
             </Link>
             <a
               href={PAM_GUERRERO_WEBSITE}
               {...getAccessibleExternalLinkProps("Ir a PamGuerrero.com")}
-              className="text-sm font-semibold text-navy-light hover:underline"
+              className="font-semibold text-wine underline underline-offset-4"
             >
               PamGuerrero.com
             </a>
             <a
               href={PAM_GUERRERO_INSTAGRAM}
               {...getAccessibleExternalLinkProps("Instagram de Pam Guerrero")}
-              className="text-ink-muted transition-colors hover:text-navy-light"
+              className="p-2 text-ink-muted hover:text-wine"
             >
               <InstagramIcon />
             </a>
           </div>
         </div>
+        <EditorialPhoto
+          src={settings.founderImageUrl}
+          alt={settings.founderImageAlt ?? "Pam Guerrero"}
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          className="aspect-[4/5]"
+          priority
+        />
       </div>
 
-      <div className="border-t border-line bg-surface-2/60 py-16">
-        <div className="mx-auto max-w-3xl px-6">
-          <p className="font-body text-xs font-bold uppercase tracking-[0.14em] text-navy-light">El camino</p>
-          <div className="mt-6 space-y-8">
-            {timeline.map((t) => (
-              <div key={t.year} data-reveal className="flex gap-6">
-                <span className="w-24 shrink-0 font-data text-sm text-ink-muted">{t.year}</span>
-                <p className="text-ink">{t.text}</p>
+      <section className="on-wine bg-wine text-paper">
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 lg:grid-cols-[1fr_1.6fr]">
+          <h2 className="text-4xl font-medium tracking-[-0.01em] sm:text-5xl">Cinco becas</h2>
+          <ol>
+            {SCHOLARSHIPS.map((b) => (
+              <li key={b.place} className="grid gap-x-8 gap-y-1 border-t border-paper/25 py-6 sm:grid-cols-[12rem_1fr] sm:items-baseline">
+                <span className="font-display text-2xl">{b.place}</span>
+                <span className="text-lg text-paper/85">{b.text}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-12 px-6 py-20 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+        <EditorialPhoto
+          src="/images/pam-guerrero-youth-in-action.jpg"
+          alt="Pam Guerrero habla ante el público en el encuentro Youth in Action"
+          sizes="(min-width: 1024px) 55vw, 100vw"
+          className="aspect-[16/9]"
+        />
+        <div>
+          <h2 className="text-4xl font-medium tracking-[-0.01em]">De la universidad a esta web</h2>
+          <p className="mt-5 text-lg">
+            Se doctoró en 2024 con una{" "}
+            <a
+              href={THESIS_URL}
+              {...getAccessibleExternalLinkProps("Lista de tesis de la Universidad de Girona")}
+              className="text-wine underline underline-offset-4"
+            >
+              tesis sobre la gobernanza de los destinos turísticos emergentes
+            </a>
+            . Antes fue docente en la Universidad Técnica del Norte, la Universidad Politécnica Estatal del Carchi y la
+            Universidad Estatal Amazónica, en Ecuador, y ponente en congresos de turismo.
+          </p>
+          <p className="mt-4 text-lg text-ink-muted">Ha recorrido más de 30 países y vive en España.</p>
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 lg:grid-cols-[1fr_1.6fr]">
+          <h2 className="text-4xl font-medium tracking-[-0.01em]">Cómo trabajamos cada beca</h2>
+          <dl>
+            {METHOD.map((m) => (
+              <div key={m.title} className="border-t border-line py-6">
+                <dt className="font-display text-2xl">{m.title}</dt>
+                <dd className="mt-2 text-lg text-ink-muted">{m.text}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
-      </div>
-
-      <div data-reveal className="mx-auto max-w-3xl px-6 py-16 text-center">
-        <p className="font-body text-xs font-bold uppercase tracking-[0.14em] text-navy-light">Menciones en medios</p>
-        <p className="mx-auto mt-4 max-w-md text-ink-muted">
-          {settings.mentionsEmptyText ||
-            "Todavía no tenemos menciones que mostrar aquí — esta sección se llenará a medida que medios e instituciones citen a Caminando.lat. Si eres periodista, el kit de prensa está siempre disponible."}
-        </p>
-      </div>
+      </section>
     </main>
   );
 }

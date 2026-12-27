@@ -4,6 +4,7 @@ import { OpportunitiesExplorer } from "@/components/opportunities-explorer";
 import { getOpportunities } from "@/lib/data/opportunities";
 import { getCountries } from "@/lib/data/countries";
 import { getSiteSettings } from "@/lib/data/site-settings";
+import { filtersToQuery, parseFilters, type RawSearchParams } from "@/lib/search";
 
 export const metadata: Metadata = {
   title: "Trabajo en el extranjero para latinoamericanos",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/trabajo" },
 };
 
-type SearchParams = Promise<{ pais?: string }>;
+type SearchParams = Promise<RawSearchParams>;
 
 export default async function TrabajoPage({ searchParams }: { searchParams: SearchParams }) {
   const [params, opportunities, countries, settings] = await Promise.all([
@@ -33,12 +34,12 @@ export default async function TrabajoPage({ searchParams }: { searchParams: Sear
         }
       />
 
-      <div className="mx-auto max-w-6xl px-6 py-14">
+      <div className="mx-auto max-w-6xl px-6 pb-24 pt-4">
         <OpportunitiesExplorer
+          key={filtersToQuery(parseFilters(params))}
           opportunities={opportunities}
           countries={countries}
           lockedCategory="trabajo"
-          initialCountry={params.pais}
         />
       </div>
     </main>

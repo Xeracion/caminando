@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
-import { OpportunityCard } from "@/components/opportunity-card";
+import { OpportunityRow } from "@/components/opportunity-row";
 import { getOpportunities } from "@/lib/data/opportunities";
 import { getCountries, getCountry } from "@/lib/data/countries";
 import { getSiteSettings } from "@/lib/data/site-settings";
@@ -45,19 +45,19 @@ export default async function MigracionPage({ searchParams }: { searchParams: Se
         {country ? (
           <p className="mb-10 text-sm text-ink-muted">
             Mostrando rutas para <span className="font-semibold text-ink">{country.name}</span>.{" "}
-            <Link href="/migracion" className="text-navy-light hover:underline">
+            <Link href="/migracion" className="text-wine hover:underline">
               Ver todas
             </Link>
           </p>
         ) : null}
 
         {guides.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-line-strong p-10 text-center">
-            <p className="text-lg font-semibold">Todavía no tenemos una guía de migración para {country?.name}.</p>
+          <div className="rounded-sm border border-dashed border-line-strong p-10 text-center">
+            <p className="text-lg font-semibold">Todavía no tenemos guías de migración{country ? ` para ${country.name}` : ""}.</p>
             <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
-              Publicamos guías nuevas cada semana.{" "}
-              <Link href="/migracion" className="text-navy-light hover:underline">
-                Explora las rutas disponibles
+              Mientras tanto, una beca puede ser el primer paso.{" "}
+              <Link href="/becas" className="text-wine underline underline-offset-4">
+                Busca la tuya
               </Link>
               .
             </p>
@@ -69,14 +69,14 @@ export default async function MigracionPage({ searchParams }: { searchParams: Se
 
             return (
               <section key={route} className="border-b border-line py-12 first:pt-0 last:border-b-0">
-                <p data-reveal className="font-body text-xs font-bold uppercase tracking-[0.12em] text-navy-light">
+                <p data-reveal className="text-sm text-ink-muted">
                   {ROUTE_LABEL[route]}
                 </p>
                 <p className="mt-2 max-w-xl text-sm text-ink-muted">{ROUTE_DESCRIPTION[route]}</p>
 
-                <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-6">
                   {routeGuides.map((g) => (
-                    <OpportunityCard key={g.slug} opportunity={g} country={countryBySlug.get(g.countrySlug)} />
+                    <OpportunityRow key={g.slug} opportunity={g} country={countryBySlug.get(g.countrySlug)} />
                   ))}
                 </div>
               </section>

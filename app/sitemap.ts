@@ -1,12 +1,19 @@
 import type { MetadataRoute } from "next";
 import { getCountries } from "@/lib/data/countries";
 import { getStories } from "@/lib/data/stories";
+import { getGuides } from "@/lib/data/guides";
+import { NATIONALITIES, nationalityPath } from "@/lib/nationalities";
 import { getOpportunities } from "@/lib/data/opportunities";
 
 const SITE_URL = "https://caminando.lat";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [countries, stories, opportunities] = await Promise.all([getCountries(), getStories(), getOpportunities()]);
+  const [countries, stories, opportunities, guides] = await Promise.all([
+    getCountries(),
+    getStories(),
+    getOpportunities(),
+    getGuides(),
+  ]);
 
   const staticRoutes = [
     "",
@@ -14,6 +21,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/becas",
     "/trabajo",
     "/migracion",
+    "/guias",
+    "/recursos",
     "/historias",
     "/sobre-pam",
     "/prensa",
@@ -42,5 +51,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...countryRoutes, ...storyRoutes, ...opportunityRoutes];
+  const nationalityRoutes = NATIONALITIES.map((n) => ({
+    url: `${SITE_URL}${nationalityPath(n.name)}`,
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  }));
+
+  const guideRoutes = guides.map((g) => ({
+    url: `${SITE_URL}/guias/${g.slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...nationalityRoutes, ...guideRoutes, ...countryRoutes, ...storyRoutes, ...opportunityRoutes];
 }

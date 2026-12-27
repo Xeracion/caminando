@@ -48,10 +48,10 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
       />
 
       <div className="mx-auto max-w-3xl px-6 pb-6 pt-16">
-        <Link href="/historias" className="text-sm font-semibold text-navy-light hover:underline">
+        <Link href="/historias" className="text-sm font-semibold text-wine hover:underline">
           ← Todas las historias
         </Link>
-        <p className="mt-6 font-body text-xs font-bold uppercase tracking-[0.14em] text-navy-light">
+        <p className="mt-6 text-sm text-ink-muted">
           {story.theme} · {destination} · {story.readingMinutes} min de lectura
         </p>
         <h1 className="mt-3 text-3xl font-semibold leading-[1.1] sm:text-5xl">{story.headline}</h1>
@@ -62,8 +62,6 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
         <EditorialPhoto
           src={story.imageUrl}
           alt={story.imageAlt ?? destination}
-          dataAttribute={story.imageDataAttribute}
-          tone="warm"
           className="aspect-[16/9]"
         />
       </div>
@@ -74,7 +72,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
             <PortableText value={story.body} />
           </div>
         ) : (
-          <p className="rounded-2xl border border-dashed border-line-strong p-8 text-center text-sm text-ink-muted">
+          <p className="rounded-sm border border-dashed border-line-strong p-8 text-center text-sm text-ink-muted">
             El reportaje completo está en preparación — por ahora, el resumen de arriba es todo lo que tenemos
             publicado de esta historia.
           </p>

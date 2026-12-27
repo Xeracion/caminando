@@ -1,15 +1,64 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { toPlainText } from "@portabletext/react";
-import { LifecycleChip, APPLY_LABEL } from "@/components/opportunity-card";
+import { APPLY_LABEL, OpportunityRow, StatusLabel } from "@/components/opportunity-row";
+import { PamNote } from "@/components/pam-note";
+import { SaveButton } from "@/components/save-button";
 import { RichSummary } from "@/components/rich-summary";
 import { getOpportunities, getOpportunity } from "@/lib/data/opportunities";
-import { getCountry } from "@/lib/data/countries";
+import { getCountries, getCountry } from "@/lib/data/countries";
 import { findSimilarActive, isActiveOrClosing } from "@/lib/lifecycle";
 import { formatClosingDate } from "@/lib/dates";
 import { getAccessibleExternalLinkProps } from "@/lib/a11y";
-import { CATEGORY_HUB_PATH, CATEGORY_LABEL, ROUTE_LABEL, ROUTE_DESCRIPTION } from "@/lib/types";
+import { nationalityName } from "@/lib/nationalities";
+import {
+  AREA_LABEL,
+  CATEGORY_HUB_PATH,
+  CATEGORY_LABEL,
+  FUNDING_LABEL,
+  LEVEL_LABEL,
+  ROUTE_DESCRIPTION,
+  ROUTE_LABEL,
+  type Opportunity,
+  type OpportunityCategory,
+} from "@/lib/types";
+
+export const revalidate = 3600;
+
+const HUB_NAME: Record<OpportunityCategory, string> = { beca: "Todas las becas", trabajo: "Trabajo", migracion: "Migración" };
+
+function whoCanApply(o: Opportunity): string | undefined {
+  if (o.openToLatam) return "Toda Latinoamérica";
+  return o.nationalities?.map(nationalityName).join(", ") || undefined;
+}
+
+function Fact({ label, children }: { label: string; children: ReactNode }) {
+  if (!children) return null;
+  return (
+    <div className="border-t border-line py-3.5">
+      <dt className="text-sm text-ink-muted">{label}</dt>
+      <dd className="mt-0.5">{children}</dd>
+    </div>
+  );
+}
+
+function ListSection({ title, items }: { title: string; items?: string[] }) {
+  if (!items?.length) return null;
+  return (
+    <section className="mt-12">
+      <h2 className="text-3xl font-medium">{title}</h2>
+      <ul className="mt-4">
+        {items.map((item) => (
+          <li key={item} className="border-t border-line py-3.5 text-lg leading-relaxed">
+            {item}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export async function generateStaticParams() {
   const opportunities = await getOpportunities();
@@ -31,13 +80,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function OpportunityPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [opportunity, opportunities] = await Promise.all([getOpportunity(slug), getOpportunities()]);
-  if (!opportunity) notFound();
+  const [o, opportunities, countries] = await Promise.all([getOpportunity(slug), getOpportunities(), getCountries()]);
+  if (!o) notFound();
 
-  const country = await getCountry(opportunity.countrySlug);
-  const closed = !isActiveOrClosing(opportunity);
-  const similar = closed ? findSimilarActive(opportunity, opportunities) : [];
-  const hubPath = CATEGORY_HUB_PATH[opportunity.category];
+  const country = countries.find((c) => c.slug === o.countrySlug);
+  const closed = !isActiveOrClosing(o);
+  const similar = findSimilarActive(o, opportunities);
+  const hubPath = CATEGORY_HUB_PATH[o.category];
+  const applyUrl = o.applicationUrl ?? o.officialUrl;
 
   return (
     <main>
@@ -47,111 +97,135 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Article",
-            headline: opportunity.title,
-            description: toPlainText(opportunity.summary),
-            articleSection: CATEGORY_LABEL[opportunity.category],
-          }),
+            headline: o.title,
+            description: toPlainText(o.summary),
+            articleSection: CATEGORY_LABEL[o.category],
+          }).replace(/</g, "\\u003c"),
         }}
       />
 
-      <div className="mx-auto max-w-3xl px-6 pb-6 pt-16">
-        <Link href={hubPath} className="text-sm font-semibold text-navy-light hover:underline">
-          ← {CATEGORY_LABEL[opportunity.category]}
+      <div className="mx-auto max-w-6xl px-6 pb-24 pt-10 sm:pt-14">
+        <Link href={hubPath} className="font-semibold text-wine underline-offset-4 hover:underline">
+          <span aria-hidden="true">← </span>
+          {HUB_NAME[o.category]}
         </Link>
 
-        <div className="mt-6 flex items-start justify-between gap-4">
-          <p className="font-body text-xs font-bold uppercase tracking-[0.12em] text-navy-light">
-            {CATEGORY_LABEL[opportunity.category]} ·{" "}
+        <header className="mt-8 max-w-4xl">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             {country ? (
-              <Link href={`/paises/${country.slug}`} className="hover:underline">
+              <Link href={`/paises/${country.slug}`} className="inline-block text-ink-muted underline-offset-4 first-letter:uppercase hover:underline">
                 {country.name}
               </Link>
-            ) : (
-              opportunity.countrySlug
-            )}
-          </p>
-          <LifecycleChip opportunity={opportunity} />
+            ) : null}
+            <StatusLabel opportunity={o} />
+          </div>
+          <h1 className="mt-3 text-[2.4rem] font-medium leading-[1.06] tracking-[-0.015em] text-wine sm:text-6xl">
+            {o.title}
+          </h1>
+        </header>
+
+        <div className="mt-10 grid gap-x-16 gap-y-12 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <aside className="lg:sticky lg:top-24 lg:order-2 lg:self-start">
+            <dl className="border-b border-line">
+              <Fact label="Fecha límite">
+                {o.closingDate ? <strong className="font-semibold">{formatClosingDate(o.closingDate)}</strong> : null}
+                {o.deadlineNote ? <p className="text-sm text-ink-muted">{o.deadlineNote}</p> : null}
+              </Fact>
+              <Fact label="Apertura">{formatClosingDate(o.openingDate)}</Fact>
+              <Fact label="Financiación">
+                {[o.funding ? FUNDING_LABEL[o.funding] : null, o.fundingNote].filter(Boolean).join(". ")}
+              </Fact>
+              <Fact label="Nivel">{o.level ?? o.levels?.map((l) => LEVEL_LABEL[l]).join(", ")}</Fact>
+              <Fact label="Área de estudio">{o.areas?.map((a) => AREA_LABEL[a]).join(", ")}</Fact>
+              <Fact label="Nacionalidad">{whoCanApply(o)}</Fact>
+              {o.route ? (
+                <Fact label="Ruta migratoria">
+                  {ROUTE_LABEL[o.route]}
+                  <p className="text-sm text-ink-muted">{ROUTE_DESCRIPTION[o.route]}</p>
+                </Fact>
+              ) : null}
+              <Fact label="Fuente">
+                {o.officialUrl ? (
+                  <a
+                    href={o.officialUrl}
+                    {...getAccessibleExternalLinkProps(`${o.sourceName}, fuente oficial (se abre en una pestaña nueva)`)}
+                    className="text-wine underline underline-offset-4"
+                  >
+                    {o.sourceName}
+                  </a>
+                ) : (
+                  o.sourceName
+                )}
+              </Fact>
+              <Fact label="Última verificación">{formatClosingDate(o.lastVerified ?? o.lastReviewed)}</Fact>
+            </dl>
+
+            {!closed && applyUrl ? (
+              <a
+                href={applyUrl}
+                {...getAccessibleExternalLinkProps(`${APPLY_LABEL[o.category]} (se abre en una pestaña nueva)`)}
+                className="mt-6 flex items-center justify-center bg-wine px-6 py-4 font-semibold text-paper transition-colors hover:bg-wine-deep"
+              >
+                {APPLY_LABEL[o.category]}
+              </a>
+            ) : null}
+            {o.category === "beca" ? (
+              <div className="mt-2 flex flex-wrap gap-x-6">
+                <SaveButton slug={o.slug} title={o.title} className="py-3" />
+                {!closed && o.closingDate ? (
+                  <a
+                    href={`/oportunidades/${o.slug}/calendario`}
+                    className="py-3 font-semibold text-wine underline-offset-4 hover:underline"
+                  >
+                    Añadir al calendario
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
+          </aside>
+
+          <div className="max-w-2xl">
+            {closed ? (
+              <p className="mb-8 border-l-2 border-wine pl-5 text-lg">
+                Esta convocatoria ya cerró. La mantenemos como referencia para la próxima edición.
+              </p>
+            ) : null}
+            <RichSummary value={o.summary} className="text-xl leading-relaxed" />
+            <PamNote note={o.pamNote} />
+            <ListSection title="Qué cubre" items={o.benefits} />
+            <ListSection title="Requisitos" items={o.requirements} />
+            <ListSection title="Documentos" items={o.documents} />
+            {o.category === "beca" ? (
+              <p className="mt-12 text-ink-muted">
+                ¿Primera vez que postulas? Empieza por{" "}
+                <Link href="/guias" className="text-wine underline underline-offset-4">
+                  las guías
+                </Link>{" "}
+                y{" "}
+                <Link href="/recursos" className="text-wine underline underline-offset-4">
+                  las plantillas
+                </Link>
+                . Caminando.lat no gestiona esta beca. Las bases que publica la institución son las que valen: revísalas
+                antes de postular.
+              </p>
+            ) : null}
+          </div>
         </div>
 
-        <h1 className="mt-3 text-3xl font-semibold leading-[1.15] sm:text-4xl">{opportunity.title}</h1>
-        <RichSummary value={opportunity.summary} className="mt-5 text-lg text-ink-muted" />
-      </div>
-
-      <div data-reveal className="mx-auto max-w-3xl px-6 py-10">
-        <dl className="grid grid-cols-1 gap-6 border-y border-line py-8 sm:grid-cols-2">
-          {opportunity.level ? (
-            <div>
-              <dt className="font-body text-xs font-bold uppercase tracking-[0.1em] text-ink-muted">Nivel</dt>
-              <dd className="mt-1.5 text-ink">{opportunity.level}</dd>
-            </div>
-          ) : null}
-          {opportunity.fundingNote ? (
-            <div>
-              <dt className="font-body text-xs font-bold uppercase tracking-[0.1em] text-ink-muted">Qué cubre</dt>
-              <dd className="mt-1.5 text-ink">{opportunity.fundingNote}</dd>
-            </div>
-          ) : null}
-          {opportunity.closingDate ? (
-            <div>
-              <dt className="font-body text-xs font-bold uppercase tracking-[0.1em] text-ink-muted">
-                Fecha de cierre
-              </dt>
-              <dd className="mt-1.5 text-ink">{formatClosingDate(opportunity.closingDate)}</dd>
-            </div>
-          ) : null}
-          {opportunity.lastReviewed ? (
-            <div>
-              <dt className="font-body text-xs font-bold uppercase tracking-[0.1em] text-ink-muted">
-                Última revisión editorial
-              </dt>
-              <dd className="mt-1.5 text-ink">{formatClosingDate(opportunity.lastReviewed)}</dd>
-            </div>
-          ) : null}
-          {opportunity.route ? (
-            <div className="sm:col-span-2">
-              <dt className="font-body text-xs font-bold uppercase tracking-[0.1em] text-ink-muted">
-                Ruta migratoria
-              </dt>
-              <dd className="mt-1.5 text-ink">{ROUTE_LABEL[opportunity.route]}</dd>
-              <dd className="mt-1 text-sm text-ink-muted">{ROUTE_DESCRIPTION[opportunity.route]}</dd>
-            </div>
-          ) : null}
-          <div>
-            <dt className="font-body text-xs font-bold uppercase tracking-[0.1em] text-ink-muted">Fuente</dt>
-            <dd className="mt-1.5 text-ink">{opportunity.sourceName}</dd>
-          </div>
-        </dl>
-
-        {!closed && opportunity.applicationUrl ? (
-          <a
-            href={opportunity.applicationUrl}
-            {...getAccessibleExternalLinkProps(`${APPLY_LABEL[opportunity.category]} (se abre en una pestaña nueva)`)}
-            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-sun px-6 py-3.5 font-body text-sm font-bold text-navy-deep transition-transform hover:-translate-y-px"
-          >
-            {APPLY_LABEL[opportunity.category]} ↗
-          </a>
-        ) : null}
-
-        {closed ? (
-          <p className="mt-8 rounded-2xl border border-dashed border-line-strong p-6 text-sm text-ink-muted">
-            Esta convocatoria ya cerró. La dejamos publicada porque el contenido sigue siendo útil como referencia —
-            debajo tienes alternativas activas ahora mismo.
-          </p>
-        ) : null}
-
         {similar.length > 0 ? (
-          <div className="mt-10 border-t border-line pt-8">
-            <p className="font-body text-xs font-bold uppercase tracking-[0.1em] text-ink-muted">Te puede interesar</p>
-            <ul className="mt-3 space-y-2">
-              {similar.map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/oportunidades/${s.slug}`} className="text-sm font-semibold text-navy-light hover:underline">
-                    {s.title} →
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <section className="mt-24">
+            <h2 className="pb-6 text-3xl font-medium sm:text-4xl">
+              {closed ? "Alternativas vigentes" : "Otras oportunidades"}
+            </h2>
+            {similar.map((s) => (
+              <OpportunityRow
+                key={s.slug}
+                opportunity={s}
+                country={countries.find((c) => c.slug === s.countrySlug)}
+                showCategory
+              />
+            ))}
+          </section>
         ) : null}
       </div>
     </main>

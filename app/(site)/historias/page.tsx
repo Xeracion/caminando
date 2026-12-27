@@ -27,13 +27,17 @@ export default async function HistoriasPage() {
       />
 
       <div className="mx-auto max-w-6xl px-6 py-14">
-        <StoryCard story={first} large />
+        {first ? (
+          <StoryCard story={first} large sideBySide />
+        ) : (
+          <p className="text-lg text-ink-muted">Las primeras historias se publicarán pronto.</p>
+        )}
 
-        <div className="mt-14 grid grid-cols-1 gap-10 border-t border-line pt-14 sm:grid-cols-2 lg:grid-cols-3">
+        {rest.length > 0 ? <div className="mt-14 grid grid-cols-1 gap-10 border-t border-line pt-14 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((s) => (
             <StoryCard key={s.slug} story={s} />
           ))}
-        </div>
+        </div> : null}
       </div>
     </main>
   );

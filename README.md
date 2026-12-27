@@ -20,24 +20,25 @@ Abre [http://localhost:3000](http://localhost:3000).
 
 ## Decisiones clave implementadas
 
-- **Sistema de diseño** en `app/globals.css` vía tokens de Tailwind v4
-  (`@theme`): azul marino como color dominante, blanco cálido de fondo,
-  amarillo reservado únicamente para llamadas a la acción reales. Tipografía
-  serif editorial para titulares + sans de sistema para UI, ambas con pila de
-  fuentes de sistema (sin dependencias de red). Modo oscuro vía clase `.dark`
-  con los mismos tokens redefinidos.
-- **Motor de ciclo de vida** (`lib/lifecycle.ts`): cada oportunidad pasa de
-  Activa → Por cerrar → Cerrada según su `closingDate`. Una oportunidad
-  cerrada nunca desaparece: se archiva y sugiere activas similares.
-- **Buscador de divulgación progresiva**: la Home lanza en modo "Revista"
-  (búsqueda discreta, sin aparentar un catálogo que aún no existe) y
-  `/oportunidades` ya expone el explorador facetado completo — mismo modelo
-  de datos, listo para escalar sin rediseño cuando el catálogo crezca.
+- **Sistema de diseño** en `app/globals.css` (tokens de Tailwind v4): burgundy
+  `#5D101D` sobre blanco, Newsreader para titulares y Hanken Grotesk para el
+  resto, autoalojadas con `next/font`.
+- **Estado de cada convocatoria** (`lib/lifecycle.ts`): abierta, próxima o
+  cerrada según sus fechas. Una convocatoria cerrada se conserva y sugiere
+  alternativas vigentes.
+- **Búsqueda** (`lib/search.ts`): filtros combinables que viven en la URL. Una
+  beca que no declara un dato aparece como "por confirmar", nunca como
+  coincidencia.
+- **Contenido en el repositorio** (`lib/data/seed/`): becas, historias, guías,
+  países y textos. Cada cambio publicado en `main` actualiza la web. Las fotos
+  están en `public/images/`.
+- **Boletín y alertas** (`lib/newsletter.ts`): se activan con
+  `NEWSLETTER_WEBHOOK_URL`.
 - **Arquitectura SEO**: metadata por página, `sitemap.ts`/`robots.ts`,
   `generateStaticParams` para hubs de país, JSON-LD (Organization,
   BreadcrumbList) y URLs de filtros con `canonical` hacia la versión limpia.
-- **Contenido de ejemplo**: los datos en `lib/data/` son ilustrativos, no
-  listados verificados en vivo — ver `lib/data/opportunities.ts`.
+- **Datos de becas**: cada entrada de `lib/data/seed/` sale de una fuente
+  oficial y lleva su fecha de verificación.
 
 ## Estructura
 
@@ -46,5 +47,6 @@ app/                  Rutas (App Router)
 components/           Componentes de UI compartidos
 lib/types.ts          Modelo de datos
 lib/lifecycle.ts       Motor de ciclo de vida de oportunidades
-lib/data/              Contenido de ejemplo (países, oportunidades, historias)
+lib/search.ts          Filtros y buscador
+lib/data/              Contenido del sitio (en `seed/`) y sus lectores
 ```

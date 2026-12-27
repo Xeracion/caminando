@@ -4,23 +4,23 @@ import { Wordmark } from "./wordmark";
 import { getSiteSettings } from "@/lib/data/site-settings";
 
 const NAV = [
-  { href: "/oportunidades", label: "Oportunidades" },
   { href: "/becas", label: "Becas" },
-  { href: "/trabajo", label: "Trabajo" },
-  { href: "/migracion", label: "Migración" },
+  { href: "/guias", label: "Guías" },
+  { href: "/recursos", label: "Recursos" },
   { href: "/historias", label: "Historias" },
-  { href: "/sobre-pam", label: "Sobre Pam" },
+  { href: "/sobre-pam", label: "Sobre nosotros" },
+  { href: "/guardadas", label: "Guardadas" },
 ];
 
 export async function SiteHeader() {
   const settings = await getSiteSettings();
-  const ctaLabel = settings.headerCtaLabel || "Buscar oportunidades";
+  const ctaLabel = settings.headerCtaLabel || "Buscar becas";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper">
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
         <Link href="/">
-          <Wordmark className="text-lg" />
+          <Wordmark className="text-xl" />
         </Link>
 
         <nav className="hidden items-center gap-5 lg:flex xl:gap-7">
@@ -28,7 +28,7 @@ export async function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap font-body text-sm font-medium text-ink-muted transition-colors hover:text-ink"
+              className="whitespace-nowrap font-body font-medium transition-colors hover:text-wine"
             >
               {item.label}
             </Link>
@@ -36,8 +36,8 @@ export async function SiteHeader() {
         </nav>
 
         <Link
-          href="/oportunidades"
-          className="hidden rounded-lg bg-sun px-4 py-2 font-body text-sm font-bold text-navy-deep transition-transform hover:-translate-y-px lg:inline-block"
+          href="/becas"
+          className="hidden bg-wine px-5 py-2.5 font-semibold text-paper transition-colors hover:bg-wine-deep lg:inline-block"
         >
           {ctaLabel}
         </Link>

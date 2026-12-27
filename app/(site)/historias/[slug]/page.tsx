@@ -20,7 +20,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: story.headline,
     description: story.dek,
     alternates: { canonical: `/historias/${story.slug}` },
-    openGraph: story.imageUrl ? { images: [{ url: story.imageUrl }] } : undefined,
   };
 }
 

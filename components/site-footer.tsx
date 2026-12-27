@@ -100,6 +100,16 @@ export async function SiteFooter() {
                   Contacto
                 </Link>
               </li>
+              <li>
+                <Link href="/privacidad" className="hover:text-navy-light">
+                  Privacidad
+                </Link>
+              </li>
+              <li>
+                <Link href="/aviso-legal" className="hover:text-navy-light">
+                  Aviso legal
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

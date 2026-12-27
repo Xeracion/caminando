@@ -32,8 +32,9 @@ Abre [http://localhost:3000](http://localhost:3000).
 - **Contenido en el repositorio** (`lib/data/seed/`): becas, historias, guías,
   países y textos. Cada cambio publicado en `main` actualiza la web. Las fotos
   están en `public/images/`.
-- **Boletín y alertas** (`lib/newsletter.ts`): se activan con
-  `NEWSLETTER_WEBHOOK_URL`.
+- **Boletín** (`lib/newsletter.ts`): funciona con Kit y necesita `KIT_API_KEY`.
+- **Privacidad y aviso legal** (`lib/legal.ts`): describen solo lo que la web
+  hace. Si cambia lo que se recoge, cambian en el mismo despliegue.
 - **Arquitectura SEO**: metadata por página, `sitemap.ts`/`robots.ts`,
   `generateStaticParams` para hubs de país, JSON-LD (Organization,
   BreadcrumbList) y URLs de filtros con `canonical` hacia la versión limpia.

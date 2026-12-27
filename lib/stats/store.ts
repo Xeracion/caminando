@@ -6,10 +6,10 @@ import "server-only";
  */
 const url = process.env.KV_REST_API_URL;
 const token = process.env.KV_REST_API_TOKEN;
-// Preview deployments share these variables but must not add to the real figures.
-const isLive = (process.env.VERCEL_ENV ?? "production") === "production";
+// Preview deployments share the database, so they count apart from the real figures.
+const prefix = (process.env.VERCEL_ENV ?? "production") === "production" ? "" : "prueba:";
 
-export const isStatsEnabled = Boolean(url && token) && isLive;
+export const isStatsEnabled = Boolean(url && token);
 
 export type Counters = Record<string, number>;
 
@@ -30,7 +30,7 @@ async function pipeline(commands: (string | number)[][]): Promise<unknown[]> {
   });
 }
 
-const dayKey = (day: string) => `visitas:${day}`;
+const dayKey = (day: string) => `${prefix}visitas:${day}`;
 
 export async function addToDay(day: string, fields: string[]): Promise<void> {
   if (fields.length > 0) await pipeline(fields.map((field) => ["HINCRBY", dayKey(day), field, 1]));
@@ -49,7 +49,7 @@ export async function readDays(days: string[]): Promise<Counters[]> {
 
 /** Counts a login attempt and returns how many there have been in the current window. */
 export async function countLoginAttempt(windowSeconds: number): Promise<number> {
-  const key = `accesos:${Math.floor(Date.now() / 1000 / windowSeconds)}`;
+  const key = `${prefix}accesos:${Math.floor(Date.now() / 1000 / windowSeconds)}`;
   const [attempts] = await pipeline([
     ["INCR", key],
     ["EXPIRE", key, windowSeconds],

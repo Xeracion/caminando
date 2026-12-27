@@ -48,7 +48,7 @@ function sourceOf(arrival: { referrer?: unknown; campaign?: unknown }, userAgent
   return "Directo o sin datos";
 }
 
-/** Only addresses that exist are counted, so nobody can fill the statistics with made-up ones. */
+/** Content pages must exist. Top-level ones only need the right shape, so new sections count without listing them here. */
 async function isRealPage(path: string): Promise<boolean> {
   const [, section = "", slug, extra, ...rest] = path.split("/");
   if (rest.length > 0) return false;

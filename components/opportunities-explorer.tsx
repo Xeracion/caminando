@@ -32,6 +32,8 @@ const toOptions = (labels: Record<string, string>): Option[] =>
 /** Facets that only becas carry; dropped when another category is selected. */
 const GRANT_ONLY: FilterKey[] = ["nacionalidad", "nivel", "area", "financiacion"];
 
+const PAGE_SIZE = 20;
+
 type Props = {
   opportunities: Opportunity[];
   countries: Country[];
@@ -47,12 +49,14 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
   const [panelOpen, setPanelOpen] = useState(false);
   const [visaOnly, setVisaOnly] = useState(false);
   const [remoteOnly, setRemoteOnly] = useState(false);
+  const [visible, setVisible] = useState(PAGE_SIZE);
 
   const category = lockedCategory ?? filters.categoria;
   const countryBySlug = useMemo(() => new Map(countries.map((c) => [c.slug, c])), [countries]);
 
   function apply(next: Filters) {
     setFilters(next);
+    setVisible(PAGE_SIZE);
     const query = filtersToQuery(next);
     // Keeps the URL shareable without asking the server for the page again.
     window.history.replaceState(null, "", query ? `${pathname}?${query}` : pathname);
@@ -248,7 +252,17 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
           ) : null}
         </div>
 
-        {matches.map(renderRow)}
+        {matches.slice(0, visible).map(renderRow)}
+
+        {matches.length > visible ? (
+          <button
+            type="button"
+            onClick={() => setVisible((n) => n + PAGE_SIZE)}
+            className="mt-8 w-full border border-navy-light px-7 py-4 font-semibold text-navy-light transition-colors hover:bg-surface-2"
+          >
+            Mostrar más ({matches.length - visible})
+          </button>
+        ) : null}
 
         {matches.length === 0 ? (
           <div className="border-t border-line py-12">
@@ -263,7 +277,7 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
           </div>
         ) : null}
 
-        {unconfirmed.length > 0 ? (
+        {unconfirmed.length > 0 && matches.length <= visible ? (
           <section className="mt-14">
             <h2 className="text-2xl font-medium">También podrían servirte</h2>
             <p className="mb-6 mt-2 max-w-xl text-ink-muted">

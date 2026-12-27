@@ -1,5 +1,6 @@
 /**
- * The newsletter runs on Kit (kit.com) and needs KIT_API_KEY. The Kit form
+ * The newsletter runs on Kit (kit.com) and needs KIT_API_KEY: without it the site
+ * hides the form. It is sent from hola@caminando.lat. The Kit form
  * "Newsletter caminando.lat" must keep its confirmation email on and
  * auto-confirm off: people join as "inactive" and only receive the newsletter
  * once they click it. That link brings them to /suscripcion-confirmada.
@@ -7,10 +8,7 @@
 const apiKey = process.env.KIT_API_KEY;
 const FORM_ID = 10390202;
 
-/** Turn on once Kit sends from the address Pam chooses. Vercel previews show the form anyway, to test it. */
-const IS_OPEN: boolean = false;
-
-export const isNewsletterEnabled = Boolean(apiKey) && (IS_OPEN || process.env.VERCEL_ENV === "preview");
+export const isNewsletterEnabled = Boolean(apiKey);
 
 async function post(path: string, body: Record<string, string>): Promise<boolean> {
   const response = await fetch(`https://api.kit.com/v4/${path}`, {

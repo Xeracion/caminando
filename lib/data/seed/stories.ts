@@ -35,6 +35,7 @@ export const stories: Story[] = [
     theme: "Historias",
     readingMinutes: 4,
     imageUrl: "/images/historia-soledad-lucero.jpg",
+    imagePosition: "10% center",
     imageAlt: "Soledad Lucero",
     body: textToBlocks([
       "Hace más de dos décadas, Soledad Lucero Toapanta salió de Quito rumbo a España buscando una oportunidad. En Ecuador trabajaba en la universidad, pero al llegar tuvo que empezar de nuevo. Su primer trabajo fue como empleada del hogar, interna y con uniforme, a pesar de su formación profesional.",

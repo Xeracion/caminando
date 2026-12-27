@@ -1,7 +1,6 @@
-/** Who answers for the site, exactly as Pam gave it for publication on 2026-12-27. */
+/** Who answers for the site, with the details Pam asked to publish on 2026-12-27. */
 export const LEGAL_OWNER = {
   name: "Pamela Carolina Guerrero",
-  taxId: "Y4270897H",
   address: "Ferrol, A Coruña",
   email: "hola@pamguerrero.com",
 };

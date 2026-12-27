@@ -20,6 +20,12 @@ export const countries: Country[] = [
     tagline: "Becas de investigación que concede cada universidad, también a estudiantes del extranjero.",
   },
   {
+    slug: "austria",
+    name: "Austria",
+    region: "Europa",
+    tagline: "Una universidad internacional en Viena con becas en todos los niveles.",
+  },
+  {
     slug: "belgica",
     name: "Bélgica",
     region: "Europa",
@@ -30,6 +36,12 @@ export const countries: Country[] = [
     name: "Brasil",
     region: "Sudamérica",
     tagline: "Universidad pública gratuita, con plazas para el resto de América Latina.",
+  },
+  {
+    slug: "canada",
+    name: "Canadá",
+    region: "Norteamérica",
+    tagline: "Becas de entrada para grado y programas completos de maestría.",
   },
   {
     slug: "china",
@@ -48,6 +60,12 @@ export const countries: Country[] = [
     name: "Corea del Sur",
     region: "Asia",
     tagline: "Becas completas en universidades públicas, con pasajes y ayuda mensual.",
+  },
+  {
+    slug: "dinamarca",
+    name: "Dinamarca",
+    region: "Europa",
+    tagline: "Matrícula y ayuda mensual del Estado danés en algunas maestrías.",
   },
   {
     slug: "emiratos-arabes-unidos",
@@ -74,6 +92,12 @@ export const countries: Country[] = [
     tagline: "Posgrados con programas de beca propios de cada universidad y convocatorias Fulbright por país.",
   },
   {
+    slug: "finlandia",
+    name: "Finlandia",
+    region: "Europa",
+    tagline: "Las ayudas las da cada universidad, casi siempre sobre la matrícula.",
+  },
+  {
     slug: "francia",
     name: "Francia",
     region: "Europa",
@@ -90,6 +114,12 @@ export const countries: Country[] = [
     name: "Hungría",
     region: "Europa",
     tagline: "Becas estatales para grados y maestrías, con nominación desde el país de origen.",
+  },
+  {
+    slug: "irlanda",
+    name: "Irlanda",
+    region: "Europa",
+    tagline: "El Gobierno y las universidades financian maestrías y doctorados.",
   },
   {
     slug: "italia",

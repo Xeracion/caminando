@@ -42,7 +42,7 @@ export function NewsletterForm({ filters = "" }: { filters?: string }) {
       <button
         type="submit"
         disabled={state === "sending"}
-        className="shrink-0 bg-wine px-7 py-3.5 font-semibold text-paper transition-colors hover:bg-wine-deep disabled:opacity-70"
+        className="shrink-0 bg-sun px-7 py-3.5 font-semibold text-navy-deep transition-colors hover:bg-sun-deep disabled:opacity-70"
       >
         {state === "sending" ? "Enviando…" : "Suscribirme"}
       </button>

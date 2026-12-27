@@ -105,7 +105,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
       />
 
       <div className="mx-auto max-w-6xl px-6 pb-24 pt-10 sm:pt-14">
-        <Link href={hubPath} className="font-semibold text-wine underline-offset-4 hover:underline">
+        <Link href={hubPath} className="font-semibold text-navy-light underline-offset-4 hover:underline">
           <span aria-hidden="true">← </span>
           {HUB_NAME[o.category]}
         </Link>
@@ -119,7 +119,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
             ) : null}
             <StatusLabel opportunity={o} />
           </div>
-          <h1 className="mt-3 text-[2.4rem] font-medium leading-[1.06] tracking-[-0.015em] text-wine sm:text-6xl">
+          <h1 className="mt-3 text-[2.4rem] font-medium leading-[1.06] tracking-[-0.015em] sm:text-6xl">
             {o.title}
           </h1>
         </header>
@@ -149,7 +149,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
                   <a
                     href={o.officialUrl}
                     {...getAccessibleExternalLinkProps(`${o.sourceName}, fuente oficial (se abre en una pestaña nueva)`)}
-                    className="text-wine underline underline-offset-4"
+                    className="text-navy-light underline underline-offset-4"
                   >
                     {o.sourceName}
                   </a>
@@ -164,7 +164,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
               <a
                 href={applyUrl}
                 {...getAccessibleExternalLinkProps(`${APPLY_LABEL[o.category]} (se abre en una pestaña nueva)`)}
-                className="mt-6 flex items-center justify-center bg-wine px-6 py-4 font-semibold text-paper transition-colors hover:bg-wine-deep"
+                className="mt-6 flex items-center justify-center bg-sun px-6 py-4 font-semibold text-navy-deep transition-colors hover:bg-sun-deep"
               >
                 {APPLY_LABEL[o.category]}
               </a>
@@ -175,7 +175,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
                 {!closed && o.closingDate ? (
                   <a
                     href={`/oportunidades/${o.slug}/calendario`}
-                    className="py-3 font-semibold text-wine underline-offset-4 hover:underline"
+                    className="py-3 font-semibold text-navy-light underline-offset-4 hover:underline"
                   >
                     Añadir al calendario
                   </a>
@@ -186,7 +186,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
 
           <div className="max-w-2xl">
             {closed ? (
-              <p className="mb-8 border-l-2 border-wine pl-5 text-lg">
+              <p className="mb-8 border-l-2 border-navy-light pl-5 text-lg">
                 Esta convocatoria ya cerró. La mantenemos como referencia para la próxima edición.
               </p>
             ) : null}
@@ -198,11 +198,11 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
             {o.category === "beca" ? (
               <p className="mt-12 text-ink-muted">
                 ¿Primera vez que postulas? Empieza por{" "}
-                <Link href="/guias" className="text-wine underline underline-offset-4">
+                <Link href="/guias" className="text-navy-light underline underline-offset-4">
                   las guías
                 </Link>{" "}
                 y{" "}
-                <Link href="/recursos" className="text-wine underline underline-offset-4">
+                <Link href="/recursos" className="text-navy-light underline underline-offset-4">
                   las plantillas
                 </Link>
                 . Caminando.lat no gestiona esta beca. Las bases que publica la institución son las que valen: revísalas

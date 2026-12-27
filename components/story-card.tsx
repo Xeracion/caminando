@@ -23,7 +23,7 @@ export async function StoryCard({ story, large = false, sideBySide = false }: { 
           {story.originCountry} a {country?.name ?? story.countrySlug}, {story.readingMinutes} min de lectura
         </p>
         <h3
-          className={`mt-2 font-medium leading-tight decoration-1 underline-offset-4 group-hover:text-wine group-hover:underline ${large ? "text-3xl sm:text-4xl" : "text-2xl"}`}
+          className={`mt-2 font-medium leading-tight decoration-1 underline-offset-4 group-hover:text-navy-light group-hover:underline ${large ? "text-3xl sm:text-4xl" : "text-2xl"}`}
         >
           {story.headline}
         </h3>

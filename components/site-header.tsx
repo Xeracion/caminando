@@ -20,7 +20,7 @@ export async function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-line bg-paper">
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
         <Link href="/">
-          <Wordmark className="text-xl" />
+          <Wordmark className="text-lg" />
         </Link>
 
         <nav className="hidden items-center gap-5 lg:flex xl:gap-7">
@@ -28,7 +28,7 @@ export async function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap font-body font-medium transition-colors hover:text-wine"
+              className="whitespace-nowrap font-body font-medium transition-colors hover:text-navy-light"
             >
               {item.label}
             </Link>
@@ -37,7 +37,7 @@ export async function SiteHeader() {
 
         <Link
           href="/becas"
-          className="hidden bg-wine px-5 py-2.5 font-semibold text-paper transition-colors hover:bg-wine-deep lg:inline-block"
+          className="hidden bg-sun px-5 py-2.5 font-semibold text-navy-deep transition-colors hover:bg-sun-deep lg:inline-block"
         >
           {ctaLabel}
         </Link>

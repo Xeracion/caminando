@@ -14,7 +14,7 @@ export function SavedList({ opportunities, countries }: { opportunities: Opportu
     return (
       <div className="border-t border-line py-12">
         <p className="font-display text-2xl">Todavía no has guardado ninguna beca.</p>
-        <Link href="/becas" className="mt-6 inline-block bg-wine px-7 py-4 font-semibold text-paper hover:bg-wine-deep">
+        <Link href="/becas" className="mt-6 inline-block bg-sun px-7 py-4 font-semibold text-navy-deep hover:bg-sun-deep">
           Buscar becas
         </Link>
       </div>

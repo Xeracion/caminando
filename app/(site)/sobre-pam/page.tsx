@@ -70,7 +70,7 @@ export default async function SobrePamPage() {
       >
         <div className="lg:self-end">
           {settings.aboutPageEyebrow ? <p className="mb-3 text-ink-muted">{settings.aboutPageEyebrow}</p> : null}
-          <h1 className="text-[2.6rem] font-medium leading-[1.05] tracking-[-0.015em] text-wine sm:text-6xl">
+          <h1 className="text-[2.6rem] font-medium leading-[1.05] tracking-[-0.015em] sm:text-6xl">
             {settings.aboutPageTitle || "Pam Guerrero ganó cinco becas. Ahora te ayuda con la tuya."}
           </h1>
           <p className="mt-6 text-xl leading-relaxed">
@@ -82,20 +82,20 @@ export default async function SobrePamPage() {
               "La misión es simple: que ningún latinoamericano con talento se quede sin intentarlo por no saber que la oportunidad ya existía."}
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link href="/becas" className="bg-wine px-7 py-4 font-semibold text-paper hover:bg-wine-deep">
+            <Link href="/becas" className="bg-sun px-7 py-4 font-semibold text-navy-deep hover:bg-sun-deep">
               {settings.aboutPageCtaLabel || "Buscar becas"}
             </Link>
             <a
               href={PAM_GUERRERO_WEBSITE}
               {...getAccessibleExternalLinkProps("Ir a PamGuerrero.com")}
-              className="font-semibold text-wine underline underline-offset-4"
+              className="font-semibold text-navy-light underline underline-offset-4"
             >
               PamGuerrero.com
             </a>
             <a
               href={PAM_GUERRERO_INSTAGRAM}
               {...getAccessibleExternalLinkProps("Instagram de Pam Guerrero")}
-              className="p-2 text-ink-muted hover:text-wine"
+              className="p-2 text-ink-muted hover:text-navy-light"
             >
               <InstagramIcon />
             </a>
@@ -110,7 +110,7 @@ export default async function SobrePamPage() {
         />
       </div>
 
-      <section className="on-wine bg-wine text-paper">
+      <section className="on-navy bg-navy text-paper">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 lg:grid-cols-[1fr_1.6fr]">
           <h2 className="text-4xl font-medium tracking-[-0.01em] sm:text-5xl">Cinco becas</h2>
           <ol>
@@ -138,7 +138,7 @@ export default async function SobrePamPage() {
             <a
               href={THESIS_URL}
               {...getAccessibleExternalLinkProps("Lista de tesis de la Universidad de Girona")}
-              className="text-wine underline underline-offset-4"
+              className="text-navy-light underline underline-offset-4"
             >
               tesis sobre la gobernanza de los destinos turísticos emergentes
             </a>

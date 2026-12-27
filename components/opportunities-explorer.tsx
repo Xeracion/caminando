@@ -154,7 +154,7 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
           onClick={() => setPanelOpen((open) => !open)}
           aria-expanded={panelOpen}
           aria-controls="explorer-filters"
-          className="mt-3 flex w-full items-center justify-between border border-wine px-4 py-3 font-semibold text-wine lg:hidden"
+          className="mt-3 flex w-full items-center justify-between border border-navy-light px-4 py-3 font-semibold text-navy-light lg:hidden"
         >
           <span>Filtros{activeChips.length > 0 ? ` (${activeChips.length})` : ""}</span>
           <span aria-hidden="true">{panelOpen ? "−" : "+"}</span>
@@ -192,7 +192,7 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
                     name="estado"
                     checked={(filters.estado ?? "") === s.value}
                     onChange={() => setFilter("estado", s.value)}
-                    className="h-4 w-4 accent-wine"
+                    className="h-4 w-4 accent-navy"
                   />
                   {s.label}
                 </label>
@@ -207,7 +207,7 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
                   type="checkbox"
                   checked={visaOnly}
                   onChange={(e) => setVisaOnly(e.target.checked)}
-                  className="h-4 w-4 accent-wine"
+                  className="h-4 w-4 accent-navy"
                 />
                 Patrocina visa
               </label>
@@ -216,7 +216,7 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
                   type="checkbox"
                   checked={remoteOnly}
                   onChange={(e) => setRemoteOnly(e.target.checked)}
-                  className="h-4 w-4 accent-wine"
+                  className="h-4 w-4 accent-navy"
                 />
                 100% remoto
               </label>
@@ -236,13 +236,13 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
               type="button"
               onClick={() => setFilter(chip.key, "")}
               aria-label={`Quitar filtro: ${chip.label}`}
-              className="py-1 text-sm underline decoration-line-strong underline-offset-4 hover:text-wine"
+              className="py-1 text-sm underline decoration-line-strong underline-offset-4 hover:text-navy-light"
             >
               {chip.label} <span aria-hidden="true">×</span>
             </button>
           ))}
           {hasFilters ? (
-            <button type="button" onClick={clearAll} className="py-1 text-sm font-semibold text-wine">
+            <button type="button" onClick={clearAll} className="py-1 text-sm font-semibold text-navy-light">
               Limpiar todo
             </button>
           ) : null}

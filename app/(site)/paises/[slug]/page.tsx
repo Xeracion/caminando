@@ -74,7 +74,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
               <Link
                 key={hub.label}
                 href={`${hub.path}?pais=${country.slug}`}
-                className="rounded-full border border-line px-3.5 py-1.5 text-sm text-ink transition-colors hover:border-wine hover:text-wine"
+                className="rounded-full border border-line px-3.5 py-1.5 text-sm text-ink transition-colors hover:border-navy-light hover:text-navy-light"
               >
                 {hub.label}
               </Link>
@@ -99,7 +99,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
             </p>
             <Link
               href="/becas"
-              className="mt-6 inline-flex rounded-sm bg-wine px-5 py-2.5 font-body text-sm font-bold text-paper"
+              className="mt-6 inline-flex rounded-sm bg-sun px-5 py-2.5 font-body text-sm font-bold text-navy-deep"
             >
               Ver becas
             </Link>

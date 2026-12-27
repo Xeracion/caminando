@@ -26,7 +26,7 @@ export function Newsletter({ title, body }: { title?: string; body?: string }) {
             <a
               href={PAM_GUERRERO_INSTAGRAM}
               {...getAccessibleExternalLinkProps("Instagram de Pam Guerrero (se abre en una pestaña nueva)")}
-              className="font-semibold text-wine underline underline-offset-4"
+              className="font-semibold text-navy-light underline underline-offset-4"
             >
               Instagram
             </a>

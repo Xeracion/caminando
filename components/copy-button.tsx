@@ -14,7 +14,7 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
           () => setState("error"),
         )
       }
-      className="bg-wine px-6 py-3.5 font-semibold text-paper transition-colors hover:bg-wine-deep"
+      className="bg-sun px-6 py-3.5 font-semibold text-navy-deep transition-colors hover:bg-sun-deep"
     >
       <span role="status">
         {state === "done" ? "Copiada" : state === "error" ? "Selecciona el texto y cópialo" : "Copiar plantilla"}

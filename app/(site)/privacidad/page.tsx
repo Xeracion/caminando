@@ -1,0 +1,117 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { LegalPage, OwnerDetails } from "@/components/legal-page";
+import { displayedOwner, showsLegalDraft } from "@/lib/legal";
+import { isNewsletterEnabled } from "@/lib/newsletter";
+
+export const metadata: Metadata = {
+  title: "Política de privacidad",
+  description: "Qué datos trata Caminando.lat, para qué los usa, quién los recibe y cómo ejercer tus derechos.",
+  alternates: { canonical: "/privacidad" },
+};
+
+export default function PrivacidadPage() {
+  // The newsletter is described only while the form is really there.
+  const describesNewsletter = isNewsletterEnabled || showsLegalDraft;
+
+  return (
+    <LegalPage
+      title="Política de privacidad"
+      dek="Puedes buscar y guardar becas sin crear una cuenta ni darnos tu nombre. Aquí explicamos qué datos se tratan y para qué."
+    >
+      <h2>Quién responde de tus datos</h2>
+      <OwnerDetails />
+
+      <h2>Qué datos se tratan</h2>
+
+      <h3>Al visitar la web</h3>
+      <p>
+        La web está alojada en Vercel. Para mostrarte cada página, sus servidores reciben tu dirección IP, el tipo de
+        navegador y la dirección de la página que pides. Si buscas becas por país y nivel de estudios, esa selección
+        forma parte de la dirección de la página. Estos datos sirven para que la web funcione y para protegerla de
+        abusos. No los usamos para averiguar quién eres.
+      </p>
+      <p>Base legal: nuestro interés legítimo en ofrecer una web que funcione y sea segura.</p>
+
+      <h3>Al guardar becas</h3>
+      <p>
+        Las becas que guardas se anotan en tu propio navegador, no en nuestros servidores. No podemos verlas. Se borran
+        si las quitas de{" "}
+        <Link href="/guardadas">tu lista</Link> o si eliminas los datos del sitio en tu navegador.
+      </p>
+
+      <h3>Al escribirnos</h3>
+      <p>
+        Si nos envías un correo, usamos tu dirección y lo que nos cuentes para responderte. Conservamos la conversación
+        el tiempo necesario para atenderla y, después, solo si hace falta para responder de una obligación legal.
+      </p>
+      <p>Base legal: nuestro interés legítimo en atender a quien nos escribe.</p>
+
+      {describesNewsletter ? (
+        <>
+          <h3>Al suscribirte al boletín</h3>
+          <p>
+            Te pedimos solo tu correo electrónico, para enviarte becas y otras oportunidades. No recibirás el boletín
+            hasta que confirmes la suscripción desde el mensaje que te enviamos. Los envíos se hacen con Kit, que
+            registra si abres los correos y qué enlaces pulsas; lo usamos para saber qué contenidos resultan útiles.
+          </p>
+          <p>
+            Base legal: tu consentimiento. Puedes retirarlo cuando quieras con el enlace de baja que lleva cada correo.
+            Conservamos tu dirección mientras sigas en la lista. Tras la baja guardamos solo lo necesario para no
+            volver a escribirte, salvo que nos pidas borrarlo todo. Para suscribirte debes tener al menos 14 años.
+          </p>
+        </>
+      ) : null}
+
+      <h2>Cookies</h2>
+      <p>
+        Caminando.lat no usa cookies de publicidad ni de seguimiento, y por eso no te muestra un aviso para aceptarlas.
+        Solo utiliza el almacenamiento de tu navegador para recordar las becas que decides guardar.
+      </p>
+
+      <h2>Quién más recibe datos</h2>
+      <p>No vendemos tus datos. Solo los tratan por nuestra cuenta los proveedores que hacen funcionar la web:</p>
+      <ul>
+        <li>
+          Vercel Inc. (Estados Unidos), que aloja la web.{" "}
+          <a href="https://vercel.com/legal/privacy-notice">Su política de privacidad</a>.
+        </li>
+        {describesNewsletter ? (
+          <li>
+            Kit Inc. (Estados Unidos), que gestiona el boletín. <a href="https://kit.com/privacy">Su política de privacidad</a>.
+          </li>
+        ) : null}
+      </ul>
+      <p>
+        Esto supone transferir datos a Estados Unidos. Se hace con las garantías que prevé la normativa europea: el Marco
+        de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo de la Comisión Europea. También podríamos
+        comunicar datos a una autoridad si la ley nos obliga.
+      </p>
+
+      <h2>Enlaces a otras webs</h2>
+      <p>
+        Las fichas enlazan a universidades, gobiernos y otras entidades, y la web enlaza a Instagram. Cuando sales de
+        Caminando.lat se aplica la política de privacidad del sitio que visitas. Las solicitudes de beca se presentan
+        ante cada entidad: nosotros no recibimos tus documentos.
+      </p>
+
+      <h2>Tus derechos</h2>
+      <p>
+        Vivas en el país que vivas, puedes pedirnos acceder a tus datos, corregirlos, borrarlos, limitar su uso, oponerte
+        a él o recibirlos en un formato que puedas llevar a otro servicio. Escribe a{" "}
+        <a href={`mailto:${displayedOwner.email}`}>{displayedOwner.email}</a> y te responderemos en el plazo máximo de un
+        mes. No tomamos decisiones automatizadas ni elaboramos perfiles que te afecten.
+      </p>
+      <p>
+        Si crees que no hemos tratado bien tus datos, puedes reclamar ante la{" "}
+        <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a>.
+      </p>
+
+      <h2>Cambios en esta política</h2>
+      <p>
+        Si la web empieza a tratar otros datos, actualizaremos esta página antes de hacerlo. La fecha del principio
+        indica la última revisión.
+      </p>
+    </LegalPage>
+  );
+}

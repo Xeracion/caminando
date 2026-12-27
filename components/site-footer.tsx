@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getCountries } from "@/lib/data/countries";
 import { getSiteSettings } from "@/lib/data/site-settings";
+import { isLegalPublished } from "@/lib/legal";
 import { isNewsletterEnabled } from "@/lib/newsletter";
 import { PAM_GUERRERO_WEBSITE, CAMINANDO_INSTAGRAM } from "@/lib/pam-guerrero";
 import { getAccessibleExternalLinkProps } from "@/lib/a11y";
@@ -100,6 +101,20 @@ export async function SiteFooter() {
                   Contacto
                 </Link>
               </li>
+              {isLegalPublished ? (
+                <>
+                  <li>
+                    <Link href="/privacidad" className="hover:text-navy-light">
+                      Privacidad
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/aviso-legal" className="hover:text-navy-light">
+                      Aviso legal
+                    </Link>
+                  </li>
+                </>
+              ) : null}
             </ul>
           </div>
         </div>

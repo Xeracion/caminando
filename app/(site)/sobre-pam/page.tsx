@@ -18,7 +18,10 @@ const SCHOLARSHIPS = [
   { place: "España", text: "Máster en Turismo Cultural, mención en Patrimonio, Universidad de Girona." },
   { place: "China", text: "Formación en gestión de destinos turísticos, con beca del Gobierno de China." },
   { place: "Malta", text: "Estudios de inglés." },
-  { place: "Unión Europea", text: "La más reciente." },
+  {
+    place: "Unión Europea",
+    text: "Creadora de contenido en Mediterranean Youth in Action, programa de la Fundación Anna Lindh financiado por la Unión Europea. Es la más reciente.",
+  },
 ];
 
 const THESIS_URL = "https://www.udg.edu/es/ed/Tesis-doctorals/llista-de-tesis/codi/350130913";
@@ -124,7 +127,7 @@ export default async function SobrePamPage() {
       <section className="mx-auto grid max-w-6xl gap-12 px-6 py-20 lg:grid-cols-[1.3fr_1fr] lg:items-center">
         <EditorialPhoto
           src="/images/pam-guerrero-youth-in-action.jpg"
-          alt="Pam Guerrero habla ante el público en el encuentro Youth in Action"
+          alt="Pam Guerrero habla ante el público en un encuentro de Mediterranean Youth in Action"
           sizes="(min-width: 1024px) 55vw, 100vw"
           className="aspect-[16/9]"
         />

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, OwnerDetails } from "@/components/legal-page";
-import { displayedOwner } from "@/lib/legal";
+import { LEGAL_OWNER } from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Aviso legal",
@@ -48,7 +48,7 @@ export default function AvisoLegalPage() {
       <p>
         Los textos propios, el diseño y la marca Caminando.lat pertenecen a su titular. Puedes enlazar cualquier página y
         citar fragmentos si mencionas la fuente. Para reproducir contenidos completos o usarlos con fines comerciales,
-        pide permiso en <a href={`mailto:${displayedOwner.email}`}>{displayedOwner.email}</a>. Los nombres, logotipos y
+        pide permiso en <a href={`mailto:${LEGAL_OWNER.email}`}>{LEGAL_OWNER.email}</a>. Los nombres, logotipos y
         fotografías de terceros pertenecen a sus dueños.
       </p>
 

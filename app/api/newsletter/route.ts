@@ -1,9 +1,9 @@
-import { isNewsletterEnabled, newsletterMissing, subscribe } from "@/lib/newsletter";
+import { isNewsletterEnabled, subscribe } from "@/lib/newsletter";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {
-  if (!isNewsletterEnabled) return Response.json({ error: "disabled", missing: newsletterMissing }, { status: 503 });
+  if (!isNewsletterEnabled) return Response.json({ error: "disabled" }, { status: 503 });
 
   const body = (await request.json().catch(() => null)) as { email?: unknown; website?: unknown } | null;
   // Hidden field: only bots fill it in. They get a normal answer and nothing is stored.

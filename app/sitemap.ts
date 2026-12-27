@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { getCountries } from "@/lib/data/countries";
-import { isLegalPublished } from "@/lib/legal";
 import { getStories } from "@/lib/data/stories";
 import { getGuides } from "@/lib/data/guides";
 import { NATIONALITIES, nationalityPath } from "@/lib/nationalities";
@@ -28,7 +27,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/sobre-pam",
     "/prensa",
     "/contacto",
-    ...(isLegalPublished ? ["/privacidad", "/aviso-legal"] : []),
+    "/privacidad",
+    "/aviso-legal",
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
     changeFrequency: "weekly" as const,

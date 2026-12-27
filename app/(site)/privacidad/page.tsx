@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, OwnerDetails } from "@/components/legal-page";
-import { displayedOwner, showsLegalDraft } from "@/lib/legal";
+import { LEGAL_OWNER } from "@/lib/legal";
 import { isNewsletterEnabled } from "@/lib/newsletter";
 
 export const metadata: Metadata = {
@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 
 export default function PrivacidadPage() {
   // The newsletter is described only while the form is really there.
-  const describesNewsletter = isNewsletterEnabled || showsLegalDraft;
-  // Add `isStatsEnabled ||` when lib/stats is merged, so this appears once visits are really counted.
-  const describesStats = showsLegalDraft;
+  const describesNewsletter = isNewsletterEnabled;
+  // Becomes isStatsEnabled when lib/stats is merged, so this appears once visits are really counted.
+  const describesStats: boolean = false;
 
   return (
     <LegalPage
@@ -128,7 +128,7 @@ export default function PrivacidadPage() {
       <p>
         Vivas en el país que vivas, puedes pedirnos acceder a tus datos, corregirlos, borrarlos, limitar su uso, oponerte
         a él o recibirlos en un formato que puedas llevar a otro servicio. Escribe a{" "}
-        <a href={`mailto:${displayedOwner.email}`}>{displayedOwner.email}</a> y te responderemos en el plazo máximo de un
+        <a href={`mailto:${LEGAL_OWNER.email}`}>{LEGAL_OWNER.email}</a> y te responderemos en el plazo máximo de un
         mes. No tomamos decisiones automatizadas ni elaboramos perfiles que te afecten.
       </p>
       <p>

@@ -1,3 +1,0 @@
-// Temporary: tells apart which preview variable is missing, without printing any value.
-const env = process.env;
-if (env.VERCEL_ENV === "preview" && !(env.KV_REST_API_URL && env.KV_REST_API_TOKEN && (await fetch(env.KV_REST_API_URL + "/pipeline", { method: "POST", headers: { Authorization: "Bearer " + env.KV_REST_API_TOKEN }, body: JSON.stringify([["DEL","prueba:c"],["HINCRBY","prueba:c","total:visitas",1],["HINCRBY","prueba:c","total:visitas",1],["HGETALL","prueba:c"],["DEL","prueba:c"],["INCR","prueba:c"],["EXPIRE","prueba:c",60]]) }).then((r) => r.json()).then((r) => String(r[3].result) === "total:visitas,2" && r[5].result === 1 && r[6].result === 1)))) process.exit(1);

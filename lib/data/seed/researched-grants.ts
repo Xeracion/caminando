@@ -1,12 +1,10 @@
 import type { Opportunity } from "../../types";
-import { plainTextToBlocks } from "../../portable-text";
+import { textToBlocks } from "../../portable-text";
 
 const IBEROAMERICA = "AR BO BR CL CO CR CU EC SV GT HN MX NI PA PY PE DO UY VE".split(" ");
 
 /**
- * International calls written from each programme's own page. Unlike the
- * embassy grants, these aren't in Sanity yet, so lib/data/opportunities.ts
- * publishes them from here until an entry with the same slug exists there.
+ * International calls written from each programme's own page.
  *
  * lastVerified is the date of the official page that was read.
  */
@@ -211,6 +209,125 @@ const grants: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     sourceTier: "B",
     lastVerified: "2026-10-27",
   },
+  {
+    slug: "stipendium-hungaricum-2027-2028",
+    category: "beca",
+    countrySlug: "hungria",
+    title: "Stipendium Hungaricum 2027-2028",
+    summary:
+      "Becas del Gobierno de Hungría para grados, maestrías y estancias sin titulación. Además de la solicitud en línea, hace falta la nominación de la entidad socia de tu país.",
+    level: "Pregrado y maestría",
+    levels: ["pregrado", "maestria"],
+    fundingNote: "Matrícula, 43.700 HUF al mes, alojamiento y seguro",
+    nationalities: "AR BO BR CL CO CR CU DO EC SV HN MX PA PY PE UY VE".split(" "),
+    closingDate: "2027-02-01",
+    deadlineNote:
+      "El plazo se amplió del 15 de enero al 1 de febrero de 2027. La entidad socia de tu país puede pedir trámites propios.",
+    benefits: [
+      "Matrícula gratuita.",
+      "43.700 HUF al mes (unos 120 €), que cubren solo una parte del coste de vida.",
+      "Plaza en residencia, o 40.000 HUF al mes para alojamiento.",
+      "Sanidad pública húngara y seguro complementario.",
+    ],
+    requirements: [
+      "Tener la nacionalidad de un país participante y ser nominado por su entidad socia.",
+      "Haber nacido el 31 de agosto de 2009 o antes.",
+    ],
+    documents: [
+      "Formulario en línea.",
+      "Carta de motivación.",
+      "Certificado de idioma.",
+      "Títulos previos y expediente académico, con traducción.",
+      "Copia del pasaporte o documento de identidad.",
+    ],
+    applicationUrl: "https://apply.stipendiumhungaricum.hu",
+    officialUrl:
+      "https://stipendiumhungaricum.hu/news/application-deadline-extended-to-1-february-2027-important-updates-for-applicants/",
+    sourceName: "Stipendium Hungaricum",
+    sourceTier: "B",
+    lastVerified: "2026-12-27",
+  },
+  {
+    slug: "daad-epos-2027-2028",
+    category: "beca",
+    countrySlug: "alemania",
+    title: "DAAD EPOS, posgrados para el desarrollo 2027-2028",
+    summary:
+      "Becas del DAAD para profesionales con al menos dos años de experiencia que quieran cursar en Alemania uno de los posgrados del programa EPOS.",
+    level: "Maestría y, en casos excepcionales, doctorado",
+    levels: ["maestria", "doctorado"],
+    funding: "completa",
+    fundingNote: "934 € al mes (1.300 € en doctorado), seguros y ayuda de viaje",
+    deadlineNote: "Cada posgrado fija su propio plazo. Se solicita a cada curso, hasta un máximo de tres.",
+    benefits: [
+      "934 € al mes para graduados y 1.300 € para doctorandos.",
+      "Seguro médico, de accidentes y de responsabilidad civil.",
+      "Ayuda de viaje.",
+      "Según el caso, ayudas para alquiler y familia.",
+    ],
+    requirements: [
+      "Proceder de un país de la lista del DAAD. Compruébalo antes de empezar.",
+      "Grado en un área afín, por lo general de cuatro años y con notas del tercio superior.",
+      "Al menos dos años de experiencia posterior al grado.",
+      "Título obtenido, normalmente, hace seis años como máximo.",
+      "Inglés: IELTS 6 o equivalente. Los cursos en alemán piden DSH 2 o TestDaF 4.",
+    ],
+    officialUrl: "https://www.daad.de/go/en/stipa50076777",
+    sourceName: "DAAD",
+    sourceTier: "B",
+    lastVerified: "2026-12-27",
+  },
+  {
+    slug: "becas-excelencia-gobierno-suizo-2027-2028",
+    category: "beca",
+    countrySlug: "suiza",
+    title: "Becas de Excelencia del Gobierno Suizo 2027-2028",
+    summary:
+      "Becas para investigar en Suiza después de la maestría, en cualquier disciplina. Hay también becas para una primera maestría artística, reservadas a algunos países.",
+    level: "Investigación y maestría artística",
+    levels: ["investigacion", "maestria"],
+    areas: ["todas"],
+    fundingNote: "2.450 CHF al mes",
+    deadlineNote:
+      "La solicitud abrió el 20 de agosto de 2026 y cada país tiene su plazo. Consulta con la embajada suiza en el tuyo.",
+    benefits: ["2.450 CHF al mes.", "La solicitud es gratuita."],
+    requirements: [
+      "Tener como máximo 35 años.",
+      "Para investigación: maestría terminada y una persona en Suiza que dirija académicamente el proyecto.",
+      "Presentar la solicitud a través de la representación diplomática suiza.",
+    ],
+    officialUrl: "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships",
+    sourceName: "Secretaría de Estado suiza de Educación e Investigación (SEFRI)",
+    sourceTier: "B",
+    lastVerified: "2026-12-26",
+  },
+  {
+    slug: "chevening-2027-2028",
+    category: "beca",
+    countrySlug: "reino-unido",
+    title: "Chevening 2027-2028",
+    summary:
+      "Beca del Gobierno británico para una maestría de un año en el Reino Unido, dirigida a profesionales con capacidad de liderazgo que después vuelvan a su país.",
+    level: "Maestría",
+    levels: ["maestria"],
+    areas: ["todas"],
+    funding: "completa",
+    fundingNote: "Matrícula, gastos de vida y viajes de ida y vuelta",
+    manualStatus: "cerrada",
+    deadlineNote: "La edición 2027-2028 cerró en octubre de 2026. La próxima aún no tiene fecha publicada.",
+    benefits: ["Matrícula.", "Gastos de vida.", "Vuelos de ida y vuelta."],
+    requirements: [
+      "Tener la nacionalidad de un país participante.",
+      "Al menos dos años de experiencia laboral (2.800 horas) después del grado.",
+      "Solicitar tres maestrías distintas en universidades británicas y obtener una oferta incondicional.",
+      "Volver a tu país durante al menos dos años al terminar.",
+    ],
+    applicationUrl: "https://www.chevening.org/",
+    officialUrl: "https://www.chevening.org/scholarships/who-can-apply/eligibility/",
+    sourceName: "Chevening",
+    sourceTier: "B",
+    lastVerified: "2026-12-27",
+  },
 ];
 
-export const researchedGrants: Opportunity[] = grants.map((g) => ({ ...g, summary: plainTextToBlocks(g.summary) }));
+export const researchedGrants: Opportunity[] = grants.map((g) => ({ ...g, summary: textToBlocks([g.summary]) }));

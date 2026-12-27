@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CATEGORY_LABEL, FUNDING_LABEL, type Country, type Opportunity, type OpportunityCategory } from "@/lib/types";
 import { formatClosingDate } from "@/lib/dates";
 import { getLifecycle, type LifecycleStatus } from "@/lib/lifecycle";
+import { SaveButton } from "./save-button";
 import { RichSummary } from "./rich-summary";
 
 export const APPLY_LABEL: Record<OpportunityCategory, string> = {
@@ -70,6 +71,9 @@ export function OpportunityRow({
         ) : null}
         {o.level ? <p className="mt-2 text-sm">{o.level}</p> : null}
         {coverage ? <p className="text-sm">{coverage}</p> : null}
+        {o.category === "beca" ? (
+          <SaveButton slug={o.slug} title={o.title} className="relative z-10 -ml-1 mt-1 px-1 py-1.5 text-sm" />
+        ) : null}
       </div>
 
       {similar.length > 0 ? (

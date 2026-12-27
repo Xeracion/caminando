@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getCountries } from "@/lib/data/countries";
 import { getSiteSettings } from "@/lib/data/site-settings";
+import { isNewsletterEnabled } from "@/lib/newsletter";
 import { PAM_GUERRERO_WEBSITE, PAM_GUERRERO_INSTAGRAM } from "@/lib/pam-guerrero";
 import { getAccessibleExternalLinkProps } from "@/lib/a11y";
 import { InstagramIcon } from "./instagram-icon";
@@ -54,18 +55,30 @@ export async function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="font-body text-sm font-semibold">Historias</h3>
+            <h3 className="font-body text-sm font-semibold">Aprende</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/historias" className="hover:text-wine">
-                  Todas las historias
+                <Link href="/guias" className="hover:text-wine">
+                  Guías
                 </Link>
               </li>
               <li>
-                <Link href="/#newsletter" className="hover:text-wine">
-                  Newsletter
+                <Link href="/recursos" className="hover:text-wine">
+                  Recursos y plantillas
                 </Link>
               </li>
+              <li>
+                <Link href="/historias" className="hover:text-wine">
+                  Historias
+                </Link>
+              </li>
+              {isNewsletterEnabled ? (
+                <li>
+                  <Link href="/#newsletter" className="hover:text-wine">
+                    Newsletter
+                  </Link>
+                </li>
+              ) : null}
             </ul>
           </div>
 

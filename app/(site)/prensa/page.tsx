@@ -56,8 +56,7 @@ export default async function PrensaPage() {
             <h2 className="text-xl font-semibold">Logotipo</h2>
             <p className="mt-2 text-sm text-ink-muted">
               El kit de logotipos descargables está en preparación. Mientras tanto, el wordmark oficial es{" "}
-              <Wordmark className="text-base align-middle" /> — azul marino con &quot;.lat&quot; en naranja sobre
-              blanco, o blanco con &quot;.lat&quot; en naranja sobre azul marino. Escribe a prensa para recibir los
+              <Wordmark className="text-base align-middle" />, en burgundy sobre blanco o en blanco sobre burgundy. Escribe a prensa para recibir los
               archivos directamente.
             </p>
           </div>

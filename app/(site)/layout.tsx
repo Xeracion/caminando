@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Hanken_Grotesk, Newsreader } from "next/font/google";
-import { draftMode } from "next/headers";
-import { VisualEditing } from "next-sanity/visual-editing";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -41,9 +39,7 @@ const THEME_INIT_SCRIPT = `
 })();
 `;
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const { isEnabled: isDraft } = await draftMode();
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // suppressHydrationWarning: the inline script below adds "reveal-js"
     // before hydration based on client-only state (matchMedia), so the
@@ -71,7 +67,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {children}
         <SiteFooter />
         <ScrollReveal />
-        {isDraft ? <VisualEditing /> : null}
       </body>
     </html>
   );

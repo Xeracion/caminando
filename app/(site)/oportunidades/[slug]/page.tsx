@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { toPlainText } from "@portabletext/react";
 import { APPLY_LABEL, OpportunityRow, StatusLabel } from "@/components/opportunity-row";
+import { PamNote } from "@/components/pam-note";
+import { SaveButton } from "@/components/save-button";
 import { RichSummary } from "@/components/rich-summary";
 import { getOpportunities, getOpportunity } from "@/lib/data/opportunities";
 import { getCountries, getCountry } from "@/lib/data/countries";
@@ -167,6 +169,19 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
                 {APPLY_LABEL[o.category]}
               </a>
             ) : null}
+            {o.category === "beca" ? (
+              <div className="mt-2 flex flex-wrap gap-x-6">
+                <SaveButton slug={o.slug} title={o.title} className="py-3" />
+                {!closed && o.closingDate ? (
+                  <a
+                    href={`/oportunidades/${o.slug}/calendario`}
+                    className="py-3 font-semibold text-wine underline-offset-4 hover:underline"
+                  >
+                    Añadir al calendario
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
           </aside>
 
           <div className="max-w-2xl">
@@ -176,12 +191,21 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
               </p>
             ) : null}
             <RichSummary value={o.summary} className="text-xl leading-relaxed" />
+            <PamNote note={o.pamNote} />
             <ListSection title="Qué cubre" items={o.benefits} />
             <ListSection title="Requisitos" items={o.requirements} />
             <ListSection title="Documentos" items={o.documents} />
             {o.category === "beca" ? (
               <p className="mt-12 text-ink-muted">
-                Caminando.lat no gestiona esta beca. Las bases que publica la institución son las que valen: revísalas
+                ¿Primera vez que postulas? Empieza por{" "}
+                <Link href="/guias" className="text-wine underline underline-offset-4">
+                  las guías
+                </Link>{" "}
+                y{" "}
+                <Link href="/recursos" className="text-wine underline underline-offset-4">
+                  las plantillas
+                </Link>
+                . Caminando.lat no gestiona esta beca. Las bases que publica la institución son las que valen: revísalas
                 antes de postular.
               </p>
             ) : null}

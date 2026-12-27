@@ -13,8 +13,6 @@ export async function AboutPam() {
         <EditorialPhoto
           src={settings.founderImageUrl}
           alt={settings.founderImageAlt ?? "Pam Guerrero"}
-          dataAttribute={settings.founderImageDataAttribute}
-          tone="warm"
           sizes="(min-width: 1024px) 40vw, 100vw"
           className="aspect-[4/5]"
         />
@@ -22,17 +20,11 @@ export async function AboutPam() {
         <div>
           {settings.aboutTeaserEyebrow ? <p className="mb-4 text-paper/80">{settings.aboutTeaserEyebrow}</p> : null}
           <h2 className="text-4xl font-medium tracking-[-0.01em] sm:text-5xl">
-            {settings.aboutTeaserTitle || "Un proyecto de Pam Guerrero"}
+            {settings.aboutTeaserTitle || "Quien te guía ya ganó cinco becas"}
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-paper/85">
-            {settings.aboutTeaserBody1 || (
-              <>
-                Caminando.lat nació de una pregunta simple que Pam escuchaba una y otra vez: &ldquo;¿cómo le
-                hiciste?&rdquo;. Después de construir su propio camino fuera de Latinoamérica, decidió convertir lo
-                que aprendió —becas reales, procesos de visa, lo que nadie cuenta— en una plataforma para que ese
-                primer paso no dependa de tener el contacto correcto.
-              </>
-            )}
+            {settings.aboutTeaserBody1 ||
+              "Pam Guerrero ganó becas para estudiar en Ecuador, en la Universidad de Girona, en China y en Malta, y hace poco una de la Unión Europea. Es doctora en Turismo y fue docente universitaria en Ecuador."}
           </p>
           <p className="mt-4 max-w-xl text-paper/85">
             {settings.aboutTeaserBody2 ||

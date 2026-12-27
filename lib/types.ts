@@ -13,7 +13,7 @@ export interface Country {
   tagline: string;
 }
 
-/** Loosely typed Portable Text — avoids a hard dependency on Sanity's types in the app layer. */
+/** Loosely typed Portable Text — enough for the blocks built in lib/portable-text.ts. */
 export type PortableTextBlock = { _type: string } & Record<string, unknown>;
 
 export type StudyLevel = "pregrado" | "maestria" | "doctorado" | "investigacion" | "curso";
@@ -82,6 +82,18 @@ export interface Opportunity {
   benefits?: string[];
   requirements?: string[];
   documents?: string[];
+  /** Pam's own advice on this call. Only her words, never drafted for her. */
+  pamNote?: string;
+}
+
+export interface Guide {
+  slug: string;
+  title: string;
+  dek: string;
+  updated?: string;
+  /** Pam has read and stands behind it; adds her byline. Set only when she has said so. */
+  reviewedByPam?: boolean;
+  body: PortableTextBlock[];
 }
 
 export interface Story {
@@ -94,8 +106,6 @@ export interface Story {
   readingMinutes: number;
   imageUrl?: string;
   imageAlt?: string;
-  /** Opaque data-sanity attribute string — lets clicking the photo open /studio to this field. */
-  imageDataAttribute?: string;
   body?: PortableTextBlock[];
 }
 
@@ -113,22 +123,16 @@ export interface TimelineEntry {
 export interface SiteSettings {
   heroImageUrl?: string;
   heroImageAlt?: string;
-  heroImageDataAttribute?: string;
   founderImageUrl?: string;
   founderImageAlt?: string;
-  founderImageDataAttribute?: string;
   quickAccessEstudiarImageUrl?: string;
   quickAccessEstudiarImageAlt?: string;
-  quickAccessEstudiarImageDataAttribute?: string;
   quickAccessTrabajarImageUrl?: string;
   quickAccessTrabajarImageAlt?: string;
-  quickAccessTrabajarImageDataAttribute?: string;
   quickAccessMigrarImageUrl?: string;
   quickAccessMigrarImageAlt?: string;
-  quickAccessMigrarImageDataAttribute?: string;
   quickAccessHistoriasImageUrl?: string;
   quickAccessHistoriasImageAlt?: string;
-  quickAccessHistoriasImageDataAttribute?: string;
 
   heroEyebrow?: string;
   heroHeadline?: string;
@@ -146,8 +150,6 @@ export interface SiteSettings {
   aboutPageIntro?: string;
   aboutPageMission?: string;
   aboutPageCtaLabel?: string;
-  timeline?: TimelineEntry[];
-  mentionsEmptyText?: string;
 
   oportunidadesHeader?: PageHeaderCopy;
   becasHeader?: PageHeaderCopy;

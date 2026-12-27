@@ -5,10 +5,11 @@ import { getSiteSettings } from "@/lib/data/site-settings";
 
 const NAV = [
   { href: "/becas", label: "Becas" },
-  { href: "/trabajo", label: "Trabajo" },
-  { href: "/migracion", label: "Migración" },
+  { href: "/guias", label: "Guías" },
+  { href: "/recursos", label: "Recursos" },
   { href: "/historias", label: "Historias" },
   { href: "/sobre-pam", label: "Sobre nosotros" },
+  { href: "/guardadas", label: "Guardadas" },
 ];
 
 export async function SiteHeader() {

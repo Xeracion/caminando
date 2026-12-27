@@ -29,8 +29,9 @@ Abre [http://localhost:3000](http://localhost:3000).
 - **Búsqueda** (`lib/search.ts`): filtros combinables que viven en la URL. Una
   beca que no declara un dato aparece como "por confirmar", nunca como
   coincidencia.
-- **Panel** en `/studio` (Sanity). Lo que se escribe allí manda sobre los datos
-  de `lib/data/seed/`.
+- **Contenido en el repositorio** (`lib/data/seed/`): becas, historias, guías,
+  países y textos. Cada cambio publicado en `main` actualiza la web. Las fotos
+  están en `public/images/`.
 - **Boletín y alertas** (`lib/newsletter.ts`): se activan con
   `NEWSLETTER_WEBHOOK_URL`.
 - **Arquitectura SEO**: metadata por página, `sitemap.ts`/`robots.ts`,
@@ -47,5 +48,5 @@ components/           Componentes de UI compartidos
 lib/types.ts          Modelo de datos
 lib/lifecycle.ts       Motor de ciclo de vida de oportunidades
 lib/search.ts          Filtros y buscador
-lib/data/              Lectura de Sanity y datos verificados del repo
+lib/data/              Contenido del sitio (en `seed/`) y sus lectores
 ```

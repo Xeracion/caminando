@@ -24,7 +24,7 @@ const ITEMS = [
   {
     href: "/migracion",
     title: "Migrar",
-    copy: "Rutas explicadas paso a paso: de estudio o trabajo a la residencia permanente.",
+    copy: "Rutas para pasar de los estudios o el trabajo a la residencia.",
     category: "migracion" as const,
     imageKey: "quickAccessMigrar" as const,
   },
@@ -42,7 +42,6 @@ function cardImage(settings: SiteSettings, item: (typeof ITEMS)[number]) {
   return {
     src: settings[`${key}ImageUrl`],
     alt: settings[`${key}ImageAlt`] ?? item.title,
-    dataAttribute: settings[`${key}ImageDataAttribute`],
   };
 }
 
@@ -70,7 +69,6 @@ export async function QuickAccess() {
               <EditorialPhoto
                 src={image.src}
                 alt={image.alt}
-                dataAttribute={image.dataAttribute}
                 sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 7rem"
                 className="aspect-[4/5] w-28 shrink-0 self-start sm:mb-5 sm:w-auto"
               />

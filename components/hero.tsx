@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { EditorialPhoto } from "./editorial-photo";
 import { SearchSentence } from "./search-sentence";
 import { getSiteSettings } from "@/lib/data/site-settings";
@@ -17,12 +18,18 @@ export async function Hero() {
             {settings.heroSubheadline ||
               "Becas internacionales para latinoamericanos, con requisitos claros, fechas límite y enlace a la fuente oficial."}
           </p>
+          <p className="mt-5">
+            Con{" "}
+            <Link href="/sobre-pam" className="font-semibold text-wine underline underline-offset-4">
+              Pam Guerrero
+            </Link>
+            , doctora en Turismo y ganadora de cinco becas.
+          </p>
         </div>
         <div className="lg:col-span-5">
           <EditorialPhoto
             src={settings.heroImageUrl}
             alt={settings.heroImageAlt ?? "Foto principal"}
-            dataAttribute={settings.heroImageDataAttribute}
             sizes="(min-width: 1024px) 40vw, 100vw"
             className="aspect-[4/3] lg:aspect-[4/5]"
             priority

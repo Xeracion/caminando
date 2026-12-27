@@ -15,8 +15,6 @@ export async function StoryCard({ story, large = false, sideBySide = false }: { 
       <EditorialPhoto
         src={story.imageUrl}
         alt={story.imageAlt ?? destination}
-        dataAttribute={story.imageDataAttribute}
-        tone="warm"
         sizes={large ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
         className={`mb-5 aspect-[4/3] ${sideBySide ? "lg:mb-0" : ""}`}
       />

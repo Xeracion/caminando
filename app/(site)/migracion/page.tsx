@@ -53,11 +53,11 @@ export default async function MigracionPage({ searchParams }: { searchParams: Se
 
         {guides.length === 0 ? (
           <div className="rounded-sm border border-dashed border-line-strong p-10 text-center">
-            <p className="text-lg font-semibold">Todavía no tenemos una guía de migración para {country?.name}.</p>
+            <p className="text-lg font-semibold">Todavía no tenemos guías de migración{country ? ` para ${country.name}` : ""}.</p>
             <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
-              Publicamos guías nuevas cada semana.{" "}
-              <Link href="/migracion" className="text-wine hover:underline">
-                Explora las rutas disponibles
+              Mientras tanto, una beca puede ser el primer paso.{" "}
+              <Link href="/becas" className="text-wine underline underline-offset-4">
+                Busca la tuya
               </Link>
               .
             </p>

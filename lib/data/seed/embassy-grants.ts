@@ -1,6 +1,5 @@
 import type { Opportunity } from "../../types";
-import { plainTextToBlocks } from "../../portable-text";
-import { researchedGrants } from "./researched-grants";
+import { textToBlocks } from "../../portable-text";
 
 const VERIFIED = "2026-12-27";
 
@@ -10,14 +9,11 @@ const UNCONFIRMED_DEADLINE =
 
 /**
  * Grants agreed with the Embassy of Ecuador in Spain, checked field by field
- * against each institution's own page. They serve two purposes (see
- * lib/data/opportunities.ts): fallback content while Sanity is unreachable,
- * and the source of the structured fields a CMS entry with the same slug
- * hasn't filled in yet. Whatever is typed in /studio always wins.
+ * against each institution's own page.
  *
  * Never add an entry, amount or date here without an official source.
  */
-const embassyGrants: (Omit<Opportunity, "summary"> & { summary: string })[] = [
+const open: (Omit<Opportunity, "summary"> & { summary: string })[] = [
   {
     slug: "500-becas-umet-para-ecuatorianos-as-en-espana",
     category: "beca",
@@ -156,6 +152,7 @@ const embassyGrants: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     levels: ["pregrado", "maestria"],
     funding: "parcial",
     fundingNote: "Entre el 10 % y el 50 % de la matrícula",
+    closingDate: "2027-03-30",
     deadlineNote: UNCONFIRMED_DEADLINE,
     benefits: [
       "Grado presencial: 10 % con nota media de 8, 15 % con 9 y 30 % con 9,5.",
@@ -175,58 +172,113 @@ const embassyGrants: (Omit<Opportunity, "summary"> & { summary: string })[] = [
   },
 ];
 
-const migrationGuides: (Omit<Opportunity, "summary"> & { summary: string })[] = [
+/**
+ * Calls whose deadline has passed, kept as Pam entered them and not re-checked
+ * (no lastVerified). They stay online so old links work and point to open ones.
+ */
+const past: typeof open = [
   {
-    slug: "alemania-migracion-tarjeta-azul-ue",
-    category: "migracion",
-    countrySlug: "alemania",
-    title: "Ruta: de oferta de trabajo a Tarjeta Azul de la UE",
-    summary:
-      "Guía paso a paso de cómo un profesional latinoamericano con oferta de empleo calificado puede tramitar la Tarjeta Azul y, con el tiempo, la residencia permanente.",
-    lastReviewed: "2026-07-01",
-    route: "trabajo-residencia",
-    sourceName: "Guía editorial Caminando.lat",
-    sourceTier: "B",
-  },
-  {
-    slug: "canada-migracion-express-entry-desde-estudio",
-    category: "migracion",
-    countrySlug: "canada",
-    title: "Ruta: de estudiante internacional a residencia permanente",
-    summary:
-      "Cómo encadenar un permiso de estudios, un permiso de trabajo postgraduación y el sistema Express Entry para llegar a la residencia permanente en Canadá.",
-    lastReviewed: "2026-06-15",
-    route: "estudio-residencia",
-    sourceName: "Guía editorial Caminando.lat",
-    sourceTier: "B",
-  },
-  {
-    slug: "portugal-migracion-visado-d7-rentas-pasivas",
-    category: "migracion",
-    countrySlug: "portugal",
-    title: "Ruta: visado D7 para quienes viven de rentas o ahorros",
-    summary:
-      "Qué se necesita demostrar en ingresos pasivos o ahorro para solicitar el visado D7 y mudarse a Portugal sin depender de un empleador.",
-    lastReviewed: "2026-05-20",
-    route: "rentas-pasivas",
-    sourceName: "Guía editorial Caminando.lat",
-    sourceTier: "B",
-  },
-  {
-    slug: "espana-migracion-reagrupacion-familiar",
-    category: "migracion",
+    slug: "becas-de-formacion-oficial-en-espana-para-ecuatorianos",
+    category: "beca",
     countrySlug: "espana",
-    title: "Ruta: reagrupación familiar en España",
+    title: "Becas de formación oficial en España para ecuatorianos/as",
     summary:
-      "Qué vínculo familiar califica, qué documentos pide consulado y cuánto suele tardar el proceso de reagrupación hacia España.",
-    lastReviewed: "2026-04-10",
-    route: "reunificacion-familiar",
-    sourceName: "Guía editorial Caminando.lat",
+      "Programa de Grupo Aranda, en colaboración con la Embajada del Ecuador en España, para cursar Certificados de Profesionalidad o Grados Superiores de Formación Profesional. Dirigido a personas ecuatorianas que residen en Ecuador o en España.",
+    level: "Formación Profesional",
+    levels: ["curso"],
+    closingDate: "2026-12-15",
+    applicationUrl: "https://grupoarandainternacional.com/visado-estudiante-espana/landing-ecuador/",
+    nationalities: ["EC"],
+    sourceName: "Grupo Aranda",
+    sourceTier: "B",
+  },
+  {
+    slug: "becas-talentum-ecuador-para-masteres-ucm",
+    category: "beca",
+    countrySlug: "espana",
+    title: "Becas Talentum Ecuador para Másteres UCM",
+    summary:
+      "Descuentos en la matrícula de másteres de formación permanente de la Universidad Complutense de Madrid en inteligencia artificial, Big Data, ciberseguridad y marketing, impulsados por la Embajada del Ecuador en España y Ntic Master.",
+    level: "Maestría",
+    levels: ["maestria"],
+    areas: ["ingenieria", "negocios"],
+    fundingNote: "Descuento de matrícula según modalidad y expediente",
+    closingDate: "2026-10-30",
+    applicationUrl: "https://masterucm.com/becas-talentum-ecuador/",
+    nationalities: ["EC"],
+    sourceName: "Universidad Complutense de Madrid",
+    sourceTier: "B",
+  },
+  {
+    slug: "beca-del-50-para-master-en-gestion-hospitalaria-y-servicios-de-salud",
+    category: "beca",
+    countrySlug: "espana",
+    title: "Beca del 50 % para Máster en Gestión Hospitalaria y Servicios de Salud",
+    summary:
+      "Media beca de CDEI Business School para profesionales con licenciatura y entre 8 y 12 años de experiencia, al menos tres de ellos en cargos de mando o dirección.",
+    level: "Maestría",
+    levels: ["maestria"],
+    areas: ["salud"],
+    funding: "parcial",
+    fundingNote: "50 % de la matrícula",
+    closingDate: "2026-09-30",
+    applicationUrl: "https://cdei.es/landings/mghss-becas",
+    sourceName: "CDEI Business School",
+    sourceTier: "B",
+  },
+  {
+    slug: "becas-mbtu-business-school-para-ecuatorianos-as-en-espana",
+    category: "beca",
+    countrySlug: "espana",
+    title: "Becas MBTU Business School para ecuatorianos/as en España",
+    summary:
+      "Becas para obtener una licenciatura en línea, dirigidas a personas ecuatorianas en España con al menos cuatro años de experiencia profesional relacionada con el programa.",
+    level: "Pregrado",
+    levels: ["pregrado"],
+    fundingNote: "Beca completa en programas seleccionados",
+    closingDate: "2026-09-29",
+    applicationUrl: "https://www.mbtu-bs.es/becas-embajada/",
+    nationalities: ["EC"],
+    sourceName: "MBTU Business School",
+    sourceTier: "B",
+  },
+  {
+    slug: "becas-eude-para-ecuatorianos-as-residentes-en-espana",
+    category: "beca",
+    countrySlug: "espana",
+    title: "Becas EUDE para ecuatorianos/as residentes en España",
+    summary:
+      "Convocatoria de EUDE Business School, en convenio con la Embajada del Ecuador en España, para másteres en línea y presenciales en áreas como empresa, marketing, finanzas, logística e inteligencia artificial.",
+    level: "Maestría",
+    levels: ["maestria"],
+    areas: ["negocios"],
+    funding: "parcial",
+    fundingNote: "Hasta el 85 %",
+    closingDate: "2026-08-31",
+    applicationUrl: "https://landings.eude.es/landing-becas-embajada-ecuador/",
+    nationalities: ["EC"],
+    sourceName: "EUDE Business School",
+    sourceTier: "B",
+  },
+  {
+    slug: "ayudas-al-estudio-de-planeta-formacion-y-universidades-para-ecuatorianos-as",
+    category: "beca",
+    countrySlug: "espana",
+    title: "Ayudas al estudio de Planeta Formación y Universidades para ecuatorianos/as",
+    summary:
+      "Convocatoria de 204 ayudas, en colaboración con la Embajada del Ecuador en España, para formación profesional, grados y másteres en las instituciones de Planeta Formación y Universidades.",
+    level: "Formación Profesional, Pregrado y Maestría",
+    levels: ["curso", "pregrado", "maestria"],
+    fundingNote: "50 %, 75 % o 100 % de los gastos de docencia",
+    closingDate: "2026-07-13",
+    applicationUrl: "https://ayudasestudioecu.planetaformacion.com/",
+    nationalities: ["EC"],
+    sourceName: "Planeta Formación y Universidades",
     sourceTier: "B",
   },
 ];
 
-export const seedOpportunities: Opportunity[] = [
-  ...[...embassyGrants, ...migrationGuides].map((o) => ({ ...o, summary: plainTextToBlocks(o.summary) })),
-  ...researchedGrants,
-];
+export const embassyGrants: Opportunity[] = [...open, ...past].map((o) => ({
+  ...o,
+  summary: textToBlocks([o.summary]),
+}));

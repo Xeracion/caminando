@@ -43,10 +43,10 @@ export default async function GuidePage({ params }: Params) {
         }}
       />
       <article className="mx-auto max-w-3xl px-6 pb-20 pt-10 sm:pt-14">
-        <Link href="/guias" className="font-semibold text-wine underline-offset-4 hover:underline">
+        <Link href="/guias" className="font-semibold text-navy-light underline-offset-4 hover:underline">
           <span aria-hidden="true">← </span>Todas las guías
         </Link>
-        <h1 className="mt-8 text-[2.4rem] font-medium leading-[1.06] tracking-[-0.015em] text-wine sm:text-6xl">
+        <h1 className="mt-8 text-[2.4rem] font-medium leading-[1.06] tracking-[-0.015em] sm:text-6xl">
           {guide.title}
         </h1>
         <p className="mt-5 text-xl leading-relaxed text-ink-muted">{guide.dek}</p>
@@ -54,7 +54,7 @@ export default async function GuidePage({ params }: Params) {
           {guide.reviewedByPam ? (
             <>
               Revisada por{" "}
-              <Link href="/sobre-pam" className="text-wine underline underline-offset-4">
+              <Link href="/sobre-pam" className="text-navy-light underline underline-offset-4">
                 Pam Guerrero
               </Link>
               .{" "}
@@ -66,10 +66,10 @@ export default async function GuidePage({ params }: Params) {
           <PortableText value={guide.body} />
         </div>
         <p className="mt-12 flex flex-col gap-4 sm:flex-row">
-          <Link href="/becas" className="bg-wine px-7 py-4 text-center font-semibold text-paper hover:bg-wine-deep">
+          <Link href="/becas" className="bg-sun px-7 py-4 text-center font-semibold text-navy-deep hover:bg-sun-deep">
             Buscar becas
           </Link>
-          <Link href="/recursos" className="border border-wine px-7 py-4 text-center font-semibold text-wine">
+          <Link href="/recursos" className="border border-navy-light px-7 py-4 text-center font-semibold text-navy-light">
             Ver plantillas
           </Link>
         </p>

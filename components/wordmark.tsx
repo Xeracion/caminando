@@ -5,8 +5,8 @@
  */
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <span className={`font-body font-extrabold tracking-tight ${className}`}>
-      Caminando<span className="text-wine">.lat</span>
+    <span className={`font-logo font-black tracking-tight ${className}`}>
+      Caminando<span className="text-sun-deep">.lat</span>
     </span>
   );
 }

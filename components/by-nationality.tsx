@@ -16,7 +16,7 @@ export function ByNationality() {
             <li key={n.code} className="border-b border-line">
               <Link
                 href={nationalityPath(n.name)}
-                className="block py-3 font-display text-lg hover:text-wine hover:underline hover:underline-offset-4 sm:text-xl"
+                className="block py-3 font-display text-lg hover:text-navy-light hover:underline hover:underline-offset-4 sm:text-xl"
               >
                 {n.name}
               </Link>

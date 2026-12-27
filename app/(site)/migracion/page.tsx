@@ -45,7 +45,7 @@ export default async function MigracionPage({ searchParams }: { searchParams: Se
         {country ? (
           <p className="mb-10 text-sm text-ink-muted">
             Mostrando rutas para <span className="font-semibold text-ink">{country.name}</span>.{" "}
-            <Link href="/migracion" className="text-wine hover:underline">
+            <Link href="/migracion" className="text-navy-light hover:underline">
               Ver todas
             </Link>
           </p>
@@ -56,7 +56,7 @@ export default async function MigracionPage({ searchParams }: { searchParams: Se
             <p className="text-lg font-semibold">Todavía no tenemos guías de migración{country ? ` para ${country.name}` : ""}.</p>
             <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
               Mientras tanto, una beca puede ser el primer paso.{" "}
-              <Link href="/becas" className="text-wine underline underline-offset-4">
+              <Link href="/becas" className="text-navy-light underline underline-offset-4">
                 Busca la tuya
               </Link>
               .

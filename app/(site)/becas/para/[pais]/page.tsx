@@ -62,7 +62,7 @@ export default async function NationalityPage({ params }: Params) {
         ))}
         <Link
           href={`/becas?nacionalidad=${n.code}`}
-          className="inline-block bg-wine px-7 py-4 font-semibold text-paper transition-colors hover:bg-wine-deep"
+          className="inline-block bg-sun px-7 py-4 font-semibold text-navy-deep transition-colors hover:bg-sun-deep"
         >
           Filtrar por nivel, área y destino
         </Link>

@@ -55,7 +55,7 @@ export function MobileNav({ navItems, ctaLabel }: { navItems: NavItem[]; ctaLabe
           </nav>
           <Link
             href="/becas"
-            className="mt-6 flex items-center justify-center bg-wine px-4 py-4 font-semibold text-paper transition-colors hover:bg-wine-deep"
+            className="mt-6 flex items-center justify-center bg-sun px-4 py-4 font-semibold text-navy-deep transition-colors hover:bg-sun-deep"
           >
             {ctaLabel}
           </Link>

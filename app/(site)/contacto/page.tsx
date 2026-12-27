@@ -47,7 +47,7 @@ export default async function ContactoPage() {
             <div key={r.title} data-reveal className="rounded-sm border border-line bg-surface p-7">
               <h3 className="text-xl font-semibold">{r.title}</h3>
               <p className="mt-2 text-sm text-ink-muted">{r.body}</p>
-              <a href={`mailto:${r.email}`} className="mt-5 inline-block font-data text-sm font-semibold text-wine hover:underline">
+              <a href={`mailto:${r.email}`} className="mt-5 inline-block font-data text-sm font-semibold text-navy-light hover:underline">
                 {r.email}
               </a>
             </div>

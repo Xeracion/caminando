@@ -14,7 +14,7 @@ export async function FeaturedOpportunities() {
     <section className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
       <div className="flex flex-wrap items-end justify-between gap-4 pb-8">
         <h2 className="text-4xl font-medium tracking-[-0.01em] sm:text-5xl">Becas vigentes</h2>
-        <Link href="/becas" className="font-semibold text-wine underline underline-offset-4">
+        <Link href="/becas" className="font-semibold text-navy-light underline underline-offset-4">
           {current.length === 1 ? "Ver el directorio" : `Ver las ${current.length} becas`}
         </Link>
       </div>

@@ -13,7 +13,7 @@ export const APPLY_LABEL: Record<OpportunityCategory, string> = {
 
 const STATUS_STYLE: Record<LifecycleStatus, string> = {
   "por-cerrar": "bg-urgent-bg px-2 py-0.5 text-urgent-text",
-  abierta: "text-wine",
+  abierta: "text-navy-light",
   proxima: "text-ink",
   consultar: "text-ink",
   cerrada: "text-ink-muted",
@@ -56,7 +56,7 @@ export function OpportunityRow({
         <Heading className="mt-1 text-2xl font-medium leading-snug">
           <Link
             href={`/oportunidades/${o.slug}`}
-            className="decoration-1 underline-offset-4 after:absolute after:inset-0 group-hover:text-wine group-hover:underline"
+            className="decoration-1 underline-offset-4 after:absolute after:inset-0 group-hover:text-navy-light group-hover:underline"
           >
             {o.title}
           </Link>
@@ -82,7 +82,7 @@ export function OpportunityRow({
           {similar.map((s, i) => (
             <span key={s.slug}>
               {i > 0 ? "; " : ""}
-              <Link href={`/oportunidades/${s.slug}`} className="text-wine underline underline-offset-2">
+              <Link href={`/oportunidades/${s.slug}`} className="text-navy-light underline underline-offset-2">
                 {s.title}
               </Link>
             </span>

@@ -73,7 +73,7 @@ export async function QuickAccess() {
                 className="aspect-[4/5] w-28 shrink-0 self-start sm:mb-5 sm:w-auto"
               />
               <div>
-              <h3 className="text-3xl font-medium text-wine underline-offset-4 group-hover:underline">{item.title}</h3>
+              <h3 className="text-3xl font-medium underline-offset-4 group-hover:underline">{item.title}</h3>
               <p className="mt-2 text-ink-muted">{item.copy}</p>
               <p className="mt-3 font-data text-sm font-semibold">{countLabel(opportunities, item.category, stories.length)}</p>
               </div>

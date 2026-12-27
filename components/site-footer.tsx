@@ -19,22 +19,22 @@ export async function SiteFooter() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/oportunidades" className="hover:text-wine">
+                <Link href="/oportunidades" className="hover:text-navy-light">
                   Directorio completo
                 </Link>
               </li>
               <li>
-                <Link href="/becas" className="hover:text-wine">
+                <Link href="/becas" className="hover:text-navy-light">
                   Becas
                 </Link>
               </li>
               <li>
-                <Link href="/trabajo" className="hover:text-wine">
+                <Link href="/trabajo" className="hover:text-navy-light">
                   Trabajo
                 </Link>
               </li>
               <li>
-                <Link href="/migracion" className="hover:text-wine">
+                <Link href="/migracion" className="hover:text-navy-light">
                   Migración
                 </Link>
               </li>
@@ -46,7 +46,7 @@ export async function SiteFooter() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {countries.slice(0, 5).map((c) => (
                 <li key={c.slug}>
-                  <Link href={`/paises/${c.slug}`} className="hover:text-wine">
+                  <Link href={`/paises/${c.slug}`} className="hover:text-navy-light">
                     {c.name}
                   </Link>
                 </li>
@@ -58,23 +58,23 @@ export async function SiteFooter() {
             <h3 className="font-body text-sm font-semibold">Aprende</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/guias" className="hover:text-wine">
+                <Link href="/guias" className="hover:text-navy-light">
                   Guías
                 </Link>
               </li>
               <li>
-                <Link href="/recursos" className="hover:text-wine">
+                <Link href="/recursos" className="hover:text-navy-light">
                   Recursos y plantillas
                 </Link>
               </li>
               <li>
-                <Link href="/historias" className="hover:text-wine">
+                <Link href="/historias" className="hover:text-navy-light">
                   Historias
                 </Link>
               </li>
               {isNewsletterEnabled ? (
                 <li>
-                  <Link href="/#newsletter" className="hover:text-wine">
+                  <Link href="/#newsletter" className="hover:text-navy-light">
                     Newsletter
                   </Link>
                 </li>
@@ -86,17 +86,17 @@ export async function SiteFooter() {
             <h3 className="font-body text-sm font-semibold">Compañía</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/sobre-pam" className="hover:text-wine">
+                <Link href="/sobre-pam" className="hover:text-navy-light">
                   Sobre nosotros
                 </Link>
               </li>
               <li>
-                <Link href="/prensa" className="hover:text-wine">
+                <Link href="/prensa" className="hover:text-navy-light">
                   Prensa
                 </Link>
               </li>
               <li>
-                <Link href="/contacto" className="hover:text-wine">
+                <Link href="/contacto" className="hover:text-navy-light">
                   Contacto
                 </Link>
               </li>
@@ -106,13 +106,13 @@ export async function SiteFooter() {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-line pt-8 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <a href={PAM_GUERRERO_WEBSITE} {...getAccessibleExternalLinkProps("Ir a PamGuerrero.com")} className="hover:text-wine">
+            <a href={PAM_GUERRERO_WEBSITE} {...getAccessibleExternalLinkProps("Ir a PamGuerrero.com")} className="hover:text-navy-light">
               {settings.footerTagline || "Un proyecto de Pam Guerrero"}
             </a>
             <a
               href={PAM_GUERRERO_INSTAGRAM}
               {...getAccessibleExternalLinkProps("Instagram de Pam Guerrero")}
-              className="text-ink-muted transition-colors hover:text-wine"
+              className="text-ink-muted transition-colors hover:text-navy-light"
             >
               <InstagramIcon />
             </a>

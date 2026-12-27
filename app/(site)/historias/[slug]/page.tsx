@@ -48,7 +48,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
       />
 
       <div className="mx-auto max-w-3xl px-6 pb-6 pt-16">
-        <Link href="/historias" className="text-sm font-semibold text-wine hover:underline">
+        <Link href="/historias" className="text-sm font-semibold text-navy-light hover:underline">
           ← Todas las historias
         </Link>
         <p className="mt-6 text-sm text-ink-muted">

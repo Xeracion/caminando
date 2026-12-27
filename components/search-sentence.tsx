@@ -32,7 +32,7 @@ export async function SearchSentence({ submitLabel }: { submitLabel: string }) {
   const destinations = countries.filter((c) => withGrants.has(c.slug));
 
   return (
-    <form action="/becas" role="search" className="on-wine bg-wine text-paper">
+    <form action="/becas" role="search" className="on-navy bg-navy text-paper">
       <div className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
         <p className="font-display text-[1.75rem] leading-[1.75] sm:text-4xl sm:leading-[1.7]">
           Soy de{" "}
@@ -77,7 +77,7 @@ export async function SearchSentence({ submitLabel }: { submitLabel: string }) {
           />
           <button
             type="submit"
-            className="shrink-0 bg-paper px-8 py-3.5 text-base font-semibold text-wine transition-colors hover:bg-surface-2"
+            className="shrink-0 bg-sun px-8 py-3.5 text-base font-semibold text-navy-deep transition-colors hover:bg-sun-deep"
           >
             {submitLabel}
           </button>

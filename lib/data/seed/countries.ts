@@ -74,6 +74,12 @@ export const countries: Country[] = [
     tagline: "Matrícula y ayuda mensual del Estado danés en algunas maestrías.",
   },
   {
+    slug: "egipto",
+    name: "Egipto",
+    region: "África",
+    tagline: "Posgrados en inglés con beca en El Cairo.",
+  },
+  {
     slug: "emiratos-arabes-unidos",
     name: "Emiratos Árabes Unidos",
     region: "Asia",
@@ -162,6 +168,12 @@ export const countries: Country[] = [
     name: "México",
     region: "Norteamérica",
     tagline: "Becas nacionales de posgrado y convenios con universidades.",
+  },
+  {
+    slug: "noruega",
+    name: "Noruega",
+    region: "Europa",
+    tagline: "Becas de maestría para expedientes muy altos.",
   },
   {
     slug: "nueva-zelanda",

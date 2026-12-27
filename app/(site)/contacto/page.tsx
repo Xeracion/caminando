@@ -41,7 +41,7 @@ export default async function ContactoPage() {
         }
       />
 
-      <div className="mx-auto max-w-6xl px-6 py-14">
+      <div className="mx-auto max-w-page px-6 pb-14">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
           {ROUTES.map((r) => (
             <div key={r.title} data-reveal className="rounded-sm border border-line bg-surface p-7">

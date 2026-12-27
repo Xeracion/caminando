@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PortableText } from "@portabletext/react";
 import { EditorialPhoto } from "@/components/editorial-photo";
+import { PageHeader } from "@/components/page-header";
 import { getStories, getStory } from "@/lib/data/stories";
 import { getCountry } from "@/lib/data/countries";
 
@@ -47,16 +48,20 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
         }}
       />
 
-      <div className="mx-auto max-w-3xl px-6 pb-6 pt-16">
-        <Link href="/historias" className="text-sm font-semibold text-navy-light hover:underline">
-          ← Todas las historias
-        </Link>
-        <p className="mt-6 text-sm text-ink-muted">
-          {story.theme} · {destination} · {story.readingMinutes} min de lectura
-        </p>
-        <h1 className="mt-3 text-3xl font-semibold leading-[1.1] sm:text-5xl">{story.headline}</h1>
-        <p className="mt-5 text-lg text-ink-muted">{story.dek}</p>
-      </div>
+      <PageHeader
+        eyebrow={
+          <>
+            <Link href="/historias" className="font-semibold text-paper underline-offset-4 hover:underline">
+              <span aria-hidden="true">← </span>Todas las historias
+            </Link>
+            <p className="mt-6">
+              {story.theme} · {destination} · {story.readingMinutes} min de lectura
+            </p>
+          </>
+        }
+        title={story.headline}
+        dek={story.dek}
+      />
 
       <div data-reveal className="mx-auto max-w-5xl px-6">
         <EditorialPhoto

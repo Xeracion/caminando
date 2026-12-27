@@ -51,7 +51,7 @@ export default async function NationalityPage({ params }: Params) {
         title={`Becas para ${n.plural}`}
         dek={`${matches.length} ${matches.length === 1 ? "convocatoria vigente admite" : "convocatorias vigentes admiten"} a personas de ${n.name}, según su fuente.`}
       />
-      <div className="mx-auto max-w-6xl px-6 pb-24">
+      <div className="mx-auto max-w-page px-6 pb-24">
         {groups.map((g) => (
           <section key={g.title} className="mb-16">
             <h2 className="pb-6 text-3xl font-medium">{g.title}</h2>

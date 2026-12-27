@@ -8,7 +8,7 @@ export async function AboutPam() {
   return (
     <section id="sobre-pam" className="on-navy bg-navy py-20 text-paper sm:py-28">
       <div
-        className={`mx-auto grid max-w-6xl gap-12 px-6 ${settings.founderImageUrl ? "lg:grid-cols-[0.8fr_1fr] lg:items-center" : ""}`}
+        className={`mx-auto grid max-w-page gap-12 px-6 ${settings.founderImageUrl ? "lg:grid-cols-[0.8fr_1fr] lg:items-center" : ""}`}
       >
         <EditorialPhoto
           src={settings.founderImageUrl}

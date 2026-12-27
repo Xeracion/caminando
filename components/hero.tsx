@@ -1,42 +1,53 @@
-import Link from "next/link";
-import { EditorialPhoto } from "./editorial-photo";
-import { SearchSentence } from "./search-sentence";
+import { Suspense } from "react";
+import Image from "next/image";
+import { RouteFinder, RouteSteps, type LevelCounts } from "./route-finder";
+import { getCountries } from "@/lib/data/countries";
+import { getOpportunities } from "@/lib/data/opportunities";
 import { getSiteSettings } from "@/lib/data/site-settings";
+import { NATIONALITIES } from "@/lib/nationalities";
+import { searchOpportunities } from "@/lib/search";
+import { LEVEL_LABEL, type StudyLevel } from "@/lib/types";
 
+/** The home page opens on the route itself: four stops, the first one ready to answer. */
 export async function Hero() {
-  const settings = await getSiteSettings();
+  const [settings, opportunities, countries] = await Promise.all([getSiteSettings(), getOpportunities(), getCountries()]);
+  const levels = Object.keys(LEVEL_LABEL) as StudyLevel[];
+  const counts: LevelCounts = Object.fromEntries(
+    NATIONALITIES.map((n) => [
+      n.code,
+      Object.fromEntries(
+        levels.map((nivel) => [
+          nivel,
+          searchOpportunities(opportunities, countries, { categoria: "beca", nacionalidad: n.code, nivel }).matches.length,
+        ]),
+      ),
+    ]),
+  );
 
   return (
-    <section>
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 pb-12 pt-12 sm:pt-20 lg:grid-cols-12 lg:items-end lg:pb-16">
-        <div className={settings.heroImageUrl ? "lg:col-span-7" : "lg:col-span-10"}>
-          {settings.heroEyebrow ? <p className="mb-5 text-ink-muted">{settings.heroEyebrow}</p> : null}
-          <h1 className="text-[2.75rem] font-medium leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-7xl">
-            {settings.heroHeadline || "Las oportunidades existen. Te ayudamos a encontrarlas."}
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
-            {settings.heroSubheadline ||
-              "Becas internacionales para latinoamericanos, con requisitos claros, fechas límite y enlace a la fuente oficial."}
-          </p>
-          <p className="mt-5">
-            Con{" "}
-            <Link href="/sobre-pam" className="font-semibold text-navy-light underline underline-offset-4">
-              Pam Guerrero
-            </Link>
-            , doctora en Turismo y ganadora de cinco becas.
-          </p>
-        </div>
-        <div className="lg:col-span-5">
-          <EditorialPhoto
-            src={settings.heroImageUrl}
-            alt={settings.heroImageAlt ?? "Foto principal"}
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            className="aspect-[4/3] lg:aspect-[4/5]"
-            priority
-          />
-        </div>
+    <section id="ruta" className="on-navy overflow-hidden bg-navy text-paper">
+      <div className="relative mx-auto max-w-page px-6 pb-10 pt-6 lg:pb-12 lg:pt-14">
+        <h1 className="max-w-[43rem] text-[2.7rem] font-medium leading-none tracking-[-0.025em] sm:text-7xl lg:max-w-[48rem] lg:text-wrap lg:text-[5.75rem] lg:leading-[0.98]">
+          {settings.heroHeadline || "Encuentra tu beca en dos clics"}
+        </h1>
+        <p className="mt-6 hidden max-w-[41rem] text-xl leading-normal text-paper/85 sm:block">
+          {settings.heroSubheadline ||
+            "Elige tu país y lo que quieres estudiar. Verás las becas a las que puedes postular y los pasos para pedirlas."}
+        </p>
+
+        {settings.heroImageUrl ? (
+          <div className="absolute right-6 top-11 hidden h-61 w-50.5 overflow-hidden rounded-[92px/100px] shadow-[0_0_0_7px_#28466a,0_0_0_9px_#0a1f38] lg:block">
+            {/* Framed on the glass of the aircraft window. */}
+            <div className="absolute -left-[103px] -top-[18px] h-[285px] w-[404px]">
+              <Image src={settings.heroImageUrl} alt={settings.heroImageAlt ?? ""} fill sizes="404px" priority className="object-cover" />
+            </div>
+          </div>
+        ) : null}
+
+        <Suspense fallback={<RouteSteps counts={counts} />}>
+          <RouteFinder counts={counts} />
+        </Suspense>
       </div>
-      <SearchSentence submitLabel={settings.heroCtaLabel || "Buscar becas"} />
     </section>
   );
 }

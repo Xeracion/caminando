@@ -26,7 +26,7 @@ export default async function HistoriasPage() {
         }
       />
 
-      <div className="mx-auto max-w-6xl px-6 py-14">
+      <div className="mx-auto max-w-page px-6 pb-14">
         {first ? (
           <StoryCard story={first} large sideBySide />
         ) : (

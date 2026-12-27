@@ -36,7 +36,7 @@ export default async function PrensaPage() {
         dek={header?.dek || "Todo lo que un medio necesita para citar a Caminando.lat como fuente, sin tener que pedirlo por correo."}
       />
 
-      <div className="mx-auto max-w-6xl px-6 py-14">
+      <div className="mx-auto max-w-page px-6 pb-14">
         <div data-reveal className="max-w-2xl">
           <h2 className="text-xl font-semibold">Descripción oficial</h2>
           <p className="mt-3 text-ink-muted">{BOILERPLATE}</p>
@@ -45,7 +45,7 @@ export default async function PrensaPage() {
         <div className="mt-12 grid grid-cols-2 gap-6 border-y border-line py-10 sm:grid-cols-4">
           {facts.map((f) => (
             <div key={f.label} data-reveal>
-              <p className="font-data text-2xl font-semibold text-navy-light">{f.value}</p>
+              <p className="font-data text-xl sm:text-2xl font-semibold text-navy-light">{f.value}</p>
               <p className="mt-1 text-xs text-ink-muted">{f.label}</p>
             </div>
           ))}
@@ -56,7 +56,7 @@ export default async function PrensaPage() {
             <h2 className="text-xl font-semibold">Logotipo</h2>
             <p className="mt-2 text-sm text-ink-muted">
               El kit de logotipos descargables está en preparación. Mientras tanto, el wordmark oficial es{" "}
-              <Wordmark className="text-base align-middle" />, en burgundy sobre blanco o en blanco sobre burgundy. Escribe a prensa para recibir los
+              <Wordmark className="text-base align-middle" />, en azul marino y amarillo. Escribe a prensa para recibir los
               archivos directamente.
             </p>
           </div>

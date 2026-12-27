@@ -18,7 +18,7 @@ export default async function GuiasPage() {
         title="Cómo conseguir una beca"
         dek="Encontrarla es la mitad. Estas guías cubren la otra: elegir bien, preparar la solicitud y llegar a tiempo."
       />
-      <div className="mx-auto max-w-6xl px-6 pb-24">
+      <div className="mx-auto max-w-page px-6 pb-24">
         <GuideList guides={guides} headingLevel="h2" />
       </div>
     </main>

@@ -7,6 +7,8 @@ export type LifecycleStatus = "abierta" | "por-cerrar" | "proxima" | "cerrada" |
 export interface LifecycleInfo {
   status: LifecycleStatus;
   label: string;
+  /** Whole days until the closing date, for open calls that have one. */
+  daysLeft?: number;
 }
 
 const DAY_MS = 1000 * 60 * 60 * 24;
@@ -29,8 +31,9 @@ export function getLifecycle(o: Opportunity, today: Date = new Date()): Lifecycl
   }
 
   if (daysLeft !== null) {
-    if (daysLeft > WARN_WINDOW_DAYS) return { status: "abierta", label: "Abierta" };
+    if (daysLeft > WARN_WINDOW_DAYS) return { status: "abierta", label: "Abierta", daysLeft: daysLeft - 1 };
     return {
+      daysLeft: daysLeft - 1,
       status: "por-cerrar",
       label: daysLeft === 1 ? "Cierra hoy" : daysLeft === 2 ? "Cierra mañana" : `Cierra en ${daysLeft - 1} días`,
     };

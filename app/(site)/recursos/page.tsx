@@ -75,7 +75,7 @@ export default function RecursosPage() {
         title="Plantillas para copiar y completar"
         dek="Un punto de partida, no un texto final. Lo que convence es lo que solo tú puedes contar."
       />
-      <div className="mx-auto max-w-6xl px-6 pb-24">
+      <div className="mx-auto max-w-page px-6 pb-24">
         {TEMPLATES.map((t) => (
           <section key={t.title} className="grid gap-x-14 gap-y-6 border-t border-line py-12 lg:grid-cols-[1fr_1.7fr]">
             <div>

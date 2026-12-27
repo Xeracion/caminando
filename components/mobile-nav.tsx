@@ -24,7 +24,7 @@ export function MobileNav({ navItems, ctaLabel }: { navItems: NavItem[]; ctaLabe
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
         aria-label={open ? "Cerrar menú" : "Abrir menú"}
-        className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-line-strong"
+        className="flex -mr-2.5 h-11 w-11 items-center justify-center text-ink"
       >
         {open ? (
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -40,22 +40,22 @@ export function MobileNav({ navItems, ctaLabel }: { navItems: NavItem[]; ctaLabe
       {open ? (
         <div
           id="mobile-nav-panel"
-          className="absolute inset-x-0 top-full border-b border-line bg-paper px-6 py-6 shadow-lg"
+          className="absolute inset-x-0 top-full border-b border-line bg-paper px-6 pb-8 pt-2"
         >
-          <nav className="flex flex-col gap-1">
+          <nav className="flex flex-col">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-lg px-3 py-2.5 font-body text-base font-medium text-ink transition-colors hover:bg-surface-2"
+                className="border-b border-line py-3.5 font-display text-2xl text-ink"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
           <Link
-            href="/oportunidades"
-            className="mt-4 flex items-center justify-center rounded-lg bg-sun px-4 py-3 font-body text-sm font-bold text-navy-deep transition-transform hover:-translate-y-px"
+            href="/becas"
+            className="mt-6 flex items-center justify-center bg-wine px-4 py-4 font-semibold text-paper transition-colors hover:bg-wine-deep"
           >
             {ctaLabel}
           </Link>

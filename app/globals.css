@@ -1,18 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --color-paper: #fbf9f4;
+  --color-paper: #ffffff;
   --color-surface: #ffffff;
-  --color-surface-2: #f3efe3;
-  --color-ink: #0b1830;
-  --color-ink-muted: #566079;
-  --color-navy: #0f2a4a;
-  --color-navy-deep: #081524;
-  --color-navy-light: #1e4570;
-  --color-sun: #f5b93d;
-  --color-sun-deep: #d89a1e;
-  --color-line: #e3decf;
-  --color-line-strong: #cfc7ae;
+  --color-surface-2: #f6f4f3;
+  --color-ink: #1d1416;
+  --color-ink-muted: #675c5e;
+  --color-wine: #5d101d;
+  --color-wine-deep: #3e0912;
+  --color-line: #e4dfde;
+  --color-line-strong: #a99f9f;
   --color-urgent-bg: #fee2e2;
   --color-urgent-text: #b91c1c;
 }
@@ -23,19 +20,17 @@
   --color-surface-2: var(--color-surface-2);
   --color-ink: var(--color-ink);
   --color-ink-muted: var(--color-ink-muted);
-  --color-navy: var(--color-navy);
-  --color-navy-deep: var(--color-navy-deep);
-  --color-navy-light: var(--color-navy-light);
-  --color-sun: var(--color-sun);
-  --color-sun-deep: var(--color-sun-deep);
+  --color-wine: var(--color-wine);
+  --color-wine-deep: var(--color-wine-deep);
   --color-line: var(--color-line);
   --color-line-strong: var(--color-line-strong);
   --color-urgent-bg: var(--color-urgent-bg);
   --color-urgent-text: var(--color-urgent-text);
 
-  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-data: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-hanken), -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* Dates and counts: same family as the interface, with aligned figures. */
+  --font-data: var(--font-body);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -59,12 +54,18 @@ body {
   font-family: var(--font-body);
 }
 
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-display);
-  text-wrap: balance;
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.font-data {
+  font-variant-numeric: tabular-nums;
 }
 
 .prose-story {
@@ -88,13 +89,13 @@ h4 {
 }
 
 .prose-story a {
-  color: var(--color-navy-light);
+  color: var(--color-wine);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .prose-story blockquote {
-  border-left: 3px solid var(--color-sun);
+  border-left: 3px solid var(--color-wine);
   padding-left: 1.1em;
   font-family: var(--font-display);
   font-style: italic;
@@ -132,11 +133,35 @@ h4 {
 }
 
 ::selection {
-  background: var(--color-sun);
-  color: var(--color-navy-deep);
+  background: var(--color-wine);
+  color: var(--color-paper);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-sun);
+  outline: 2px solid var(--color-wine);
   outline-offset: 3px;
+}
+
+.on-wine :focus-visible {
+  outline-color: var(--color-paper);
+}
+
+/* The blanks of the home search sentence (components/search-sentence.tsx). */
+.sentence-select {
+  max-width: 100%;
+  appearance: none;
+  field-sizing: content;
+  cursor: pointer;
+  border-bottom: 1px solid currentColor;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='white' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 0.1em center / 0.4em;
+  padding: 0 0.75em 0 0;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.sentence-select option {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 1rem var(--font-body);
 }

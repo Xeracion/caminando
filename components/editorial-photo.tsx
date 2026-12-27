@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { draftMode } from "next/headers";
 import { PhotoPlaceholder } from "./photo-placeholder";
 
 type Props = {
@@ -16,11 +17,11 @@ type Props = {
 };
 
 /**
- * Renders the real editorial photo once one exists in the CMS; falls back to
- * <PhotoPlaceholder> otherwise so a missing upload never breaks a layout —
- * clicking the placeholder in Visual Editing still jumps to the right field.
+ * Renders the editorial photo once one exists in the CMS. Without one,
+ * visitors see nothing (layouts close the gap) and only the /studio preview
+ * shows <PhotoPlaceholder>, so clicking it still jumps to the right field.
  */
-export function EditorialPhoto({
+export async function EditorialPhoto({
   src,
   alt,
   className = "",
@@ -32,6 +33,7 @@ export function EditorialPhoto({
   priority = false,
 }: Props) {
   if (!src) {
+    if (!(await draftMode()).isEnabled) return null;
     return (
       <PhotoPlaceholder
         caption={alt}

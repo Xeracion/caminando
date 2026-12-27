@@ -16,6 +16,24 @@ export interface Country {
 /** Loosely typed Portable Text — avoids a hard dependency on Sanity's types in the app layer. */
 export type PortableTextBlock = { _type: string } & Record<string, unknown>;
 
+export type StudyLevel = "pregrado" | "maestria" | "doctorado" | "investigacion" | "curso";
+
+export type StudyArea =
+  | "todas"
+  | "ingenieria"
+  | "ciencias"
+  | "salud"
+  | "sociales"
+  | "negocios"
+  | "derecho"
+  | "artes"
+  | "educacion"
+  | "ambiente";
+
+export type FundingType = "completa" | "parcial";
+
+export type ManualStatus = "abierta" | "proxima" | "cerrada";
+
 export interface Opportunity {
   slug: string;
   category: OpportunityCategory;
@@ -41,6 +59,29 @@ export interface Opportunity {
   route?: MigrationRoute;
   sourceName: string;
   sourceTier: SourceTier;
+
+  /**
+   * Structured facets. All optional: an entry that leaves one empty is
+   * "unconfirmed" for that filter, never assumed to match (see lib/search.ts).
+   */
+  levels?: StudyLevel[];
+  areas?: StudyArea[];
+  funding?: FundingType;
+  /** Open to every Latin American nationality. */
+  openToLatam?: boolean;
+  /** ISO codes from lib/nationalities.ts, when only some nationalities qualify. */
+  nationalities?: string[];
+  openingDate?: string;
+  /** Used only when the dates don't settle the status. */
+  manualStatus?: ManualStatus;
+  /** Free text for calls without one single date, e.g. "Cada universidad fija su plazo". */
+  deadlineNote?: string;
+  /** ISO date when someone last checked this entry against its official source. */
+  lastVerified?: string;
+  officialUrl?: string;
+  benefits?: string[];
+  requirements?: string[];
+  documents?: string[];
 }
 
 export interface Story {
@@ -126,6 +167,32 @@ export const CATEGORY_LABEL: Record<OpportunityCategory, string> = {
   beca: "Beca",
   trabajo: "Trabajo",
   migracion: "Migración",
+};
+
+export const LEVEL_LABEL: Record<StudyLevel, string> = {
+  pregrado: "Pregrado",
+  maestria: "Maestría",
+  doctorado: "Doctorado",
+  investigacion: "Investigación",
+  curso: "Curso o formación",
+};
+
+export const AREA_LABEL: Record<StudyArea, string> = {
+  todas: "Todas las áreas",
+  ingenieria: "Ingeniería y tecnología",
+  ciencias: "Ciencias",
+  salud: "Salud",
+  sociales: "Ciencias sociales y humanidades",
+  negocios: "Economía y negocios",
+  derecho: "Derecho y ciencias políticas",
+  artes: "Artes y diseño",
+  educacion: "Educación",
+  ambiente: "Medio ambiente",
+};
+
+export const FUNDING_LABEL: Record<FundingType, string> = {
+  completa: "Beca completa",
+  parcial: "Beca parcial",
 };
 
 export const CATEGORY_HUB_PATH: Record<OpportunityCategory, string> = {

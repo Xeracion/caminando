@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Hanken_Grotesk, Newsreader } from "next/font/google";
 import { draftMode } from "next/headers";
 import { VisualEditing } from "next-sanity/visual-editing";
 import { SiteHeader } from "@/components/site-header";
@@ -6,16 +7,19 @@ import { SiteFooter } from "@/components/site-footer";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import "../globals.css";
 
+const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-newsreader" });
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
+
 const SITE_URL = "https://caminando.lat";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Caminando.lat — Oportunidades internacionales para latinoamericanos",
+    default: "Caminando.lat — Becas internacionales para latinoamericanos",
     template: "%s | Caminando.lat",
   },
   description:
-    "Becas, trabajo y rutas de migración para latinoamericanos. Las oportunidades existen — te ayudamos a encontrarlas.",
+    "Encuentra becas internacionales según tu nacionalidad, destino y nivel de estudios, con requisitos, fechas límite y enlaces oficiales.",
   openGraph: {
     type: "website",
     locale: "es_ES",
@@ -45,7 +49,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     // before hydration based on client-only state (matchMedia), so the
     // server-rendered class attribute intentionally differs from the
     // client's first paint.
-    <html lang="es" suppressHydrationWarning>
+    <html lang="es" className={`${newsreader.variable} ${hanken.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <script

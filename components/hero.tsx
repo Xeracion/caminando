@@ -1,47 +1,35 @@
-import Link from "next/link";
 import { EditorialPhoto } from "./editorial-photo";
-import { SearchBar } from "./search-bar";
+import { SearchSentence } from "./search-sentence";
 import { getSiteSettings } from "@/lib/data/site-settings";
 
 export async function Hero() {
   const settings = await getSiteSettings();
 
   return (
-    <section className="relative">
-      <div className="relative flex min-h-[78vh] items-end overflow-hidden sm:min-h-[86vh]">
-        <EditorialPhoto
-          src={settings.heroImageUrl}
-          alt={settings.heroImageAlt ?? "Fotografía editorial — por definir"}
-          dataAttribute={settings.heroImageDataAttribute}
-          fill
-          rounded={false}
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/25 to-transparent" />
-
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-20 pt-32 sm:pb-28">
-          <p className="font-body text-xs font-bold uppercase tracking-[0.16em] text-paper/70">
-            {settings.heroEyebrow || "Plataforma editorial de oportunidades internacionales"}
-          </p>
-          <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.06] text-paper sm:text-6xl">
+    <section>
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 pb-12 pt-12 sm:pt-20 lg:grid-cols-12 lg:items-end lg:pb-16">
+        <div className={settings.heroImageUrl ? "lg:col-span-7" : "lg:col-span-10"}>
+          {settings.heroEyebrow ? <p className="mb-5 text-ink-muted">{settings.heroEyebrow}</p> : null}
+          <h1 className="text-[2.75rem] font-medium leading-[1.02] tracking-[-0.02em] text-wine sm:text-6xl lg:text-7xl">
             {settings.heroHeadline || "Las oportunidades existen. Te ayudamos a encontrarlas."}
           </h1>
-          <p className="mt-5 max-w-lg text-lg text-paper/85">
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
             {settings.heroSubheadline ||
-              "Becas, trabajo y rutas de migración para latinoamericanos, explicadas por alguien que ya hizo el camino."}
+              "Becas internacionales para latinoamericanos, con requisitos claros, fechas límite y enlace a la fuente oficial."}
           </p>
-          <Link
-            href="/oportunidades"
-            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-sun px-6 py-3.5 font-body text-sm font-bold text-navy-deep transition-transform hover:-translate-y-px"
-          >
-            {settings.heroCtaLabel || "Explorar oportunidades"}
-          </Link>
+        </div>
+        <div className="lg:col-span-5">
+          <EditorialPhoto
+            src={settings.heroImageUrl}
+            alt={settings.heroImageAlt ?? "Foto principal"}
+            dataAttribute={settings.heroImageDataAttribute}
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            className="aspect-[4/3] lg:aspect-[4/5]"
+            priority
+          />
         </div>
       </div>
-
-      <div className="relative z-20 mx-auto -mt-10 max-w-4xl px-6 sm:-mt-14">
-        <SearchBar />
-      </div>
+      <SearchSentence submitLabel={settings.heroCtaLabel} />
     </section>
   );
 }

@@ -48,7 +48,7 @@ export const siteSettings = defineType({
     defineField({
       name: "heroImage",
       title: "Foto principal (Home)",
-      description: "La fotografía a pantalla completa del inicio del sitio.",
+      description: "La fotografía junto al titular del inicio. Se recorta en vertical en ordenador y en horizontal en móvil.",
       type: "image",
       group: "fotos",
       options: { hotspot: true },
@@ -118,7 +118,7 @@ export const siteSettings = defineType({
       title: "Etiqueta pequeña",
       type: "string",
       group: "inicio",
-      description: 'Si se deja vacío, se usa: "Plataforma editorial de oportunidades internacionales"',
+      description: 'Si se deja vacío, no se muestra.',
     }),
     defineField({
       name: "heroHeadline",
@@ -134,14 +134,14 @@ export const siteSettings = defineType({
       rows: 2,
       group: "inicio",
       description:
-        'Si se deja vacío, se usa: "Becas, trabajo y rutas de migración para latinoamericanos, explicadas por alguien que ya hizo el camino."',
+        'Si se deja vacío, se usa: "Becas internacionales para latinoamericanos, con requisitos claros, fechas límite y enlace a la fuente oficial."',
     }),
     defineField({
       name: "heroCtaLabel",
-      title: "Texto del botón principal",
+      title: "Texto del botón del buscador",
       type: "string",
       group: "inicio",
-      description: 'Si se deja vacío, se usa: "Explorar oportunidades"',
+      description: 'Si se deja vacío, se usa: "Buscar becas"',
     }),
 
     // — Inicio: resumen de Pam —
@@ -150,7 +150,7 @@ export const siteSettings = defineType({
       title: "[Resumen en Home] Etiqueta pequeña",
       type: "string",
       group: "inicio",
-      description: 'Si se deja vacío, se usa: "Sobre la fundadora"',
+      description: 'Si se deja vacío, no se muestra.',
     }),
     defineField({
       name: "aboutTeaserTitle",
@@ -180,7 +180,7 @@ export const siteSettings = defineType({
       title: "[Resumen en Home] Texto del enlace",
       type: "string",
       group: "inicio",
-      description: 'Si se deja vacío, se usa: "Conoce más sobre Pam →"',
+      description: 'Si se deja vacío, se usa: "Conoce más sobre Pam"',
     }),
 
     // — Página Sobre Pam —
@@ -291,7 +291,7 @@ export const siteSettings = defineType({
       title: "Texto del botón en el menú superior",
       type: "string",
       group: "otros",
-      description: 'Si se deja vacío, se usa: "Buscar oportunidades"',
+      description: 'Si se deja vacío, se usa: "Buscar becas"',
     }),
     defineField({
       name: "newsletterTitle",

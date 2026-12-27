@@ -38,4 +38,22 @@ export const seedCountries: Country[] = [
     region: "Europa",
     tagline: "Visado D7 y comunidad latinoamericana en crecimiento — todavía estamos construyendo este hub.",
   },
+  {
+    slug: "estados-unidos",
+    name: "Estados Unidos",
+    region: "Norteamérica",
+    tagline: "Posgrados con programas de beca propios de cada universidad y convocatorias Fulbright por país.",
+  },
+  {
+    slug: "turquia",
+    name: "Turquía",
+    region: "Asia",
+    tagline: "Un programa de becas estatal abierto a estudiantes de cualquier país.",
+  },
+  {
+    slug: "varios-paises",
+    name: "varios países",
+    region: "Internacional",
+    tagline: "Programas que se cursan en más de un país o que dejan elegir el destino.",
+  },
 ];

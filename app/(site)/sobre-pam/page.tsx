@@ -43,7 +43,7 @@ export default async function SobrePamPage() {
         />
 
         <div>
-          <p className="font-body text-xs font-bold uppercase tracking-[0.14em] text-navy-light">
+          <p className="text-sm text-ink-muted">
             {settings.aboutPageEyebrow || "La fundadora"}
           </p>
           <h1 className="mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl">
@@ -67,21 +67,21 @@ export default async function SobrePamPage() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               href="/prensa"
-              className="inline-flex rounded-lg bg-sun px-5 py-2.5 font-body text-sm font-bold text-navy-deep"
+              className="inline-flex rounded-sm bg-wine px-5 py-2.5 font-body text-sm font-bold text-paper"
             >
               {settings.aboutPageCtaLabel || "Kit de prensa"}
             </Link>
             <a
               href={PAM_GUERRERO_WEBSITE}
               {...getAccessibleExternalLinkProps("Ir a PamGuerrero.com")}
-              className="text-sm font-semibold text-navy-light hover:underline"
+              className="text-sm font-semibold text-wine hover:underline"
             >
               PamGuerrero.com
             </a>
             <a
               href={PAM_GUERRERO_INSTAGRAM}
               {...getAccessibleExternalLinkProps("Instagram de Pam Guerrero")}
-              className="text-ink-muted transition-colors hover:text-navy-light"
+              className="text-ink-muted transition-colors hover:text-wine"
             >
               <InstagramIcon />
             </a>
@@ -91,7 +91,7 @@ export default async function SobrePamPage() {
 
       <div className="border-t border-line bg-surface-2/60 py-16">
         <div className="mx-auto max-w-3xl px-6">
-          <p className="font-body text-xs font-bold uppercase tracking-[0.14em] text-navy-light">El camino</p>
+          <p className="text-sm text-ink-muted">El camino</p>
           <div className="mt-6 space-y-8">
             {timeline.map((t) => (
               <div key={t.year} data-reveal className="flex gap-6">
@@ -104,7 +104,7 @@ export default async function SobrePamPage() {
       </div>
 
       <div data-reveal className="mx-auto max-w-3xl px-6 py-16 text-center">
-        <p className="font-body text-xs font-bold uppercase tracking-[0.14em] text-navy-light">Menciones en medios</p>
+        <p className="text-sm text-ink-muted">Menciones en medios</p>
         <p className="mx-auto mt-4 max-w-md text-ink-muted">
           {settings.mentionsEmptyText ||
             "Todavía no tenemos menciones que mostrar aquí — esta sección se llenará a medida que medios e instituciones citen a Caminando.lat. Si eres periodista, el kit de prensa está siempre disponible."}

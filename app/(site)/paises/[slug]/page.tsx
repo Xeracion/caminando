@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/page-header";
-import { OpportunityCard } from "@/components/opportunity-card";
+import { OpportunityRow } from "@/components/opportunity-row";
 import { StoryCard } from "@/components/story-card";
 import { getCountries, getCountry } from "@/lib/data/countries";
 import { getOpportunitiesByCountry } from "@/lib/data/opportunities";
+import { sortByUrgency } from "@/lib/lifecycle";
 import { getStoriesByCountry } from "@/lib/data/stories";
-import { CATEGORY_LABEL } from "@/lib/types";
+
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   const countries = await getCountries();
@@ -72,7 +74,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
               <Link
                 key={hub.label}
                 href={`${hub.path}?pais=${country.slug}`}
-                className="rounded-full border border-line px-3.5 py-1.5 text-sm text-ink transition-colors hover:border-navy-light hover:text-navy-light"
+                className="rounded-full border border-line px-3.5 py-1.5 text-sm text-ink transition-colors hover:border-wine hover:text-wine"
               >
                 {hub.label}
               </Link>
@@ -88,32 +90,31 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
         </div>
 
         {activeCount === 0 ? (
-          <div data-reveal className="mt-10 rounded-2xl border border-dashed border-line-strong p-10 text-center">
+          <div data-reveal className="mt-10 rounded-sm border border-dashed border-line-strong p-10 text-center">
             <p className="text-lg font-semibold">
               Aún no tenemos oportunidades publicadas en {country.name}.
             </p>
             <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
-              Este hub se está construyendo. Suscríbete al boletín y te avisamos en cuanto publiquemos la primera
-              oportunidad de {country.name}.
+              Mientras tanto, puedes consultar las becas vigentes en otros destinos.
             </p>
             <Link
-              href="/#newsletter"
-              className="mt-6 inline-flex rounded-lg bg-sun px-5 py-2.5 font-body text-sm font-bold text-navy-deep"
+              href="/becas"
+              className="mt-6 inline-flex rounded-sm bg-wine px-5 py-2.5 font-body text-sm font-bold text-paper"
             >
-              Avísenme
+              Ver becas
             </Link>
           </div>
         ) : (
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {countryOpportunities.map((o) => (
-              <OpportunityCard key={o.slug} opportunity={o} country={country} />
+          <div className="mt-10">
+            {sortByUrgency(countryOpportunities).map((o) => (
+              <OpportunityRow showCategory key={o.slug} opportunity={o} country={country} />
             ))}
           </div>
         )}
 
         {countryStories.length > 0 ? (
           <div className="mt-16 border-t border-line pt-12">
-            <p data-reveal className="font-body text-xs font-bold uppercase tracking-[0.14em] text-navy-light">
+            <p data-reveal className="text-sm text-ink-muted">
               Historias en {country.name}
             </p>
             <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -124,10 +125,6 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
           </div>
         ) : null}
 
-        <p className="mt-16 text-xs text-ink-muted">
-          Categorías disponibles al momento:{" "}
-          {[...new Set(countryOpportunities.map((o) => CATEGORY_LABEL[o.category]))].join(", ") || "ninguna todavía"}
-        </p>
       </div>
     </main>
   );

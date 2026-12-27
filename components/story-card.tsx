@@ -8,23 +8,29 @@ export async function StoryCard({ story, large = false }: { story: Story; large?
   const destination = `${story.originCountry} → ${country?.name ?? story.countrySlug}`;
 
   return (
-    <Link href={`/historias/${story.slug}`} data-reveal className="group block">
+    <Link
+      href={`/historias/${story.slug}`}
+      className={`group block ${large && story.imageUrl ? "lg:grid lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-10" : ""}`}
+    >
       <EditorialPhoto
         src={story.imageUrl}
         alt={story.imageAlt ?? destination}
         dataAttribute={story.imageDataAttribute}
         tone="warm"
-        className={large ? "aspect-[16/10]" : "aspect-[4/3]"}
+        sizes={large ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
+        className="mb-5 aspect-[4/3] lg:mb-0"
       />
-      <p className="mt-4 font-body text-xs font-bold uppercase tracking-[0.1em] text-navy-light">
-        {story.theme} · {story.readingMinutes} min de lectura
-      </p>
-      <h3
-        className={`mt-2 font-semibold leading-snug transition-colors group-hover:text-navy-light ${large ? "text-2xl sm:text-3xl" : "text-lg"}`}
-      >
-        {story.headline}
-      </h3>
-      <p className="mt-2 text-sm text-ink-muted">{story.dek}</p>
+      <div className={large ? "" : "lg:mt-4"}>
+        <p className="text-sm text-ink-muted">
+          {story.originCountry} a {country?.name ?? story.countrySlug}, {story.readingMinutes} min de lectura
+        </p>
+        <h3
+          className={`mt-2 font-medium leading-tight decoration-1 underline-offset-4 group-hover:text-wine group-hover:underline ${large ? "text-3xl sm:text-4xl" : "text-2xl"}`}
+        >
+          {story.headline}
+        </h3>
+        <p className={`mt-3 text-ink-muted ${large ? "max-w-2xl text-lg" : ""}`}>{story.dek}</p>
+      </div>
     </Link>
   );
 }

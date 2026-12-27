@@ -1,6 +1,12 @@
 import { defineField, defineType } from "sanity";
+import { NATIONALITIES } from "../../lib/nationalities";
+import { AREA_LABEL, FUNDING_LABEL, LEVEL_LABEL } from "../../lib/types";
+
+const toOptions = (labels: Record<string, string>) =>
+  Object.entries(labels).map(([value, title]) => ({ title, value }));
 
 const isMigracion = ({ document }: { document?: Record<string, unknown> }) => document?.category === "migracion";
+const isNotBeca = ({ document }: { document?: Record<string, unknown> }) => document?.category !== "beca";
 const isTrabajo = ({ document }: { document?: Record<string, unknown> }) => document?.category === "trabajo";
 
 export const opportunity = defineType({
@@ -9,7 +15,10 @@ export const opportunity = defineType({
   type: "document",
   groups: [
     { name: "contenido", title: "Contenido", default: true },
-    { name: "fuente", title: "Fuente" },
+    { name: "filtros", title: "Filtros" },
+    { name: "plazos", title: "Plazos y estado" },
+    { name: "detalle", title: "Ficha" },
+    { name: "fuente", title: "Fuente y verificación" },
   ],
   fields: [
     defineField({
@@ -26,7 +35,12 @@ export const opportunity = defineType({
       group: "contenido",
       description: "Ideal: país-programa-nivel-año, por ejemplo espana-beca-excelencia-maestria-2026.",
       options: { source: "title" },
-      validation: (rule) => rule.required(),
+      validation: (rule) =>
+        rule.required().custom((value) =>
+          !value?.current || /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value.current)
+            ? true
+            : "Solo minúsculas, números y guiones. Pulsa «Generar». El enlace oficial va en la pestaña «Fuente y verificación».",
+        ),
     }),
     defineField({
       name: "category",
@@ -147,17 +161,50 @@ export const opportunity = defineType({
       }),
     }),
     defineField({
+      name: "openingDate",
+      title: "Fecha de apertura",
+      description: "Mientras no llegue, la convocatoria aparece como «Próxima».",
+      type: "date",
+      group: "plazos",
+      hidden: isMigracion,
+    }),
+    defineField({
       name: "closingDate",
       title: "Fecha de cierre",
-      description: "El sitio la usa para mostrar \"Activa\", \"Cierra pronto\" o \"Cerrada\" automáticamente.",
+      description: "El sitio calcula el estado solo: abierta, cierra pronto o cerrada.",
       type: "date",
-      group: "contenido",
+      group: "plazos",
       hidden: isMigracion,
       validation: (rule) => rule.custom((value, context) => {
         const doc = context.document as Record<string, unknown> | undefined;
-        if (doc?.category !== "migracion" && !value) return "Obligatorio salvo para guías de migración.";
-        return true;
+        if (doc?.category === "migracion" || value || doc?.manualStatus || doc?.deadlineNote) return true;
+        return "Indica la fecha de cierre o, si no hay una única fecha, el estado o la nota sobre el plazo.";
       }),
+    }),
+    defineField({
+      name: "manualStatus",
+      title: "Estado (solo si no hay fechas)",
+      description: "Las fechas de arriba siempre mandan sobre este campo.",
+      type: "string",
+      group: "plazos",
+      options: {
+        list: [
+          { title: "Abierta", value: "abierta" },
+          { title: "Próxima", value: "proxima" },
+          { title: "Cerrada", value: "cerrada" },
+        ],
+        layout: "radio",
+      },
+      hidden: isMigracion,
+    }),
+    defineField({
+      name: "deadlineNote",
+      title: "Nota sobre el plazo",
+      description: "Por ejemplo: «Cada universidad fija su propia fecha límite».",
+      type: "text",
+      rows: 2,
+      group: "plazos",
+      hidden: isMigracion,
     }),
     defineField({
       name: "lastReviewed",
@@ -166,6 +213,89 @@ export const opportunity = defineType({
       type: "date",
       group: "contenido",
       hidden: ({ document }) => !isMigracion({ document }),
+    }),
+    defineField({
+      name: "levels",
+      title: "Niveles académicos",
+      type: "array",
+      group: "filtros",
+      of: [{ type: "string" }],
+      options: { list: toOptions(LEVEL_LABEL) },
+      hidden: isNotBeca,
+    }),
+    defineField({
+      name: "areas",
+      title: "Áreas de estudio",
+      type: "array",
+      group: "filtros",
+      of: [{ type: "string" }],
+      options: { list: toOptions(AREA_LABEL) },
+      hidden: isNotBeca,
+    }),
+    defineField({
+      name: "funding",
+      title: "Financiación",
+      description: "Completa: cubre matrícula y manutención. Parcial: solo una parte.",
+      type: "string",
+      group: "filtros",
+      options: { list: toOptions(FUNDING_LABEL), layout: "radio" },
+      hidden: isNotBeca,
+    }),
+    defineField({
+      name: "openToLatam",
+      title: "Abierta a toda Latinoamérica",
+      type: "boolean",
+      group: "filtros",
+      initialValue: false,
+      hidden: isNotBeca,
+    }),
+    defineField({
+      name: "nationalities",
+      title: "Nacionalidades que pueden postular",
+      description: "Si se deja vacío, la beca aparece como «por confirmar» al filtrar por nacionalidad.",
+      type: "array",
+      group: "filtros",
+      of: [{ type: "string" }],
+      options: { list: NATIONALITIES.map((n) => ({ title: n.name, value: n.code })) },
+      hidden: ({ document }) => isNotBeca({ document }) || document?.openToLatam === true,
+    }),
+    defineField({
+      name: "benefits",
+      title: "Qué cubre, punto por punto",
+      type: "array",
+      group: "detalle",
+      of: [{ type: "string" }],
+      hidden: isMigracion,
+    }),
+    defineField({
+      name: "requirements",
+      title: "Requisitos",
+      type: "array",
+      group: "detalle",
+      of: [{ type: "string" }],
+    }),
+    defineField({
+      name: "documents",
+      title: "Documentos",
+      type: "array",
+      group: "detalle",
+      of: [{ type: "string" }],
+    }),
+    defineField({
+      name: "officialUrl",
+      title: "Enlace a la fuente oficial",
+      description: "La página donde el organismo publica la convocatoria.",
+      type: "url",
+      group: "fuente",
+      validation: (rule) => rule.uri({ scheme: ["http", "https"] }),
+    }),
+    defineField({
+      name: "lastVerified",
+      title: "Última verificación",
+      description: "Actualízala cada vez que compruebes los datos en la fuente oficial. Se muestra en la ficha.",
+      type: "date",
+      group: "fuente",
+      hidden: isMigracion,
     }),
     defineField({
       name: "sourceName",

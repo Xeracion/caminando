@@ -9,31 +9,31 @@ export async function SiteFooter() {
   const [countries, settings] = await Promise.all([getCountries(), getSiteSettings()]);
 
   return (
-    <footer className="border-t border-line bg-surface">
+    <footer className="border-t border-line bg-paper">
       <div className="mx-auto max-w-6xl px-6 py-16">
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
           <div>
-            <h3 className="font-body text-xs font-bold uppercase tracking-[0.12em] text-ink-muted">
+            <h3 className="font-body text-sm font-semibold">
               Oportunidades
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/oportunidades" className="hover:text-navy-light">
-                  Todas las oportunidades
+                <Link href="/oportunidades" className="hover:text-wine">
+                  Directorio completo
                 </Link>
               </li>
               <li>
-                <Link href="/becas" className="hover:text-navy-light">
+                <Link href="/becas" className="hover:text-wine">
                   Becas
                 </Link>
               </li>
               <li>
-                <Link href="/trabajo" className="hover:text-navy-light">
+                <Link href="/trabajo" className="hover:text-wine">
                   Trabajo
                 </Link>
               </li>
               <li>
-                <Link href="/migracion" className="hover:text-navy-light">
+                <Link href="/migracion" className="hover:text-wine">
                   Migración
                 </Link>
               </li>
@@ -41,11 +41,11 @@ export async function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="font-body text-xs font-bold uppercase tracking-[0.12em] text-ink-muted">Países</h3>
+            <h3 className="font-body text-sm font-semibold">Países</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {countries.slice(0, 5).map((c) => (
                 <li key={c.slug}>
-                  <Link href={`/paises/${c.slug}`} className="hover:text-navy-light">
+                  <Link href={`/paises/${c.slug}`} className="hover:text-wine">
                     {c.name}
                   </Link>
                 </li>
@@ -54,15 +54,15 @@ export async function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="font-body text-xs font-bold uppercase tracking-[0.12em] text-ink-muted">Historias</h3>
+            <h3 className="font-body text-sm font-semibold">Historias</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/historias" className="hover:text-navy-light">
+                <Link href="/historias" className="hover:text-wine">
                   Todas las historias
                 </Link>
               </li>
               <li>
-                <Link href="/#newsletter" className="hover:text-navy-light">
+                <Link href="/#newsletter" className="hover:text-wine">
                   Newsletter
                 </Link>
               </li>
@@ -70,20 +70,20 @@ export async function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="font-body text-xs font-bold uppercase tracking-[0.12em] text-ink-muted">Compañía</h3>
+            <h3 className="font-body text-sm font-semibold">Compañía</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/sobre-pam" className="hover:text-navy-light">
-                  Sobre Pam
+                <Link href="/sobre-pam" className="hover:text-wine">
+                  Sobre nosotros
                 </Link>
               </li>
               <li>
-                <Link href="/prensa" className="hover:text-navy-light">
+                <Link href="/prensa" className="hover:text-wine">
                   Prensa
                 </Link>
               </li>
               <li>
-                <Link href="/contacto" className="hover:text-navy-light">
+                <Link href="/contacto" className="hover:text-wine">
                   Contacto
                 </Link>
               </li>
@@ -93,13 +93,13 @@ export async function SiteFooter() {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-line pt-8 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <a href={PAM_GUERRERO_WEBSITE} {...getAccessibleExternalLinkProps("Ir a PamGuerrero.com")} className="hover:text-navy-light">
+            <a href={PAM_GUERRERO_WEBSITE} {...getAccessibleExternalLinkProps("Ir a PamGuerrero.com")} className="hover:text-wine">
               {settings.footerTagline || "Un proyecto de Pam Guerrero"}
             </a>
             <a
               href={PAM_GUERRERO_INSTAGRAM}
               {...getAccessibleExternalLinkProps("Instagram de Pam Guerrero")}
-              className="text-ink-muted transition-colors hover:text-navy-light"
+              className="text-ink-muted transition-colors hover:text-wine"
             >
               <InstagramIcon />
             </a>

@@ -4,6 +4,7 @@ import { OpportunitiesExplorer } from "@/components/opportunities-explorer";
 import { getOpportunities } from "@/lib/data/opportunities";
 import { getCountries } from "@/lib/data/countries";
 import { getSiteSettings } from "@/lib/data/site-settings";
+import { filtersToQuery, parseFilters, type RawSearchParams } from "@/lib/search";
 
 export const metadata: Metadata = {
   title: "Oportunidades para latinoamericanos",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/oportunidades" },
 };
 
-type SearchParams = Promise<{ q?: string; categoria?: string; pais?: string }>;
+type SearchParams = Promise<RawSearchParams>;
 
 export default async function OportunidadesPage({ searchParams }: { searchParams: SearchParams }) {
   const [params, opportunities, countries, settings] = await Promise.all([
@@ -29,13 +30,11 @@ export default async function OportunidadesPage({ searchParams }: { searchParams
         title={header?.title || "El directorio maestro"}
         dek={header?.dek || "Becas, trabajo y migración en un solo lugar. Filtra por lo que buscas — el catálogo crece cada semana."}
       />
-      <div className="mx-auto max-w-6xl px-6 py-14">
+      <div className="mx-auto max-w-6xl px-6 pb-24 pt-4">
         <OpportunitiesExplorer
+          key={filtersToQuery(parseFilters(params))}
           opportunities={opportunities}
           countries={countries}
-          initialQuery={params.q}
-          initialCategory={params.categoria}
-          initialCountry={params.pais}
         />
       </div>
     </main>

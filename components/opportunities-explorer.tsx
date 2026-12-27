@@ -1,179 +1,280 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { toPlainText } from "@portabletext/react";
-import { OpportunityCard } from "./opportunity-card";
-import { CATEGORY_LABEL, type Opportunity, type OpportunityCategory, type Country } from "@/lib/types";
-import { findSimilarActive, isActiveOrClosing } from "@/lib/lifecycle";
+import { usePathname, useSearchParams } from "next/navigation";
+import { OpportunityRow } from "./opportunity-row";
+import { findSimilarActive, isActiveOrClosing, sortByUrgency } from "@/lib/lifecycle";
+import { NATIONALITIES, nationalityName } from "@/lib/nationalities";
+import {
+  filtersToQuery,
+  parseFilters,
+  searchOpportunities,
+  STATUS_OPTIONS,
+  type FilterKey,
+  type Filters,
+} from "@/lib/search";
+import {
+  AREA_LABEL,
+  CATEGORY_LABEL,
+  FUNDING_LABEL,
+  LEVEL_LABEL,
+  type Country,
+  type Opportunity,
+  type OpportunityCategory,
+} from "@/lib/types";
+
+type Option = { value: string; label: string };
+type Field = { key: FilterKey; label: string; any: string; options: Option[] };
+
+const toOptions = (labels: Record<string, string>): Option[] =>
+  Object.entries(labels).map(([value, label]) => ({ value, label }));
+
+/** Facets that only becas carry; dropped when another category is selected. */
+const GRANT_ONLY: FilterKey[] = ["nacionalidad", "nivel", "area", "financiacion"];
 
 type Props = {
   opportunities: Opportunity[];
   countries: Country[];
-  initialQuery?: string;
-  initialCategory?: string;
-  initialCountry?: string;
-  /** Locks the explorer to one category and hides the category selector — used by /becas, /trabajo. */
+  /** Locks the explorer to one category and hides its selector. */
   lockedCategory?: OpportunityCategory;
 };
 
-const CATEGORIES: OpportunityCategory[] = ["beca", "trabajo", "migracion"];
-const LEVELS = ["Pregrado", "Maestría", "Doctorado"];
-
-export function OpportunitiesExplorer({
-  opportunities,
-  countries,
-  initialQuery,
-  initialCategory,
-  initialCountry,
-  lockedCategory,
-}: Props) {
-  const [query, setQuery] = useState(initialQuery ?? "");
-  const [category, setCategory] = useState<OpportunityCategory | "todas">(
-    lockedCategory ?? (CATEGORIES.includes(initialCategory as OpportunityCategory) ? (initialCategory as OpportunityCategory) : "todas"),
-  );
-  const [country, setCountry] = useState(initialCountry ?? "todos");
-  const [showClosed, setShowClosed] = useState(false);
-  const [level, setLevel] = useState<string | null>(null);
+/** Pages pass a `key` built from the URL so that following a link to other filters resets this state. */
+export function OpportunitiesExplorer({ opportunities, countries, lockedCategory }: Props) {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const [filters, setFilters] = useState<Filters>(() => parseFilters(Object.fromEntries(searchParams)));
+  const [panelOpen, setPanelOpen] = useState(false);
   const [visaOnly, setVisaOnly] = useState(false);
   const [remoteOnly, setRemoteOnly] = useState(false);
 
+  const category = lockedCategory ?? filters.categoria;
   const countryBySlug = useMemo(() => new Map(countries.map((c) => [c.slug, c])), [countries]);
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return opportunities
-      .filter((o) => (category === "todas" ? true : o.category === category))
-      .filter((o) => (country === "todos" ? true : o.countrySlug === country))
-      .filter((o) => (showClosed ? true : isActiveOrClosing(o)))
-      .filter((o) => (level ? (o.level ?? "").toLowerCase().includes(level.toLowerCase()) : true))
-      .filter((o) => (visaOnly ? o.visaSponsorship : true))
-      .filter((o) => (remoteOnly ? o.remote : true))
-      .filter((o) => (q ? `${o.title} ${toPlainText(o.summary)}`.toLowerCase().includes(q) : true))
-      .sort((a, b) => Number(isActiveOrClosing(b)) - Number(isActiveOrClosing(a)));
-  }, [opportunities, category, country, showClosed, level, visaOnly, remoteOnly, query]);
+  function apply(next: Filters) {
+    setFilters(next);
+    const query = filtersToQuery(next);
+    // Keeps the URL shareable without asking the server for the page again.
+    window.history.replaceState(null, "", query ? `${pathname}?${query}` : pathname);
+  }
+
+  function setFilter(key: FilterKey, value: string) {
+    const next = { ...filters, [key]: value || undefined };
+    if (key === "categoria" && value !== "beca") for (const k of GRANT_ONLY) delete next[k];
+    apply(next);
+  }
+
+  function clearAll() {
+    setVisaOnly(false);
+    setRemoteOnly(false);
+    apply({});
+  }
+
+  const { matches, unconfirmed } = useMemo(() => {
+    const pool = opportunities.filter((o) => (!visaOnly || o.visaSponsorship) && (!remoteOnly || o.remote));
+    const result = searchOpportunities(pool, countries, { ...filters, categoria: category });
+    return { matches: sortByUrgency(result.matches), unconfirmed: sortByUrgency(result.unconfirmed) };
+  }, [opportunities, countries, filters, category, visaOnly, remoteOnly]);
+
+  const fields = useMemo(() => {
+    const inScope = opportunities.filter((o) => !category || o.category === category);
+    const used = new Set(inScope.map((o) => o.countrySlug));
+    const list: Field[] = [];
+    if (!lockedCategory) {
+      list.push({ key: "categoria", label: "Categoría", any: "Todas", options: toOptions(CATEGORY_LABEL) });
+    }
+    if (category === "beca") {
+      list.push({
+        key: "nacionalidad",
+        label: "Tu nacionalidad",
+        any: "Cualquiera",
+        options: NATIONALITIES.map((n) => ({ value: n.code, label: n.name })),
+      });
+    }
+    list.push({
+      key: "pais",
+      label: "Destino",
+      any: "Todos los países",
+      options: countries
+        .filter((c) => used.has(c.slug) || c.slug === filters.pais)
+        .map((c) => ({ value: c.slug, label: c.name })),
+    });
+    if (category === "beca") {
+      const areas = Object.fromEntries(Object.entries(AREA_LABEL).filter(([value]) => value !== "todas"));
+      list.push(
+        { key: "nivel", label: "Nivel académico", any: "Todos", options: toOptions(LEVEL_LABEL) },
+        { key: "area", label: "Área de estudio", any: "Todas", options: toOptions(areas) },
+        { key: "financiacion", label: "Financiación", any: "Cualquiera", options: toOptions(FUNDING_LABEL) },
+      );
+    }
+    return list;
+  }, [opportunities, countries, category, lockedCategory, filters.pais]);
+
+  const activeChips = [
+    ...fields.flatMap((f) => {
+      const value = filters[f.key];
+      if (!value) return [];
+      const label = f.options.find((o) => o.value === value)?.label ?? value;
+      return [{ key: f.key, label }];
+    }),
+    ...(filters.estado
+      ? [{ key: "estado" as const, label: STATUS_OPTIONS.find((s) => s.value === filters.estado)?.label ?? filters.estado }]
+      : []),
+  ];
+  const hasFilters = activeChips.length > 0 || Boolean(filters.q) || visaOnly || remoteOnly;
+
+  const renderRow = (o: Opportunity) => (
+    <OpportunityRow
+      key={o.slug}
+      opportunity={o}
+      country={countryBySlug.get(o.countrySlug)}
+      showCategory={!lockedCategory}
+      headingLevel="h2"
+      similar={isActiveOrClosing(o) ? [] : findSimilarActive(o, opportunities)}
+    />
+  );
 
   return (
-    <div>
-      <div className="flex flex-col gap-4 border-b border-line pb-8 sm:flex-row sm:items-center sm:justify-between">
+    <div className="grid gap-x-14 gap-y-8 lg:grid-cols-[15rem_minmax(0,1fr)]">
+      <aside className="lg:sticky lg:top-24 lg:self-start">
+        <label htmlFor="explorer-q" className="text-sm font-semibold">
+          Buscar
+        </label>
         <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Buscar por palabra clave…"
-          className="w-full max-w-sm rounded-lg border border-line bg-surface px-4 py-2.5 text-sm placeholder:text-ink-muted focus:border-navy-light"
+          id="explorer-q"
+          type="search"
+          value={filters.q ?? ""}
+          onChange={(e) => setFilter("q", e.target.value)}
+          placeholder="Universidad, programa…"
+          className="mt-1.5 w-full border border-line-strong bg-paper px-3 py-3 text-base placeholder:text-ink-muted"
         />
 
-        <div className="flex flex-wrap items-center gap-2">
-          {lockedCategory ? null : (
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value as typeof category)}
-              className="rounded-lg border border-line bg-surface px-3 py-2.5 text-sm"
-            >
-              <option value="todas">Todas las categorías</option>
-              {CATEGORIES.map((c) => (
-                <option key={c} value={c}>
-                  {CATEGORY_LABEL[c]}
-                </option>
+        <button
+          type="button"
+          onClick={() => setPanelOpen((open) => !open)}
+          aria-expanded={panelOpen}
+          aria-controls="explorer-filters"
+          className="mt-3 flex w-full items-center justify-between border border-wine px-4 py-3 font-semibold text-wine lg:hidden"
+        >
+          <span>Filtros{activeChips.length > 0 ? ` (${activeChips.length})` : ""}</span>
+          <span aria-hidden="true">{panelOpen ? "−" : "+"}</span>
+        </button>
+
+        <div id="explorer-filters" className={`${panelOpen ? "block" : "hidden"} mt-6 space-y-5 lg:block`}>
+          {fields.map((f) => (
+            <div key={f.key}>
+              <label htmlFor={`filter-${f.key}`} className="text-sm font-semibold">
+                {f.label}
+              </label>
+              <select
+                id={`filter-${f.key}`}
+                value={filters[f.key] ?? ""}
+                onChange={(e) => setFilter(f.key, e.target.value)}
+                className="mt-1 w-full border-b border-line-strong bg-paper py-2.5 text-base"
+              >
+                <option value="">{f.any}</option>
+                {f.options.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ))}
+
+          <fieldset>
+            <legend className="text-sm font-semibold">Estado</legend>
+            <div className="mt-2 space-y-1">
+              {STATUS_OPTIONS.map((s) => (
+                <label key={s.value} className="flex cursor-pointer items-center gap-2.5 py-1">
+                  <input
+                    type="radio"
+                    name="estado"
+                    checked={(filters.estado ?? "") === s.value}
+                    onChange={() => setFilter("estado", s.value)}
+                    className="h-4 w-4 accent-wine"
+                  />
+                  {s.label}
+                </label>
               ))}
-            </select>
-          )}
+            </div>
+          </fieldset>
 
-          <select
-            value={country}
-            onChange={(e) => setCountry(e.target.value)}
-            className="rounded-lg border border-line bg-surface px-3 py-2.5 text-sm"
-          >
-            <option value="todos">Todos los países</option>
-            {countries.map((c) => (
-              <option key={c.slug} value={c.slug}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-
-          <label className="flex items-center gap-2 text-sm text-ink-muted">
-            <input
-              type="checkbox"
-              checked={showClosed}
-              onChange={(e) => setShowClosed(e.target.checked)}
-              className="h-4 w-4 rounded border-line-strong"
-            />
-            Incluir cerradas
-          </label>
+          {lockedCategory === "trabajo" ? (
+            <div className="space-y-2">
+              <label className="flex items-center gap-2.5">
+                <input
+                  type="checkbox"
+                  checked={visaOnly}
+                  onChange={(e) => setVisaOnly(e.target.checked)}
+                  className="h-4 w-4 accent-wine"
+                />
+                Patrocina visa
+              </label>
+              <label className="flex items-center gap-2.5">
+                <input
+                  type="checkbox"
+                  checked={remoteOnly}
+                  onChange={(e) => setRemoteOnly(e.target.checked)}
+                  className="h-4 w-4 accent-wine"
+                />
+                100% remoto
+              </label>
+            </div>
+          ) : null}
         </div>
-      </div>
+      </aside>
 
-      {lockedCategory === "beca" ? (
-        <div className="flex flex-wrap items-center gap-2 border-b border-line py-5">
-          <span className="mr-1 font-body text-xs font-bold uppercase tracking-[0.1em] text-ink-muted">Nivel</span>
-          <button
-            type="button"
-            onClick={() => setLevel(null)}
-            className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${level === null ? "border-navy bg-navy text-paper" : "border-line text-ink hover:border-navy-light"}`}
-          >
-            Todos
-          </button>
-          {LEVELS.map((l) => (
+      <div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pb-5">
+          <p role="status" className="font-data mr-auto text-ink-muted">
+            {matches.length} resultado{matches.length === 1 ? "" : "s"}
+          </p>
+          {activeChips.map((chip) => (
             <button
-              key={l}
+              key={chip.key}
               type="button"
-              onClick={() => setLevel(l)}
-              className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${level === l ? "border-navy bg-navy text-paper" : "border-line text-ink hover:border-navy-light"}`}
+              onClick={() => setFilter(chip.key, "")}
+              aria-label={`Quitar filtro: ${chip.label}`}
+              className="py-1 text-sm underline decoration-line-strong underline-offset-4 hover:text-wine"
             >
-              {l}
+              {chip.label} <span aria-hidden="true">×</span>
             </button>
           ))}
+          {hasFilters ? (
+            <button type="button" onClick={clearAll} className="py-1 text-sm font-semibold text-wine">
+              Limpiar todo
+            </button>
+          ) : null}
         </div>
-      ) : null}
 
-      {lockedCategory === "trabajo" ? (
-        <div className="flex flex-wrap items-center gap-5 border-b border-line py-5 text-sm">
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              checked={visaOnly}
-              onChange={(e) => setVisaOnly(e.target.checked)}
-              className="h-4 w-4 rounded border-line-strong"
-            />
-            Patrocina visa
-          </label>
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              checked={remoteOnly}
-              onChange={(e) => setRemoteOnly(e.target.checked)}
-              className="h-4 w-4 rounded border-line-strong"
-            />
-            100% remoto
-          </label>
-        </div>
-      ) : null}
+        {matches.map(renderRow)}
 
-      <p className="mt-6 font-data text-sm text-ink-muted">
-        {filtered.length} resultado{filtered.length === 1 ? "" : "s"}
-      </p>
+        {matches.length === 0 ? (
+          <div className="border-t border-line py-12">
+            <p className="font-display text-2xl">
+              {hasFilters
+                ? "Ninguna convocatoria cumple todos esos filtros."
+                : "Todavía no hay convocatorias publicadas aquí."}
+            </p>
+            {hasFilters ? (
+              <p className="mt-2 max-w-lg text-ink-muted">Quita alguno o consulta también las convocatorias cerradas.</p>
+            ) : null}
+          </div>
+        ) : null}
 
-      {filtered.length === 0 ? (
-        <div className="mt-6 rounded-2xl border border-dashed border-line-strong p-10 text-center">
-          <p className="text-lg font-semibold">Todavía no tenemos oportunidades con esos filtros.</p>
-          <p className="mt-2 text-sm text-ink-muted">
-            Publicamos contenido nuevo cada semana — prueba con otro país o categoría, o suscríbete al boletín para
-            que te avisemos en cuanto aparezca algo.
-          </p>
-        </div>
-      ) : (
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((o) => (
-            <OpportunityCard
-              key={o.slug}
-              opportunity={o}
-              country={countryBySlug.get(o.countrySlug)}
-              similar={!isActiveOrClosing(o) ? findSimilarActive(o, opportunities) : []}
-            />
-          ))}
-        </div>
-      )}
+        {unconfirmed.length > 0 ? (
+          <section className="mt-14">
+            <h2 className="text-2xl font-medium">También podrían servirte</h2>
+            <p className="mb-6 mt-2 max-w-xl text-ink-muted">
+              No tenemos confirmado si cumplen todos tus filtros
+              {filters.nacionalidad ? `, por ejemplo si admiten a personas de ${nationalityName(filters.nacionalidad)}` : ""}.
+              Compruébalo en la fuente oficial.
+            </p>
+            {unconfirmed.map(renderRow)}
+          </section>
+        ) : null}
+      </div>
     </div>
   );
 }

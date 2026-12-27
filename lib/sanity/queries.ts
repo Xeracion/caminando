@@ -27,6 +27,19 @@ const opportunityProjection = /* groq */ `
   route,
   sourceName,
   sourceTier,
+  levels,
+  areas,
+  funding,
+  openToLatam,
+  nationalities,
+  openingDate,
+  manualStatus,
+  deadlineNote,
+  lastVerified,
+  officialUrl,
+  benefits,
+  requirements,
+  documents,
 `;
 
 export const opportunitiesQuery = /* groq */ `

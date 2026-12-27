@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EditorialPhoto } from "./editorial-photo";
 import { getOpportunities } from "@/lib/data/opportunities";
+import { getStories } from "@/lib/data/stories";
 import { getSiteSettings } from "@/lib/data/site-settings";
 import { isActiveOrClosing } from "@/lib/lifecycle";
 import type { Opportunity, SiteSettings } from "@/lib/types";
@@ -45,34 +46,37 @@ function cardImage(settings: SiteSettings, item: (typeof ITEMS)[number]) {
   };
 }
 
-function countLabel(opportunities: Opportunity[], category: (typeof ITEMS)[number]["category"]) {
-  if (!category) return "Reportajes reales";
+function countLabel(opportunities: Opportunity[], category: (typeof ITEMS)[number]["category"], storyCount: number) {
+  if (!category) return storyCount === 0 ? "Muy pronto, las primeras" : `${storyCount} publicada${storyCount === 1 ? "" : "s"}`;
   const count = opportunities.filter((o) => o.category === category && isActiveOrClosing(o)).length;
   if (count === 0) return "Muy pronto, las primeras";
-  return `${count} activa${count === 1 ? "" : "s"} ahora mismo`;
+  return `${count} vigente${count === 1 ? "" : "s"}`;
 }
 
 export async function QuickAccess() {
-  const [opportunities, settings] = await Promise.all([getOpportunities(), getSiteSettings()]);
+  const [opportunities, settings, stories] = await Promise.all([getOpportunities(), getSiteSettings(), getStories()]);
 
   return (
-    <section className="mx-auto max-w-6xl px-6 py-20">
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <section className="border-t border-line">
+      <div className="mx-auto grid max-w-6xl gap-x-8 px-6 py-16 sm:grid-cols-2 sm:gap-y-12 lg:grid-cols-4">
         {ITEMS.map((item) => {
           const image = cardImage(settings, item);
           return (
-            <Link key={item.title} href={item.href} data-reveal className="group block">
+            <Link
+              key={item.title}
+              href={item.href}
+              className="group block border-b border-line py-6 last:border-b-0 sm:border-b-0 sm:py-0"
+            >
               <EditorialPhoto
                 src={image.src}
                 alt={image.alt}
                 dataAttribute={image.dataAttribute}
-                className="aspect-[4/5]"
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                className="mb-5 aspect-[4/3] sm:aspect-[4/5]"
               />
-              <h3 className="mt-4 text-xl font-semibold">{item.title}</h3>
-              <p className="mt-1.5 text-sm text-ink-muted">{item.copy}</p>
-              <p className="mt-2 font-data text-xs font-semibold text-navy-light">
-                {countLabel(opportunities, item.category)}
-              </p>
+              <h3 className="text-3xl font-medium text-wine underline-offset-4 group-hover:underline">{item.title}</h3>
+              <p className="mt-2 text-ink-muted">{item.copy}</p>
+              <p className="mt-3 font-data text-sm font-semibold">{countLabel(opportunities, item.category, stories.length)}</p>
             </Link>
           );
         })}

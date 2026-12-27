@@ -9,7 +9,8 @@ const UNCONFIRMED_DEADLINE =
 
 /**
  * Grants agreed with the Embassy of Ecuador in Spain, checked field by field
- * against each institution's own page.
+ * against each institution's own page. The Embassy's own list of institutions:
+ * https://www.cancilleria.gob.ec/espana/wp-content/uploads/sites/38/2026/12/Link-becas-para-web-Embajada-3.pdf
  *
  * Never add an entry, amount or date here without an official source.
  */
@@ -170,11 +171,125 @@ const open: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     sourceTier: "B",
     lastVerified: VERIFIED,
   },
+  {
+    slug: "1-000-becas-espol-para-ecuatorianos-as-en-espana",
+    category: "beca",
+    countrySlug: "espana",
+    title: "1.000 becas ESPOL para ecuatorianos/as en España y sus familias",
+    summary:
+      "La Escuela Superior Politécnica del Litoral (ESPOL) y la Embajada del Ecuador en España acordaron 1.000 becas para cursos de educación continua, maestrías y bootcamps de programación. También pueden pedirlas los familiares que viven en Ecuador.",
+    level: "Formación continua y Maestría",
+    levels: ["curso", "maestria"],
+    areas: ["ingenieria", "negocios"],
+    fundingNote: "Beca parcial en maestrías y bootcamps",
+    deadlineNote:
+      "ESPOL no publica plazo ni formulario. Las becas se reparten a través de los consulados del Ecuador en España: pregunta en el tuyo.",
+    benefits: [
+      "Cursos de tecnología, gestión empresarial, comercio y logística.",
+      "Beca parcial en maestrías, entre ellas Administración de Empresas y Analítica y Sostenibilidad.",
+      "Beca parcial en los bootcamps de Análisis de Datos e Inteligencia Artificial.",
+    ],
+    requirements: [
+      "Ser ecuatoriano o ecuatoriana y residir en España, o ser familiar hasta el segundo grado de consanguinidad y vivir en Ecuador.",
+    ],
+    officialUrl:
+      "https://www.espol.edu.ec/es/noticias/la-espol-y-la-embajada-del-ecuador-en-espana-firman-convenio-y-otorgan-1000-becas",
+    sourceName: "Escuela Superior Politécnica del Litoral (ESPOL)",
+    nationalities: ["EC"],
+    sourceTier: "B",
+    lastVerified: "2026-11-22",
+  },
+  {
+    slug: "beca-migrantes-utpl-ecuatorianos-en-espana",
+    category: "beca",
+    countrySlug: "espana",
+    title: "Beca Migrantes UTPL: 150 becas para estudiar una carrera a distancia",
+    summary:
+      "La Universidad Técnica Particular de Loja (UTPL) y la Embajada del Ecuador en España ofrecen 150 becas para empezar una carrera universitaria a distancia o en línea sin salir de España.",
+    level: "Pregrado",
+    levels: ["pregrado"],
+    areas: ["todas"],
+    fundingNote: "25 %, 50 %, 75 % o 100 % de la matrícula",
+    deadlineNote:
+      "La convocatoria del periodo abril-agosto de 2026 cerró el 31 de marzo de 2026. La Embajada mantiene la beca en su listado de diciembre: consulta en el portal de la UTPL el plazo del próximo periodo.",
+    benefits: ["10 becas del 100 %, 20 del 75 %, 30 del 50 % y 90 del 25 % en la convocatoria de 2026."],
+    requirements: [
+      "Ser ecuatoriano o ecuatoriana y residir en España.",
+      "Ser estudiante de nuevo ingreso en la UTPL y haber completado la inscripción.",
+      "La beca completa se reserva a situaciones de vulnerabilidad económica y social.",
+    ],
+    documents: [
+      "Solicitud firmada.",
+      "Justificante de residencia en España: NIE, DNI o empadronamiento.",
+      "Justificante de subsidios o pensiones, si los recibes.",
+    ],
+    applicationUrl: "https://becas.utpl.edu.ec/beca-migrantes/",
+    officialUrl:
+      "https://www.cancilleria.gob.ec/espana/2026/03/18/beca-migrantes-utpl-abre-convocatoria-para-ecuatorianos-residentes-en-espana/",
+    sourceName: "Embajada del Ecuador en España",
+    nationalities: ["EC"],
+    sourceTier: "B",
+    lastVerified: VERIFIED,
+  },
+  {
+    slug: "becas-aleph-marketing-politico-ecuatorianos-en-espana",
+    category: "beca",
+    countrySlug: "espana",
+    title: "Becas ALEPH en comunicación política y gobierno",
+    summary:
+      "ALEPH Institución Educativa y la Embajada del Ecuador en España ofrecen 70 becas parciales para un máster en marketing, comunicación y consultoría política y para dos diplomados.",
+    level: "Maestría y Diplomado",
+    levels: ["maestria", "curso"],
+    areas: ["sociales", "derecho"],
+    funding: "parcial",
+    fundingNote: "Entre el 20 % y el 50 % del precio",
+    deadlineNote: UNCONFIRMED_DEADLINE,
+    benefits: [
+      "Máster en línea: 20 becas del 50 %. El precio queda en 6.300 €, más 2.000 € de matrícula.",
+      "Máster presencial: 10 becas del 20 %. El precio queda en 10.080 €, más 2.000 € de matrícula.",
+      "Diplomados en Campañas Digitales y en Gobierno y Liderazgo Político: 20 becas del 45 % en cada uno. El precio queda en 1.090 €.",
+    ],
+    requirements: [
+      "Ser ecuatoriano o ecuatoriana y residir en España.",
+      "Tener título universitario, para el máster.",
+    ],
+    applicationUrl: "https://institucioneducativaaleph.com/becas-embajada-ecuador-espana-aleph/",
+    officialUrl: "https://institucioneducativaaleph.com/becas-embajada-ecuador-espana-aleph/",
+    sourceName: "ALEPH Institución Educativa",
+    nationalities: ["EC"],
+    sourceTier: "B",
+    lastVerified: VERIFIED,
+  },
+  {
+    slug: "talentoteca-formacion-y-empleo-para-ecuatorianos-en-espana",
+    category: "beca",
+    countrySlug: "espana",
+    title: "Formación y empleo para ecuatorianos/as, Fundación Universidad-Empresa",
+    summary:
+      "Programa de la Fundación Universidad-Empresa y la Embajada del Ecuador en España con cursos gratuitos o financiados, orientación laboral y ayuda para homologar estudios.",
+    level: "Cursos y orientación",
+    levels: ["curso"],
+    fundingNote: "Cursos gratuitos o financiados en parte o por completo",
+    deadlineNote: "La página no indica plazo. La inscripción se hace con el formulario de la propia web.",
+    benefits: [
+      "Cursos y talleres gratuitos o financiados.",
+      "Orientación para homologar títulos en España.",
+      "Acompañamiento en la búsqueda de empleo y el autoempleo.",
+    ],
+    requirements: ["Dirigido a la comunidad ecuatoriana residente en España."],
+    applicationUrl: "https://www.talentoteca.es/embajada-ecuador/",
+    officialUrl: "https://www.talentoteca.es/embajada-ecuador/",
+    sourceName: "Talentoteca, Fundación Universidad-Empresa",
+    nationalities: ["EC"],
+    sourceTier: "B",
+    lastVerified: VERIFIED,
+  },
 ];
 
 /**
- * Calls whose deadline has passed, kept as Pam entered them and not re-checked
- * (no lastVerified). They stay online so old links work and point to open ones.
+ * Calls whose deadline had passed when Pam entered them, or that no longer
+ * publish one. Entries without lastVerified have not been re-checked. Closed
+ * calls stay online so old links work and point to open ones.
  */
 const past: typeof open = [
   {
@@ -186,11 +301,13 @@ const past: typeof open = [
       "Programa de Grupo Aranda, en colaboración con la Embajada del Ecuador en España, para cursar Certificados de Profesionalidad o Grados Superiores de Formación Profesional. Dirigido a personas ecuatorianas que residen en Ecuador o en España.",
     level: "Formación Profesional",
     levels: ["curso"],
-    closingDate: "2026-12-15",
+    deadlineNote:
+      "Sigue en el listado de la Embajada de diciembre de 2026, pero la página no publica plazo ni qué parte cubre la beca. Pregunta a Grupo Aranda antes de matricularte.",
     applicationUrl: "https://grupoarandainternacional.com/visado-estudiante-espana/landing-ecuador/",
     nationalities: ["EC"],
     sourceName: "Grupo Aranda",
     sourceTier: "B",
+    lastVerified: VERIFIED,
   },
   {
     slug: "becas-talentum-ecuador-para-masteres-ucm",
@@ -202,12 +319,25 @@ const past: typeof open = [
     level: "Maestría",
     levels: ["maestria"],
     areas: ["ingenieria", "negocios"],
-    fundingNote: "Descuento de matrícula según modalidad y expediente",
-    closingDate: "2026-10-30",
+    fundingNote: "Del 15 % al 100 % de la matrícula, según modalidad y expediente",
+    deadlineNote:
+      "La página no publica una fecha de cierre. Algunos másteres tienen una segunda convocatoria en febrero: confírmalo con Ntic Master.",
+    benefits: [
+      "Beca de acceso: del 15 % al 30 %, sin límite de plazas.",
+      "Beca de excelencia: 50 %, con un máximo de 6 plazas.",
+      "Beca de alto rendimiento: 75 %, con un máximo de 3 plazas.",
+      "Beca de honor: 100 %, para el mejor expediente.",
+      "Las becas del 50 % o más solo se activan cuando se alcanza un número mínimo de matriculados.",
+    ],
+    requirements: [
+      "Acreditar la nacionalidad ecuatoriana. No hace falta residir en España.",
+      "Completar la preinscripción y la matrícula.",
+    ],
     applicationUrl: "https://masterucm.com/becas-talentum-ecuador/",
     nationalities: ["EC"],
     sourceName: "Universidad Complutense de Madrid",
     sourceTier: "B",
+    lastVerified: VERIFIED,
   },
   {
     slug: "beca-del-50-para-master-en-gestion-hospitalaria-y-servicios-de-salud",
@@ -221,10 +351,12 @@ const past: typeof open = [
     areas: ["salud"],
     funding: "parcial",
     fundingNote: "50 % de la matrícula",
-    closingDate: "2026-09-30",
+    deadlineNote:
+      "El programa empieza en marzo de 2027. La página no publica el plazo de la beca y la reserva a profesionales que llegan a través de entidades colaboradoras.",
     applicationUrl: "https://cdei.es/landings/mghss-becas",
     sourceName: "CDEI Business School",
     sourceTier: "B",
+    lastVerified: VERIFIED,
   },
   {
     slug: "becas-mbtu-business-school-para-ecuatorianos-as-en-espana",
@@ -254,11 +386,13 @@ const past: typeof open = [
     areas: ["negocios"],
     funding: "parcial",
     fundingNote: "Hasta el 85 %",
-    closingDate: "2026-08-31",
+    closingDate: "2026-12-30",
+    deadlineNote: "La página de EUDE fija el plazo hasta el 30 de diciembre de 2026.",
     applicationUrl: "https://landings.eude.es/landing-becas-embajada-ecuador/",
     nationalities: ["EC"],
     sourceName: "EUDE Business School",
     sourceTier: "B",
+    lastVerified: VERIFIED,
   },
   {
     slug: "ayudas-al-estudio-de-planeta-formacion-y-universidades-para-ecuatorianos-as",
@@ -270,11 +404,48 @@ const past: typeof open = [
     level: "Formación Profesional, Pregrado y Maestría",
     levels: ["curso", "pregrado", "maestria"],
     fundingNote: "50 %, 75 % o 100 % de los gastos de docencia",
+    openingDate: "2026-05-20",
     closingDate: "2026-07-13",
+    benefits: [
+      "41 ayudas del 100 %, 66 del 75 % y 97 del 50 % sobre la docencia.",
+      "No cubre la apertura de expediente ni la expedición del título.",
+    ],
+    requirements: ["Ser ecuatoriano o ecuatoriana y residir en España.", "Cumplir el perfil de acceso del programa elegido."],
     applicationUrl: "https://ayudasestudioecu.planetaformacion.com/",
     nationalities: ["EC"],
     sourceName: "Planeta Formación y Universidades",
     sourceTier: "B",
+    lastVerified: VERIFIED,
+  },
+  {
+    slug: "becas-universidad-catolica-de-cuenca-ecuatorianos-en-el-exterior",
+    category: "beca",
+    countrySlug: "varios-paises",
+    title: "Becas de la Universidad Católica de Cuenca para ecuatorianos/as en el exterior",
+    summary:
+      "La Universidad Católica de Cuenca concede becas totales o parciales a estudiantes de modalidades no presenciales que son ecuatorianos y viven fuera del país. La Embajada del Ecuador en España la incluye en su listado de becas.",
+    level: "Pregrado",
+    levels: ["pregrado"],
+    fundingNote: "Total o parcial, según un análisis socioeconómico",
+    openingDate: "2026-09-14",
+    closingDate: "2026-10-27",
+    deadlineNote: "Fechas del ciclo septiembre de 2026 a febrero de 2027 para quienes la piden por primera vez.",
+    requirements: [
+      "Ser ecuatoriano o ecuatoriana y vivir en el exterior.",
+      "Ser estudiante regular de una modalidad no presencial.",
+    ],
+    documents: [
+      "Solicitud dirigida al Rector.",
+      "Ficha socioeconómica.",
+      "Certificado del Ministerio de Relaciones Exteriores y Movilidad Humana.",
+      "Certificado de nivelación, si entras a primer ciclo.",
+    ],
+    applicationUrl: "https://www.ucacue.edu.ec/becas/",
+    officialUrl: "https://www.ucacue.edu.ec/becas/",
+    nationalities: ["EC"],
+    sourceName: "Universidad Católica de Cuenca",
+    sourceTier: "B",
+    lastVerified: VERIFIED,
   },
 ];
 

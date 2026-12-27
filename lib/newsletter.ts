@@ -2,14 +2,16 @@ import { isLegalPublished, showsLegalDraft } from "./legal";
 
 /**
  * The newsletter runs on Kit (kit.com). It stays off, and the form hidden,
- * until KIT_API_KEY is set and the legal pages are published. Previews
- * only need the key. The Kit form
- * "Newsletter caminando.lat" must keep its confirmation email on and auto-confirm off:
- * people join as "inactive" and only receive the newsletter once they click it.
+ * until KIT_API_KEY is set and the legal pages are published. Previews only
+ * need the key. The Kit form "Newsletter caminando.lat" must keep its
+ * confirmation email on and auto-confirm off: people join as "inactive" and only receive the newsletter once they click it.
  * That link brings them to /suscripcion-confirmada.
  */
 const apiKey = process.env.KIT_API_KEY;
 const FORM_ID = 10390202;
+
+/** What still keeps the newsletter off, for checking a deployment without opening Vercel. */
+export const newsletterMissing = apiKey ? "legal" : "key";
 
 export const isNewsletterEnabled = Boolean(apiKey && (isLegalPublished || showsLegalDraft));
 

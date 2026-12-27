@@ -1,7 +1,6 @@
 import { Hero } from "@/components/hero";
 import { QuickAccess } from "@/components/quick-access";
-import { FeaturedOpportunities } from "@/components/featured-opportunities";
-import { ByNationality } from "@/components/by-nationality";
+import { ClosingSoon } from "@/components/closing-soon";
 import { GuidesSection } from "@/components/guides-section";
 import { StoriesSection } from "@/components/stories-section";
 import { AboutPam } from "@/components/about-pam";
@@ -17,8 +16,7 @@ export default async function Home() {
   return (
     <main>
       <Hero />
-      <FeaturedOpportunities />
-      <ByNationality />
+      <ClosingSoon />
       <GuidesSection />
       <QuickAccess />
       <StoriesSection />

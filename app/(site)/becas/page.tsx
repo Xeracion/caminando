@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/page-header";
+import { ByNationality } from "@/components/by-nationality";
+import { NextSteps } from "@/components/next-steps";
 import { OpportunitiesExplorer } from "@/components/opportunities-explorer";
 import { getOpportunities } from "@/lib/data/opportunities";
 import { getCountries } from "@/lib/data/countries";
-import { getSiteSettings } from "@/lib/data/site-settings";
 import { filtersToQuery, parseFilters, type RawSearchParams } from "@/lib/search";
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const STEPS = [
   {
     title: "Revisa qué cubre de verdad",
-    body: "Matrícula, manutención y seguro médico no siempre van juntos — lee el detalle antes de ilusionarte con el titular.",
+    body: "Matrícula, manutención y seguro médico no siempre van juntos. Lee el detalle antes de ilusionarte con el titular.",
   },
   {
     title: "Prepara documentos con meses de anticipación",
@@ -30,31 +30,24 @@ const STEPS = [
 type SearchParams = Promise<RawSearchParams>;
 
 export default async function BecasPage({ searchParams }: { searchParams: SearchParams }) {
-  const [params, opportunities, countries, settings] = await Promise.all([
+  const [params, opportunities, countries] = await Promise.all([
     searchParams,
     getOpportunities(),
     getCountries(),
-    getSiteSettings(),
   ]);
-  const header = settings.becasHeader;
 
   return (
     <main>
-      <PageHeader
-        eyebrow={header?.eyebrow || "Directorio"}
-        title={header?.title || "Becas para latinoamericanos"}
-        dek={header?.dek || "Filtra por tu nacionalidad, destino, nivel, área y financiación. Cada ficha enlaza a la fuente oficial."}
+      <OpportunitiesExplorer
+        key={filtersToQuery(parseFilters(params))}
+        opportunities={opportunities}
+        countries={countries}
+        lockedCategory="beca"
+        nextSteps={<NextSteps id="que-hacer" />}
       />
 
-      <div className="mx-auto max-w-6xl px-6 pb-24 pt-4">
-          <OpportunitiesExplorer
-            key={filtersToQuery(parseFilters(params))}
-            opportunities={opportunities}
-            countries={countries}
-            lockedCategory="beca"
-          />
-
-        <section className="mt-24 border-t border-line pt-14">
+      <div className="mx-auto max-w-page px-6 pb-20 pt-20">
+        <section className="border-t border-line pt-14">
           <h2 className="text-3xl font-medium sm:text-4xl">Antes de postular</h2>
           <dl className="mt-8 grid gap-10 sm:grid-cols-3">
             {STEPS.map((s) => (
@@ -66,6 +59,7 @@ export default async function BecasPage({ searchParams }: { searchParams: Search
           </dl>
         </section>
       </div>
+      <ByNationality />
     </main>
   );
 }

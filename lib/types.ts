@@ -134,10 +134,8 @@ export interface SiteSettings {
   quickAccessHistoriasImageUrl?: string;
   quickAccessHistoriasImageAlt?: string;
 
-  heroEyebrow?: string;
   heroHeadline?: string;
   heroSubheadline?: string;
-  heroCtaLabel?: string;
 
   aboutTeaserEyebrow?: string;
   aboutTeaserTitle?: string;

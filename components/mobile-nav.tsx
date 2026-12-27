@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 
 type NavItem = { href: string; label: string };
 
-/** Hamburger menu shown below the `lg` breakpoint — the header's own nav/CTA are hidden there. */
+/** Menu shown below the `lg` breakpoint, where the header's own nav is hidden. */
 export function MobileNav({ navItems, ctaLabel }: { navItems: NavItem[]; ctaLabel: string }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -23,18 +23,9 @@ export function MobileNav({ navItems, ctaLabel }: { navItems: NavItem[]; ctaLabe
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
-        aria-label={open ? "Cerrar menú" : "Abrir menú"}
-        className="flex -mr-2.5 h-11 w-11 items-center justify-center text-ink"
+        className="-mr-2 flex h-11 items-center px-2 font-semibold text-ink"
       >
-        {open ? (
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
-        ) : (
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
-        )}
+        {open ? "Cerrar" : "Menú"}
       </button>
 
       {open ? (

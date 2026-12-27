@@ -17,7 +17,7 @@ export default async function GuardadasPage() {
         title="Tus becas"
         dek="Ordenadas por fecha límite. Se guardan solo en este dispositivo, sin crear una cuenta."
       />
-      <div className="mx-auto max-w-6xl px-6 pb-24">
+      <div className="mx-auto max-w-page px-6 pb-24">
         <SavedList opportunities={opportunities} countries={countries} />
       </div>
     </main>

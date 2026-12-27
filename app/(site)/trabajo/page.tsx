@@ -34,7 +34,7 @@ export default async function TrabajoPage({ searchParams }: { searchParams: Sear
         }
       />
 
-      <div className="mx-auto max-w-6xl px-6 pb-24 pt-4">
+      <div className="mx-auto max-w-page px-6 pb-24 pt-4">
         <OpportunitiesExplorer
           key={filtersToQuery(parseFilters(params))}
           opportunities={opportunities}

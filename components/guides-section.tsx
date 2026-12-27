@@ -26,7 +26,7 @@ export async function GuidesSection() {
   const guides = await getGuides();
   return (
     <section className="border-t border-line">
-      <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+      <div className="mx-auto max-w-page px-6 py-20 sm:py-28">
         <div className="flex flex-wrap items-end justify-between gap-4 pb-8">
           <h2 className="text-4xl font-medium tracking-[-0.01em] sm:text-5xl">Aprende a conseguirla</h2>
           <Link href="/recursos" className="font-semibold text-navy-light underline underline-offset-4">

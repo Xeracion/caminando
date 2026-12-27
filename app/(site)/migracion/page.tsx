@@ -41,7 +41,7 @@ export default async function MigracionPage({ searchParams }: { searchParams: Se
         }
       />
 
-      <div className="mx-auto max-w-6xl px-6 py-14">
+      <div className="mx-auto max-w-page px-6 pb-14">
         {country ? (
           <p className="mb-10 text-sm text-ink-muted">
             Mostrando rutas para <span className="font-semibold text-ink">{country.name}</span>.{" "}

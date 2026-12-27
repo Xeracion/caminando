@@ -5,7 +5,7 @@ import { PAM_GUERRERO_INSTAGRAM } from "@/lib/pam-guerrero";
 
 export function Newsletter({ title, body }: { title?: string; body?: string }) {
   return (
-    <section id="newsletter" className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+    <section id="newsletter" className="mx-auto max-w-page px-6 py-20 sm:py-28">
       {isNewsletterEnabled ? (
         <>
           <h2 className="max-w-3xl text-4xl font-medium tracking-[-0.01em] sm:text-5xl">

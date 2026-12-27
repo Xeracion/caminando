@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { toPlainText } from "@portabletext/react";
 import { APPLY_LABEL, OpportunityRow, StatusLabel } from "@/components/opportunity-row";
+import { NextSteps } from "@/components/next-steps";
+import { PageHeader } from "@/components/page-header";
 import { PamNote } from "@/components/pam-note";
 import { SaveButton } from "@/components/save-button";
 import { RichSummary } from "@/components/rich-summary";
@@ -104,27 +106,28 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
         }}
       />
 
-      <div className="mx-auto max-w-6xl px-6 pb-24 pt-10 sm:pt-14">
-        <Link href={hubPath} className="font-semibold text-navy-light underline-offset-4 hover:underline">
-          <span aria-hidden="true">← </span>
-          {HUB_NAME[o.category]}
-        </Link>
+      <PageHeader
+        eyebrow={
+          <>
+            <Link href={hubPath} className="font-semibold text-paper underline-offset-4 hover:underline">
+              <span aria-hidden="true">← </span>
+              {HUB_NAME[o.category]}
+            </Link>
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1">
+              {country ? (
+                <Link href={`/paises/${country.slug}`} className="inline-block underline-offset-4 first-letter:uppercase hover:underline">
+                  {country.name}
+                </Link>
+              ) : null}
+              <StatusLabel opportunity={o} />
+            </div>
+          </>
+        }
+        title={o.title}
+      />
 
-        <header className="mt-8 max-w-4xl">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            {country ? (
-              <Link href={`/paises/${country.slug}`} className="inline-block text-ink-muted underline-offset-4 first-letter:uppercase hover:underline">
-                {country.name}
-              </Link>
-            ) : null}
-            <StatusLabel opportunity={o} />
-          </div>
-          <h1 className="mt-3 text-[2.4rem] font-medium leading-[1.06] tracking-[-0.015em] sm:text-6xl">
-            {o.title}
-          </h1>
-        </header>
-
-        <div className="mt-10 grid gap-x-16 gap-y-12 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="mx-auto max-w-page px-6 pb-24">
+        <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <aside className="lg:sticky lg:top-24 lg:order-2 lg:self-start">
             <dl className="border-b border-line">
               <Fact label="Fecha límite">
@@ -196,18 +199,17 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
             <ListSection title="Requisitos" items={o.requirements} />
             <ListSection title="Documentos" items={o.documents} />
             {o.category === "beca" ? (
-              <p className="mt-12 text-ink-muted">
-                ¿Primera vez que postulas? Empieza por{" "}
-                <Link href="/guias" className="text-navy-light underline underline-offset-4">
-                  las guías
-                </Link>{" "}
-                y{" "}
-                <Link href="/recursos" className="text-navy-light underline underline-offset-4">
-                  las plantillas
-                </Link>
-                . Caminando.lat no gestiona esta beca. Las bases que publica la institución son las que valen: revísalas
-                antes de postular.
-              </p>
+              <>
+                {closed ? null : <NextSteps from={1} className="mt-14" />}
+                <p className="mt-8 text-ink-muted">
+                  ¿Primera vez que postulas? Tienes{" "}
+                  <Link href="/recursos" className="text-navy-light underline underline-offset-4">
+                    plantillas para copiar
+                  </Link>
+                  . Caminando.lat no gestiona esta beca. Las bases que publica la institución son las que valen: revísalas
+                  antes de postular.
+                </p>
+              </>
             ) : null}
           </div>
         </div>

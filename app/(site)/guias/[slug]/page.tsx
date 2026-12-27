@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PortableText } from "@portabletext/react";
 import { GuideList } from "@/components/guides-section";
+import { PageHeader } from "@/components/page-header";
 import { getGuide, getGuides } from "@/lib/data/guides";
 import { formatClosingDate } from "@/lib/dates";
 
@@ -42,15 +43,17 @@ export default async function GuidePage({ params }: Params) {
           }).replace(/</g, "\\u003c"),
         }}
       />
-      <article className="mx-auto max-w-3xl px-6 pb-20 pt-10 sm:pt-14">
-        <Link href="/guias" className="font-semibold text-navy-light underline-offset-4 hover:underline">
-          <span aria-hidden="true">← </span>Todas las guías
-        </Link>
-        <h1 className="mt-8 text-[2.4rem] font-medium leading-[1.06] tracking-[-0.015em] sm:text-6xl">
-          {guide.title}
-        </h1>
-        <p className="mt-5 text-xl leading-relaxed text-ink-muted">{guide.dek}</p>
-        <p className="mt-6 text-sm text-ink-muted">
+      <PageHeader
+        eyebrow={
+          <Link href="/guias" className="font-semibold text-paper underline-offset-4 hover:underline">
+            <span aria-hidden="true">← </span>Todas las guías
+          </Link>
+        }
+        title={guide.title}
+        dek={guide.dek}
+      />
+      <article className="mx-auto max-w-page px-6 pb-20">
+        <p className="text-ink-muted">
           {guide.reviewedByPam ? (
             <>
               Revisada por{" "}
@@ -62,7 +65,7 @@ export default async function GuidePage({ params }: Params) {
           ) : null}
           {guide.updated ? `Actualizada el ${formatClosingDate(guide.updated)}.` : null}
         </p>
-        <div className="prose-story guide-body mt-10 border-t border-line pt-10 text-lg">
+        <div className="prose-story guide-body mt-6 max-w-3xl border-t border-line pt-8 text-lg">
           <PortableText value={guide.body} />
         </div>
         <p className="mt-12 flex flex-col gap-4 sm:flex-row">
@@ -74,7 +77,7 @@ export default async function GuidePage({ params }: Params) {
           </Link>
         </p>
       </article>
-      <section className="mx-auto max-w-6xl px-6 pb-24">
+      <section className="mx-auto max-w-page px-6 pb-24">
         <h2 className="pb-6 text-3xl font-medium sm:text-4xl">Sigue leyendo</h2>
         <GuideList guides={guides.filter((g) => g.slug !== slug).slice(0, 3)} />
       </section>

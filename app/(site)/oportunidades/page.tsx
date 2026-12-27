@@ -30,7 +30,7 @@ export default async function OportunidadesPage({ searchParams }: { searchParams
         title={header?.title || "El directorio maestro"}
         dek={header?.dek || "Becas, trabajo y migración en un solo lugar. Filtra por lo que buscas — el catálogo crece cada semana."}
       />
-      <div className="mx-auto max-w-6xl px-6 pb-24 pt-4">
+      <div className="mx-auto max-w-page px-6 pb-24 pt-4">
         <OpportunitiesExplorer
           key={filtersToQuery(parseFilters(params))}
           opportunities={opportunities}

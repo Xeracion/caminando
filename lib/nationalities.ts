@@ -28,6 +28,10 @@ export function nationalityName(code: string): string {
   return NAME_BY_CODE.get(code) ?? code;
 }
 
+export function nationalityPlural(code: string): string {
+  return NATIONALITIES.find((n) => n.code === code)?.plural ?? "latinoamericanos";
+}
+
 /** Address of the "Becas para ecuatorianos" page of each nationality. */
 export function nationalityPath(name: string): string {
   return `/becas/para/${nationalitySlug(name)}`;

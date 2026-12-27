@@ -67,7 +67,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
         }}
       />
 
-      <div className="mx-auto max-w-6xl px-6 py-14">
+      <div className="mx-auto max-w-page px-6 pb-14">
         <div data-reveal className="flex flex-wrap gap-2">
           {SUB_HUBS.map((hub) =>
             hub.path ? (

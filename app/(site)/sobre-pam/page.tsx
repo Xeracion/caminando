@@ -65,66 +65,69 @@ export default async function SobrePamPage() {
           }).replace(/</g, "\\u003c"),
         }}
       />
-      <div
-        className={`mx-auto grid max-w-6xl gap-12 px-6 py-14 lg:py-20 ${settings.founderImageUrl ? "lg:grid-cols-[1fr_0.75fr]" : ""}`}
-      >
-        <div className="lg:self-end">
-          {settings.aboutPageEyebrow ? <p className="mb-3 text-ink-muted">{settings.aboutPageEyebrow}</p> : null}
-          <h1 className="text-[2.6rem] font-medium leading-[1.05] tracking-[-0.015em] sm:text-6xl">
-            {settings.aboutPageTitle || "Pam Guerrero ganó cinco becas. Ahora te ayuda con la tuya."}
-          </h1>
-          <p className="mt-6 text-xl leading-relaxed">
-            {settings.aboutPageIntro ||
-              "Buscó becas, las ganó y estudió con ellas en Ecuador, España, China y Malta. Hoy es doctora en Turismo por la Universidad de Girona y dirige Caminando.lat para que encontrar una beca no dependa de conocer a la persona correcta."}
-          </p>
-          <p className="mt-4 text-lg text-ink-muted">
-            {settings.aboutPageMission ||
-              "La misión es simple: que ningún latinoamericano con talento se quede sin intentarlo por no saber que la oportunidad ya existía."}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link href="/becas" className="bg-sun px-7 py-4 font-semibold text-navy-deep hover:bg-sun-deep">
-              {settings.aboutPageCtaLabel || "Buscar becas"}
-            </Link>
-            <a
-              href={PAM_GUERRERO_WEBSITE}
-              {...getAccessibleExternalLinkProps("Ir a PamGuerrero.com")}
-              className="font-semibold text-navy-light underline underline-offset-4"
-            >
-              PamGuerrero.com
-            </a>
-            <a
-              href={PAM_GUERRERO_INSTAGRAM}
-              {...getAccessibleExternalLinkProps("Instagram de Pam Guerrero")}
-              className="p-2 text-ink-muted hover:text-navy-light"
-            >
-              <InstagramIcon />
-            </a>
+      <div className="on-navy bg-navy text-paper">
+        <div
+          className={`mx-auto grid max-w-page gap-12 px-6 py-14 lg:py-20 ${settings.founderImageUrl ? "lg:grid-cols-[1fr_0.75fr]" : ""}`}
+        >
+          <div className="lg:self-end">
+            {settings.aboutPageEyebrow ? <p className="mb-3 text-paper/80">{settings.aboutPageEyebrow}</p> : null}
+            <h1 className="text-[2.6rem] font-medium leading-[1.05] tracking-[-0.015em] sm:text-6xl">
+              {settings.aboutPageTitle || "Pam Guerrero ganó cinco becas. Ahora te ayuda con la tuya."}
+            </h1>
+            <p className="mt-6 text-xl leading-relaxed">
+              {settings.aboutPageIntro ||
+                "Buscó becas, las ganó y estudió con ellas en Ecuador, España, China y Malta. Hoy es doctora en Turismo por la Universidad de Girona y dirige Caminando.lat para que encontrar una beca no dependa de conocer a la persona correcta."}
+            </p>
+            <p className="mt-4 text-lg text-paper/85">
+              {settings.aboutPageMission ||
+                "La misión es simple: que ningún latinoamericano con talento se quede sin intentarlo por no saber que la oportunidad ya existía."}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Link href="/becas" className="bg-sun px-7 py-4 font-semibold text-navy-deep hover:bg-sun-deep">
+                {settings.aboutPageCtaLabel || "Buscar becas"}
+              </Link>
+              <a
+                href={PAM_GUERRERO_WEBSITE}
+                {...getAccessibleExternalLinkProps("Ir a PamGuerrero.com")}
+                className="font-semibold text-paper underline underline-offset-4"
+              >
+                PamGuerrero.com
+              </a>
+              <a
+                href={PAM_GUERRERO_INSTAGRAM}
+                {...getAccessibleExternalLinkProps("Instagram de Pam Guerrero")}
+                className="p-2 text-paper/85 hover:text-sun"
+              >
+                <InstagramIcon />
+              </a>
+            </div>
           </div>
+          <EditorialPhoto
+            src={settings.founderImageUrl}
+            alt={settings.founderImageAlt ?? "Pam Guerrero"}
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            className="aspect-[4/5]"
+            priority
+          />
         </div>
-        <EditorialPhoto
-          src={settings.founderImageUrl}
-          alt={settings.founderImageAlt ?? "Pam Guerrero"}
-          sizes="(min-width: 1024px) 40vw, 100vw"
-          className="aspect-[4/5]"
-          priority
-        />
       </div>
 
-      <section className="on-navy bg-navy text-paper">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 lg:grid-cols-[1fr_1.6fr]">
+      <section>
+        <div className="mx-auto grid max-w-page gap-10 px-6 py-20 lg:grid-cols-[1fr_1.6fr]">
           <h2 className="text-4xl font-medium tracking-[-0.01em] sm:text-5xl">Cinco becas</h2>
           <ol>
             {SCHOLARSHIPS.map((b) => (
-              <li key={b.place} className="grid gap-x-8 gap-y-1 border-t border-paper/25 py-6 sm:grid-cols-[12rem_1fr] sm:items-baseline">
+              <li key={b.place} className="grid gap-x-8 gap-y-1 border-t border-line py-6 sm:grid-cols-[12rem_1fr] sm:items-baseline">
                 <span className="font-display text-2xl">{b.place}</span>
-                <span className="text-lg text-paper/85">{b.text}</span>
+                <span className="text-lg text-ink-muted">{b.text}</span>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-12 px-6 py-20 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+      <section className="border-t border-line">
+        <div className="mx-auto grid max-w-page gap-12 px-6 py-20 lg:grid-cols-[1.3fr_1fr] lg:items-center">
         <EditorialPhoto
           src="/images/pam-guerrero-youth-in-action.jpg"
           alt="Pam Guerrero habla ante el público en un encuentro de Mediterranean Youth in Action"
@@ -147,10 +150,11 @@ export default async function SobrePamPage() {
           </p>
           <p className="mt-4 text-lg text-ink-muted">Ha recorrido más de 30 países y vive en España.</p>
         </div>
+        </div>
       </section>
 
       <section className="border-t border-line">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 lg:grid-cols-[1fr_1.6fr]">
+        <div className="mx-auto grid max-w-page gap-10 px-6 py-20 lg:grid-cols-[1fr_1.6fr]">
           <h2 className="text-4xl font-medium tracking-[-0.01em]">Cómo trabajamos cada beca</h2>
           <dl>
             {METHOD.map((m) => (

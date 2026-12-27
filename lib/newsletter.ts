@@ -1,8 +1,9 @@
-import { isLegalPublished } from "./legal";
+import { isLegalPublished, showsLegalDraft } from "./legal";
 
 /**
  * The newsletter runs on Kit (kit.com). It stays off, and the form hidden,
- * until KIT_API_KEY is set and the legal pages are published. The Kit form
+ * until KIT_API_KEY is set and the legal pages are published. Previews
+ * only need the key. The Kit form
  * "Newsletter caminando.lat" must keep its confirmation email on and auto-confirm off:
  * people join as "inactive" and only receive the newsletter once they click it.
  * That link brings them to /suscripcion-confirmada.
@@ -10,7 +11,7 @@ import { isLegalPublished } from "./legal";
 const apiKey = process.env.KIT_API_KEY;
 const FORM_ID = 10390202;
 
-export const isNewsletterEnabled = Boolean(apiKey && isLegalPublished);
+export const isNewsletterEnabled = Boolean(apiKey && (isLegalPublished || showsLegalDraft));
 
 async function post(path: string, body: Record<string, string>): Promise<boolean> {
   const response = await fetch(`https://api.kit.com/v4/${path}`, {

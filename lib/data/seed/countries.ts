@@ -164,6 +164,12 @@ export const countries: Country[] = [
     tagline: "Maestrías financiadas por su programa de cooperación técnica.",
   },
   {
+    slug: "malta",
+    name: "Malta",
+    region: "Europa",
+    tagline: "Cursos de inglés con alojamiento.",
+  },
+  {
     slug: "mexico",
     name: "México",
     region: "Norteamérica",

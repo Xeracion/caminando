@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, Newsreader } from "next/font/google";
+import { Suspense } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { VisitCounter } from "@/components/stats/visit-counter";
+import { isStatsEnabled } from "@/lib/stats/store";
+import { fontVariables } from "../fonts";
 import "../globals.css";
-
-const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-newsreader" });
-const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
 
 const SITE_URL = "https://caminando.lat";
 
@@ -45,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // before hydration based on client-only state (matchMedia), so the
     // server-rendered class attribute intentionally differs from the
     // client's first paint.
-    <html lang="es" className={`${newsreader.variable} ${hanken.variable}`} suppressHydrationWarning>
+    <html lang="es" className={fontVariables} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <script
@@ -67,6 +67,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <SiteFooter />
         <ScrollReveal />
+        {isStatsEnabled ? (
+          <Suspense fallback={null}>
+            <VisitCounter />
+          </Suspense>
+        ) : null}
       </body>
     </html>
   );

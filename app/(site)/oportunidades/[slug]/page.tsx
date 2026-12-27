@@ -151,6 +151,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
                 {o.officialUrl ? (
                   <a
                     href={o.officialUrl}
+                    data-official={o.slug}
                     {...getAccessibleExternalLinkProps(`${o.sourceName}, fuente oficial (se abre en una pestaña nueva)`)}
                     className="text-navy-light underline underline-offset-4"
                   >
@@ -166,6 +167,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
             {!closed && applyUrl ? (
               <a
                 href={applyUrl}
+                data-official={o.slug}
                 {...getAccessibleExternalLinkProps(`${APPLY_LABEL[o.category]} (se abre en una pestaña nueva)`)}
                 className="mt-6 flex items-center justify-center bg-sun px-6 py-4 font-semibold text-navy-deep transition-colors hover:bg-sun-deep"
               >

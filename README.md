@@ -34,6 +34,9 @@ Abre [http://localhost:3000](http://localhost:3000).
   están en `public/images/`.
 - **Boletín y alertas** (`lib/newsletter.ts`): se activan con
   `NEWSLETTER_WEBHOOK_URL`.
+- **Estadísticas** (`lib/stats/`, panel en `/estadisticas`): contadores por día en
+  Redis, sin cookies ni datos de cada visita. Se activan con `KV_REST_API_URL`,
+  `KV_REST_API_TOKEN` y `STATS_PASSWORD`.
 - **Arquitectura SEO**: metadata por página, `sitemap.ts`/`robots.ts`,
   `generateStaticParams` para hubs de país, JSON-LD (Organization,
   BreadcrumbList) y URLs de filtros con `canonical` hacia la versión limpia.

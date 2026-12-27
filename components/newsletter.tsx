@@ -1,7 +1,7 @@
 import { NewsletterForm } from "./newsletter-form";
 import { getAccessibleExternalLinkProps } from "@/lib/a11y";
 import { isNewsletterEnabled } from "@/lib/newsletter";
-import { PAM_GUERRERO_INSTAGRAM } from "@/lib/pam-guerrero";
+import { CAMINANDO_INSTAGRAM } from "@/lib/pam-guerrero";
 
 export function Newsletter({ title, body }: { title?: string; body?: string }) {
   return (
@@ -24,8 +24,8 @@ export function Newsletter({ title, body }: { title?: string; body?: string }) {
           <p className="mt-4 max-w-xl text-lg text-ink-muted">
             Mientras tanto, las convocatorias nuevas se anuncian en{" "}
             <a
-              href={PAM_GUERRERO_INSTAGRAM}
-              {...getAccessibleExternalLinkProps("Instagram de Pam Guerrero (se abre en una pestaña nueva)")}
+              href={CAMINANDO_INSTAGRAM}
+              {...getAccessibleExternalLinkProps("Instagram de Caminando.lat (se abre en una pestaña nueva)")}
               className="font-semibold text-navy-light underline underline-offset-4"
             >
               Instagram

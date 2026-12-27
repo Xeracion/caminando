@@ -38,6 +38,12 @@ export const countries: Country[] = [
     tagline: "Universidad pública gratuita, con plazas para el resto de América Latina.",
   },
   {
+    slug: "bulgaria",
+    name: "Bulgaria",
+    region: "Europa",
+    tagline: "Un instituto de inteligencia artificial que paga el verano de investigación.",
+  },
+  {
     slug: "canada",
     name: "Canadá",
     region: "Norteamérica",
@@ -110,10 +116,22 @@ export const countries: Country[] = [
     tagline: "El país de los canales y el queso.",
   },
   {
+    slug: "hong-kong",
+    name: "Hong Kong",
+    region: "Asia",
+    tagline: "Unas 400 becas al año para doctorados en ocho universidades.",
+  },
+  {
     slug: "hungria",
     name: "Hungría",
     region: "Europa",
     tagline: "Becas estatales para grados y maestrías, con nominación desde el país de origen.",
+  },
+  {
+    slug: "indonesia",
+    name: "Indonesia",
+    region: "Asia",
+    tagline: "Universidades que incluyen un curso de indonesio en la beca.",
   },
   {
     slug: "irlanda",
@@ -146,6 +164,18 @@ export const countries: Country[] = [
     tagline: "Becas nacionales de posgrado y convenios con universidades.",
   },
   {
+    slug: "nueva-zelanda",
+    name: "Nueva Zelanda",
+    region: "Oceanía",
+    tagline: "Doctorados pagados, con tres plazos al año.",
+  },
+  {
+    slug: "polonia",
+    name: "Polonia",
+    region: "Europa",
+    tagline: "El Gobierno polaco financia maestrías a varios países de Latinoamérica.",
+  },
+  {
     slug: "portugal",
     name: "Portugal",
     region: "Europa",
@@ -168,6 +198,12 @@ export const countries: Country[] = [
     name: "Rusia",
     region: "Europa",
     tagline: "Posgrados en ciencia y tecnología con beca mensual.",
+  },
+  {
+    slug: "singapur",
+    name: "Singapur",
+    region: "Asia",
+    tagline: "Universidades y agencias que pagan la investigación en ciencia y tecnología.",
   },
   {
     slug: "suecia",

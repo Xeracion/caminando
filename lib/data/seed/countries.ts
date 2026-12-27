@@ -26,6 +26,12 @@ export const countries: Country[] = [
     tagline: "Una universidad internacional en Viena con becas en todos los niveles.",
   },
   {
+    slug: "azerbaiyan",
+    name: "Azerbaiyán",
+    region: "Asia",
+    tagline: "Beca del Gobierno para grado, maestría y doctorado.",
+  },
+  {
     slug: "belgica",
     name: "Bélgica",
     region: "Europa",

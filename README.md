@@ -33,7 +33,7 @@ Abre [http://localhost:3000](http://localhost:3000).
   países y textos. Cada cambio publicado en `main` actualiza la web. Las fotos
   están en `public/images/`.
 - **Boletín** (`lib/newsletter.ts`): funciona con Kit y se activa con
-  `KIT_API_KEY` y `KIT_FORM_ID`, una vez publicadas las páginas legales.
+  `KIT_API_KEY`, una vez publicadas las páginas legales.
 - **Privacidad y aviso legal** (`lib/legal.ts`): no se publican hasta completar
   los datos de la titular. En `npm run dev` se ven como borrador.
 - **Arquitectura SEO**: metadata por página, `sitemap.ts`/`robots.ts`,

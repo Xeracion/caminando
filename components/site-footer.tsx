@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getCountries } from "@/lib/data/countries";
 import { getSiteSettings } from "@/lib/data/site-settings";
 import { isNewsletterEnabled } from "@/lib/newsletter";
-import { PAM_GUERRERO_WEBSITE, PAM_GUERRERO_INSTAGRAM } from "@/lib/pam-guerrero";
+import { PAM_GUERRERO_WEBSITE, CAMINANDO_INSTAGRAM } from "@/lib/pam-guerrero";
 import { getAccessibleExternalLinkProps } from "@/lib/a11y";
 import { InstagramIcon } from "./instagram-icon";
 
@@ -110,8 +110,8 @@ export async function SiteFooter() {
               {settings.footerTagline || "Un proyecto de Pam Guerrero"}
             </a>
             <a
-              href={PAM_GUERRERO_INSTAGRAM}
-              {...getAccessibleExternalLinkProps("Instagram de Pam Guerrero")}
+              href={CAMINANDO_INSTAGRAM}
+              {...getAccessibleExternalLinkProps("Instagram de Caminando.lat")}
               className="text-ink-muted transition-colors hover:text-navy-light"
             >
               <InstagramIcon />

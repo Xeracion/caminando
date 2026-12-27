@@ -20,6 +20,8 @@ export function OwnerDetails() {
   return (
     <ul>
       <li>Titular: {LEGAL_OWNER.name}</li>
+      <li>NIF: {LEGAL_OWNER.taxId}</li>
+      <li>Domicilio: {LEGAL_OWNER.address}</li>
       <li>
         Correo: <a href={`mailto:${LEGAL_OWNER.email}`}>{LEGAL_OWNER.email}</a>
       </li>

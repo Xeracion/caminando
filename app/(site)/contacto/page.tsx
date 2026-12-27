@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
 import { getSiteSettings } from "@/lib/data/site-settings";
+import { LEGAL_OWNER } from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Contacto",
@@ -12,17 +13,14 @@ const ROUTES = [
   {
     title: "Prensa",
     body: "Eres periodista o medio de comunicación y quieres una fuente, un dato o una entrevista.",
-    email: "prensa@caminando.lat",
   },
   {
     title: "Colaboraciones",
     body: "Representas una universidad, empleador o institución y quieres publicar una oportunidad real.",
-    email: "colaboraciones@caminando.lat",
   },
   {
     title: "Soporte",
     body: "Encontraste un error, un enlace roto, o una oportunidad que ya no existe.",
-    email: "soporte@caminando.lat",
   },
 ];
 
@@ -37,7 +35,7 @@ export default async function ContactoPage() {
         title={header?.title || "Escríbenos según lo que necesitas"}
         dek={
           header?.dek ||
-          "Sin formulario genérico: cada motivo tiene su propio correo, para que tu mensaje llegue directo a quien puede responder."
+          "Sin formulario genérico: elige el motivo y se abrirá un correo con el asunto ya puesto."
         }
       />
 
@@ -47,8 +45,11 @@ export default async function ContactoPage() {
             <div key={r.title} data-reveal className="rounded-sm border border-line bg-surface p-7">
               <h3 className="text-xl font-semibold">{r.title}</h3>
               <p className="mt-2 text-sm text-ink-muted">{r.body}</p>
-              <a href={`mailto:${r.email}`} className="mt-5 inline-block font-data text-sm font-semibold text-navy-light hover:underline">
-                {r.email}
+              <a
+                href={`mailto:${LEGAL_OWNER.email}?subject=${encodeURIComponent(`${r.title} · caminando.lat`)}`}
+                className="mt-5 inline-block font-data text-sm font-semibold text-navy-light hover:underline"
+              >
+                {LEGAL_OWNER.email}
               </a>
             </div>
           ))}

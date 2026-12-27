@@ -27,6 +27,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/sobre-pam",
     "/prensa",
     "/contacto",
+    "/privacidad",
+    "/aviso-legal",
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
     changeFrequency: "weekly" as const,

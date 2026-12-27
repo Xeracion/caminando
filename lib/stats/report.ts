@@ -60,6 +60,8 @@ const PAGE_NAMES: Record<string, string> = {
   "/migracion": "Migración",
   "/contacto": "Contacto",
   "/prensa": "Prensa",
+  "/privacidad": "Privacidad",
+  "/aviso-legal": "Aviso legal",
 };
 
 export async function getReport(length: number) {

@@ -164,6 +164,12 @@ export const countries: Country[] = [
     tagline: "Becas nacionales de posgrado y convenios con universidades.",
   },
   {
+    slug: "nueva-zelanda",
+    name: "Nueva Zelanda",
+    region: "Oceanía",
+    tagline: "Doctorados pagados, con tres plazos al año.",
+  },
+  {
     slug: "polonia",
     name: "Polonia",
     region: "Europa",
@@ -192,6 +198,12 @@ export const countries: Country[] = [
     name: "Rusia",
     region: "Europa",
     tagline: "Posgrados en ciencia y tecnología con beca mensual.",
+  },
+  {
+    slug: "singapur",
+    name: "Singapur",
+    region: "Asia",
+    tagline: "Universidades y agencias que pagan la investigación en ciencia y tecnología.",
   },
   {
     slug: "suecia",

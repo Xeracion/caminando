@@ -26,7 +26,7 @@ function Blank({ name, label, children }: { name: FilterKey; label: string; chil
  * form, so it works before (or without) JavaScript and lands on /becas with
  * the same filters the directory reads from its URL.
  */
-export async function SearchSentence({ submitLabel = "Buscar becas" }: { submitLabel?: string }) {
+export async function SearchSentence({ submitLabel }: { submitLabel: string }) {
   const [countries, opportunities] = await Promise.all([getCountries(), getOpportunities()]);
   const withGrants = new Set(opportunities.filter((o) => o.category === "beca").map((o) => o.countrySlug));
   const destinations = countries.filter((c) => withGrants.has(c.slug));

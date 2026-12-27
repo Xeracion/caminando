@@ -29,7 +29,7 @@ export async function Hero() {
           />
         </div>
       </div>
-      <SearchSentence submitLabel={settings.heroCtaLabel} />
+      <SearchSentence submitLabel={settings.heroCtaLabel || "Buscar becas"} />
     </section>
   );
 }

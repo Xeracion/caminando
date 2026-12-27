@@ -49,7 +49,7 @@ export async function EditorialPhoto({
   return (
     <div
       data-sanity={dataAttribute}
-      className={`${fill ? "absolute inset-0" : "relative"} overflow-hidden ${rounded ? "rounded-2xl" : ""} ${className}`}
+      className={`${fill ? "absolute inset-0" : "relative"} overflow-hidden ${rounded ? "rounded-sm" : ""} ${className}`}
     >
       <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
     </div>

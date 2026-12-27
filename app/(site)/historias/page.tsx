@@ -28,7 +28,7 @@ export default async function HistoriasPage() {
 
       <div className="mx-auto max-w-6xl px-6 py-14">
         {first ? (
-          <StoryCard story={first} large />
+          <StoryCard story={first} large sideBySide />
         ) : (
           <p className="text-lg text-ink-muted">Las primeras historias se publicarán pronto.</p>
         )}

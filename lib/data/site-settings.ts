@@ -7,7 +7,7 @@ const siteSettings: SiteSettings = {
   heroImageUrl: "/images/portada.jpg",
   heroImageAlt: "Nubes vistas desde la ventanilla de un avión",
   founderImageUrl: "/images/pam-guerrero.jpg",
-  founderImageAlt: "Pam Guerrero con un micrófono durante el encuentro Youth in Action",
+  founderImageAlt: "Pam Guerrero con un micrófono en un encuentro de Mediterranean Youth in Action",
   quickAccessEstudiarImageUrl: "/images/estudiar.jpg",
   quickAccessEstudiarImageAlt: "Estudiar en el exterior",
   quickAccessTrabajarImageUrl: "/images/trabajar.jpg",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
 import { getSiteSettings } from "@/lib/data/site-settings";
-import { LEGAL_OWNER } from "@/lib/legal";
+import { CONTACT_EMAIL } from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Contacto",
@@ -46,10 +46,10 @@ export default async function ContactoPage() {
               <h3 className="text-xl font-semibold">{r.title}</h3>
               <p className="mt-2 text-sm text-ink-muted">{r.body}</p>
               <a
-                href={`mailto:${LEGAL_OWNER.email}?subject=${encodeURIComponent(`${r.title} · caminando.lat`)}`}
+                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${r.title} · caminando.lat`)}`}
                 className="mt-5 inline-block font-data text-sm font-semibold text-navy-light hover:underline"
               >
-                {LEGAL_OWNER.email}
+                {CONTACT_EMAIL}
               </a>
             </div>
           ))}

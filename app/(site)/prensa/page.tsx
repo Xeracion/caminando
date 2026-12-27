@@ -5,7 +5,7 @@ import { getOpportunities } from "@/lib/data/opportunities";
 import { getCountries } from "@/lib/data/countries";
 import { getSiteSettings } from "@/lib/data/site-settings";
 import { isActiveOrClosing } from "@/lib/lifecycle";
-import { LEGAL_OWNER } from "@/lib/legal";
+import { CONTACT_EMAIL } from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Prensa",
@@ -65,10 +65,10 @@ export default async function PrensaPage() {
             <h2 className="text-xl font-semibold">Contacto de prensa</h2>
             <p className="mt-2 text-sm text-ink-muted">Para entrevistas, datos o comentarios de fuente.</p>
             <a
-              href={`mailto:${LEGAL_OWNER.email}?subject=${encodeURIComponent("Prensa · caminando.lat")}`}
+              href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Prensa · caminando.lat")}`}
               className="mt-3 inline-block font-data text-sm font-semibold text-navy-light hover:underline"
             >
-              {LEGAL_OWNER.email}
+              {CONTACT_EMAIL}
             </a>
           </div>
         </div>

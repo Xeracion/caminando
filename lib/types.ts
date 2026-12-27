@@ -106,6 +106,8 @@ export interface Story {
   readingMinutes: number;
   imageUrl?: string;
   imageAlt?: string;
+  /** CSS object-position that keeps the person in view when the photo is cropped to the share image. */
+  imagePosition?: string;
   body?: PortableTextBlock[];
 }
 

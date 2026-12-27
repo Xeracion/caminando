@@ -22,7 +22,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_ES",
     siteName: "Caminando.lat",
-    url: SITE_URL,
+    // Each page's own address: with a fixed one, networks credit every shared link to the home page.
+    url: "./",
   },
 };
 

@@ -5,14 +5,14 @@ import { SUBSCRIBER_COOKIE } from "./subscriber-cookie";
 
 const EVENT = "caminando:suscripcion";
 
-const read = () => document.cookie.split("; ").includes(`${SUBSCRIBER_COOKIE}=si`);
+const read = () => document.cookie.split("; ").some((c) => c.startsWith(`${SUBSCRIBER_COOKIE}=`));
 
 function subscribe(onChange: () => void) {
   window.addEventListener(EVENT, onChange);
   return () => window.removeEventListener(EVENT, onChange);
 }
 
-/** Whether this browser belongs to someone who confirmed the subscription. */
+/** What to show, not proof: the server checks the cookie before it sends any detail. */
 export function useIsSubscriber(): boolean {
   return useSyncExternalStore(subscribe, read, () => false);
 }

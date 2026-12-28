@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
 import type { Profile } from "@/lib/recommend";
-import { announceSubscription } from "@/lib/subscription";
 
 const FIELD = "w-full border border-line-strong bg-paper px-4 py-3.5 text-base placeholder:text-ink-muted";
 
 /** With a `profile` it also asks for the name, and the confirmation email carries the grants chosen for it. */
 export function NewsletterForm({ className = "mt-8", profile }: { className?: string; profile?: Profile }) {
   const id = useId();
-  const [state, setState] = useState<"idle" | "sending" | "done" | "active" | "error">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -21,27 +20,15 @@ export function NewsletterForm({ className = "mt-8", profile }: { className?: st
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email: data.get("email"), website: data.get("website"), name: data.get("name") ?? undefined, profile }),
     }).catch(() => null);
-    const answer = response?.ok ? ((await response.json().catch(() => ({}))) as { active?: boolean }) : null;
-    setState(!answer ? "error" : answer.active ? "active" : "done");
-    if (answer?.active) announceSubscription();
-  }
-
-  if (state === "active") {
-    return (
-      <p role="status" className={`${className} max-w-lg text-lg font-semibold`}>
-        {profile
-          ? "Ya estabas en la lista, caminante. He guardado tu perfil para mis próximos correos. Hasta entonces, guarda el enlace de esta página: aquí siguen tus becas."
-          : "Ya estabas en la lista, caminante. Las becas de ventanilla quedan abiertas en este dispositivo."}
-      </p>
-    );
+    setState(response?.ok ? "done" : "error");
   }
 
   if (state === "done") {
     return (
       <p role="status" className={`${className} max-w-lg text-lg font-semibold`}>
         {profile
-          ? "Tus becas van de camino a tu correo. Ábrelo y confirma tu suscripción para recibir también las próximas. Si no lo ves, mira en spam."
-          : "Falta un paso: abre el correo que te acabo de enviar y confirma tu suscripción. Si no lo ves, mira en spam."}
+          ? "Tus becas van de camino a tu correo. Ábrelo y confirma tu suscripción para recibir también las próximas. Si no lo ves, mira en spam. Si ya estabas en la lista, las tendrás en mi próximo correo."
+          : "Falta un paso: abre el correo que te acabo de enviar y confirma tu suscripción. Si no lo ves, mira en spam. Si ya estabas en la lista, entra con el enlace de cualquiera de mis correos."}
       </p>
     );
   }

@@ -46,33 +46,25 @@ async function send(method: "POST" | "PUT", path: string, body: Record<string, u
   return response;
 }
 
-/** "active" when the address had already confirmed; "pending" when the confirmation email is on its way. */
-export async function subscribe(email: string, profile?: SubscriberProfile): Promise<"active" | "pending" | "failed"> {
-  if (!isNewsletterEnabled) return "failed";
+export async function subscribe(email: string, profile?: SubscriberProfile): Promise<boolean> {
+  if (!isNewsletterEnabled) return false;
   try {
     // Kit only accepts existing subscribers in a form, and adding an inactive
     // one is what sends the confirmation email.
-    const created = await send("POST", "subscribers", {
-      email_address: email,
-      state: "inactive",
-      ...(profile ? { first_name: profile.name } : {}),
-    });
-    if (!created.ok) return "failed";
-    // Kit leaves the state of someone already on the list as it was.
-    const { subscriber } = (await created.json()) as { subscriber?: { id?: number; state?: string } };
+    const created = await send("POST", "subscribers", { email_address: email, state: "inactive" });
+    if (!created.ok) return false;
     if (profile) {
       // Before the form, whose email reads them. Apart from the creation, which may skip them for someone already there.
+      const { subscriber } = (await created.json()) as { subscriber?: { id?: number } };
       const saved = await send("PUT", `subscribers/${subscriber?.id}`, {
         email_address: email,
         first_name: profile.name,
         fields: toKitFields(profile),
       });
-      if (!saved.ok) return "failed";
+      if (!saved.ok) return false;
     }
-    if (subscriber?.state === "active") return "active";
-    const added = await send("POST", `forms/${FORM_ID}/subscribers`, { email_address: email });
-    return added.ok ? "pending" : "failed";
+    return (await send("POST", `forms/${FORM_ID}/subscribers`, { email_address: email })).ok;
   } catch {
-    return "failed";
+    return false;
   }
 }

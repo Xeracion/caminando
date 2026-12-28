@@ -2,7 +2,6 @@ import { getOpportunities } from "@/lib/data/opportunities";
 import { isNewsletterEnabled, subscribe, type SubscriberProfile } from "@/lib/newsletter";
 import { describeProfile, parseProfile, profileQuery, recommend, recommendationLine } from "@/lib/recommend";
 import { isFlooding } from "@/lib/stats/throttle";
-import { subscriberCookie } from "@/lib/subscriber-cookie";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -34,8 +33,7 @@ export async function POST(request: Request) {
   const profile = body?.profile ? await readProfile(body) : undefined;
   if (profile === "invalid") return Response.json({ error: "profile" }, { status: 400 });
 
-  const result = await subscribe(email, profile);
-  if (result === "failed") return Response.json({ ok: false }, { status: 502 });
-  if (result === "pending") return Response.json({ ok: true });
-  return Response.json({ ok: true, active: true }, { headers: { "Set-Cookie": subscriberCookie } });
+  // The same answer whether or not the address was already on the list, so nobody can find out who subscribes.
+  const ok = await subscribe(email, profile);
+  return Response.json({ ok }, { status: ok ? 200 : 502 });
 }

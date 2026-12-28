@@ -16,10 +16,10 @@ export async function Hero() {
         <div className="flex items-center justify-between gap-12">
           <div>
             <h1 className="max-w-[46rem] text-[2.9rem] font-medium leading-none tracking-[-0.025em] sm:text-7xl lg:text-[5.75rem] lg:leading-[0.98]">
-              {settings.heroHeadline || "Encuentra las becas que van contigo"}
+              {settings.heroHeadline || "Deja de buscar en un mar de becas"}
             </h1>
             <p className="mt-5 max-w-[36rem] text-lg leading-normal text-paper/85 sm:mt-7 sm:text-xl">
-              {settings.heroSubheadline || `Hay ${current} becas vigentes. Te muestro solo entre 3 y 5: las que mejor encajan con tu perfil.`}
+              {settings.heroSubheadline || "Te doy las que son específicamente para ti."}
             </p>
           </div>
           {settings.heroImageUrl ? (
@@ -32,10 +32,11 @@ export async function Hero() {
           ) : null}
         </div>
         <div className="mt-8 sm:mt-12">
+          <h2 className="mb-3 text-2xl font-medium sm:text-3xl">Cuéntame de ti</h2>
           <ProfileForm />
         </div>
         <p className="mt-6">
-          ¿Prefieres buscar por tu cuenta?{" "}
+          Con eso reviso {current} becas vigentes y te doy entre 3 y 5. ¿Prefieres buscar por tu cuenta?{" "}
           <Link href="/becas" className="inline-block py-1 font-semibold text-sun underline underline-offset-4">
             Ver todas las becas
           </Link>

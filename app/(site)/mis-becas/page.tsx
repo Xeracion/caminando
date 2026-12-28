@@ -39,7 +39,7 @@ export default async function MisBecasPage({ searchParams }: { searchParams: Pro
           </h1>
           <details className="group mt-4 text-lg">
             <summary className="cursor-pointer list-none text-paper/85 [&::-webkit-details-marker]:hidden">
-              {describeProfile(profile)}{" "}
+              Me contaste: {describeProfile(profile)}{" "}
               <span className="ml-1 inline-block py-1 font-semibold text-sun underline underline-offset-4">Cambiar</span>
             </summary>
             <div className="mt-4">
@@ -70,8 +70,8 @@ export default async function MisBecasPage({ searchParams }: { searchParams: Pro
         </div>
         {canSend ? (
           <aside id="enviar" className="scroll-mt-20 -mx-6 bg-surface-2 p-6 sm:mx-0 sm:p-8 lg:sticky lg:top-28 lg:self-start">
-            <h2 className="text-3xl font-medium leading-tight">¿Te las envío a tu correo?</h2>
-            <p className="mt-2 text-lg">Y en mis próximos correos, las nuevas para ti.</p>
+            <h2 className="text-3xl font-medium leading-tight">Te las envío y sigo buscando por ti</h2>
+            <p className="mt-2 text-lg">Dime cómo te llamas y dónde escribirte. Cuando analice otras becas que te puedan servir, te las mando.</p>
             <NewsletterForm className="mt-5" profile={profile} />
           </aside>
         ) : null}

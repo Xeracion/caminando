@@ -57,15 +57,15 @@ export function ProfileForm({ profile }: { profile?: Profile }) {
       />
       <Field
         name="nivel"
-        label="Quiero hacer"
-        empty="Elige el nivel"
+        label="Quiero estudiar"
+        empty="Un pregrado, una maestría…"
         required
         value={profile?.nivel}
         options={Object.entries(LEVEL_LABEL)}
       />
       <Field
         name="area"
-        label="Sobre"
+        label="Me interesa"
         empty="Aún no lo sé"
         value={profile?.area}
         options={AREA_OPTIONS.map((a) => [a, AREA_LABEL[a]])}
@@ -74,7 +74,7 @@ export function ProfileForm({ profile }: { profile?: Profile }) {
         type="submit"
         className="w-full cursor-pointer bg-sun px-9 py-5 text-lg font-bold text-navy-deep transition-colors hover:bg-sun-deep"
       >
-        Ver mis becas
+        Dame mis becas
       </button>
     </form>
   );

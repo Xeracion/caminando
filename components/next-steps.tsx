@@ -56,11 +56,11 @@ export async function NextSteps({ from = 0, id, className = "" }: { from?: numbe
           className="h-18 w-15 shrink-0 [&_img]:origin-[52%_38%] [&_img]:scale-[1.75]"
         />
         <p>
-          Te guía{" "}
+          Soy{" "}
           <Link href="/sobre-pam" className="font-semibold text-navy-light underline underline-offset-4">
             Pam Guerrero
           </Link>
-          , ganadora de cinco becas
+          . Gané cinco becas y te guío con la tuya.
         </p>
       </div>
     </section>

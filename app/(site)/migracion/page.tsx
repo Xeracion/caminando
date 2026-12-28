@@ -37,7 +37,7 @@ export default async function MigracionPage({ searchParams }: { searchParams: Se
         title={header?.title || "Rutas de migración, explicadas paso a paso"}
         dek={
           header?.dek ||
-          "La migración casi nunca es una convocatoria con fecha de cierre — es una ruta. Organizamos nuestras guías por cómo se llega, no por cuándo cierra."
+          "La migración casi nunca es una convocatoria con fecha de cierre — es una ruta. Organizo mis guías por cómo se llega, no por cuándo cierra."
         }
       />
 
@@ -53,7 +53,7 @@ export default async function MigracionPage({ searchParams }: { searchParams: Se
 
         {guides.length === 0 ? (
           <div className="rounded-sm border border-dashed border-line-strong p-10 text-center">
-            <p className="text-lg font-semibold">Todavía no tenemos guías de migración{country ? ` para ${country.name}` : ""}.</p>
+            <p className="text-lg font-semibold">Todavía no tengo guías de migración{country ? ` para ${country.name}` : ""}.</p>
             <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
               Mientras tanto, una beca puede ser el primer paso.{" "}
               <Link href="/becas" className="text-navy-light underline underline-offset-4">

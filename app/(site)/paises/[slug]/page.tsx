@@ -92,7 +92,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
         {activeCount === 0 ? (
           <div data-reveal className="mt-10 rounded-sm border border-dashed border-line-strong p-10 text-center">
             <p className="text-lg font-semibold">
-              Aún no tenemos oportunidades publicadas en {country.name}.
+              Aún no tengo oportunidades publicadas en {country.name}.
             </p>
             <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
               Mientras tanto, puedes consultar las becas vigentes en otros destinos.

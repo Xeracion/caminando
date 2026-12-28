@@ -20,18 +20,18 @@ export async function AboutPam() {
         <div>
           {settings.aboutTeaserEyebrow ? <p className="mb-4 text-paper/80">{settings.aboutTeaserEyebrow}</p> : null}
           <h2 className="text-4xl font-medium tracking-[-0.01em] sm:text-5xl">
-            {settings.aboutTeaserTitle || "Quien te guía ya ganó cinco becas"}
+            {settings.aboutTeaserTitle || "Gané cinco becas. Ahora te guío con la tuya."}
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-paper/85">
             {settings.aboutTeaserBody1 ||
-              "Pam Guerrero ganó becas para estudiar en Ecuador, en la Universidad de Girona, en China y en Malta, y hace poco una de la Unión Europea. Es doctora en Turismo y fue docente universitaria en Ecuador."}
+              "Soy Pam Guerrero. Gané becas para estudiar en Ecuador, en la Universidad de Girona, en China y en Malta, y hace poco una de la Unión Europea. Soy doctora en Turismo y fui docente universitaria en Ecuador."}
           </p>
           <p className="mt-4 max-w-xl text-paper/85">
             {settings.aboutTeaserBody2 ||
-              "La misión es simple: que ningún latinoamericano con talento se quede sin intentarlo por no saber que la oportunidad ya existía."}
+              "Mi misión es simple: que ningún latinoamericano con talento se quede sin intentarlo por no saber que la oportunidad ya existía."}
           </p>
           <Link href="/sobre-pam" className="mt-8 inline-block font-semibold text-paper underline underline-offset-4">
-            {settings.aboutTeaserLinkLabel || "Conoce más sobre Pam"}
+            {settings.aboutTeaserLinkLabel || "Conoce mi historia"}
           </Link>
         </div>
       </div>

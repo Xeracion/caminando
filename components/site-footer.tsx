@@ -97,11 +97,11 @@ export async function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="font-body text-sm font-semibold">Compañía</h3>
+            <h3 className="font-body text-sm font-semibold">Caminando.lat</h3>
             <ul className="mt-3 text-sm [&_a]:inline-block [&_a]:py-1.5">
               <li>
                 <Link href="/sobre-pam" className="hover:text-navy-light">
-                  Sobre nosotros
+                  Sobre Pam
                 </Link>
               </li>
               <li>
@@ -141,7 +141,7 @@ export async function SiteFooter() {
               <InstagramIcon />
             </a>
           </div>
-          <p>© {new Date().getFullYear()} Caminando.lat — Las oportunidades existen. Te ayudamos a encontrarlas.</p>
+          <p>© {new Date().getFullYear()} Caminando.lat — Las oportunidades existen. Te ayudo a encontrarlas.</p>
         </div>
       </div>
     </footer>

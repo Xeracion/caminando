@@ -57,7 +57,7 @@ export default async function PrensaPage() {
             <h2 className="text-xl font-semibold">Logotipo</h2>
             <p className="mt-2 text-sm text-ink-muted">
               El kit de logotipos descargables está en preparación. Mientras tanto, el wordmark oficial es{" "}
-              <Wordmark className="text-base align-middle" />, en azul marino y amarillo. Escribe a prensa para recibir los
+              <Wordmark className="text-base align-middle" />, en azul marino y amarillo. Escríbeme y te envío los
               archivos directamente.
             </p>
           </div>
@@ -76,8 +76,8 @@ export default async function PrensaPage() {
         <div data-reveal className="mt-14 border-t border-line pt-10">
           <h2 className="text-xl font-semibold">Menciones</h2>
           <p className="mt-2 max-w-md text-sm text-ink-muted">
-            Todavía no tenemos menciones publicadas que listar aquí. En cuanto un medio cite a Caminando.lat, el
-            registro aparecerá en esta sección.
+            Todavía no tengo menciones publicadas que listar aquí. En cuanto un medio cite a Caminando.lat, la
+            añadiré en esta sección.
           </p>
         </div>
       </div>

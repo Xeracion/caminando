@@ -5,7 +5,7 @@ import { CONTACT_EMAIL } from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Contacto",
-  description: "Escríbenos según lo que necesitas — prensa, colaboraciones o soporte.",
+  description: "Escríbeme según lo que necesitas: prensa, colaboraciones o soporte.",
   alternates: { canonical: "/contacto" },
 };
 
@@ -32,7 +32,7 @@ export default async function ContactoPage() {
     <main>
       <PageHeader
         eyebrow={header?.eyebrow || "Contacto"}
-        title={header?.title || "Escríbenos según lo que necesitas"}
+        title={header?.title || "Escríbeme según lo que necesitas"}
         dek={
           header?.dek ||
           "Sin formulario genérico: elige el motivo y se abrirá un correo con el asunto ya puesto."

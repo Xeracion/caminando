@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
+import { SignupCelebration } from "./signup-celebration";
 import { rememberMyGrants } from "@/lib/last-results";
 import { profileQuery, type Profile } from "@/lib/recommend";
 
@@ -22,6 +23,7 @@ export function NewsletterForm({
   const id = useId();
   const router = useRouter();
   const [state, setState] = useState<"idle" | "again" | "sending" | "done" | "error">("idle");
+  const [email, setEmail] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -37,6 +39,7 @@ export function NewsletterForm({
       // The server has just opened them all to this browser.
       router.refresh();
     }
+    setEmail(String(data.get("email") ?? "").trim());
     setState(response?.ok ? "done" : "error");
   }
 
@@ -59,6 +62,7 @@ export function NewsletterForm({
   if (state === "done") {
     return (
       <div role="status" className={`${className} max-w-lg text-lg`}>
+        <SignupCelebration email={email} withGrants={Boolean(profile)} />
         {profile ? (
           <>
             <p className="font-semibold">¡Listo! Ya las ves todas aquí, y van de camino a tu correo.</p>

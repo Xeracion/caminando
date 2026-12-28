@@ -22,6 +22,29 @@ function read(): string | null {
   }
 }
 
+const MINE_KEY = "caminando:mis-becas";
+
+/** Kept when someone asks for their grants by email, so that the page they confirm on can take them back. */
+export function rememberMyGrants(address: string) {
+  try {
+    localStorage.setItem(MINE_KEY, address);
+  } catch {
+    // Storage blocked: the email carries the address too.
+  }
+}
+
+function readMine(): string | null {
+  try {
+    return localStorage.getItem(MINE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function useMyGrants(): string | null {
+  return useSyncExternalStore(nothingToHear, readMine, () => null);
+}
+
 export function useLastResults(): string | null {
   return useSyncExternalStore(nothingToHear, read, () => null);
 }

@@ -2,6 +2,7 @@ import { getOpportunities } from "@/lib/data/opportunities";
 import { isNewsletterEnabled, subscribe, type SubscriberProfile } from "@/lib/newsletter";
 import { describeProfile, parseProfile, profileQuery, recommend, recommendationLine } from "@/lib/recommend";
 import { isFlooding } from "@/lib/stats/throttle";
+import { openGrantsCookie, profilePass } from "@/lib/subscriber-access";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -15,8 +16,9 @@ async function readProfile({ name, profile }: Body): Promise<SubscriberProfile |
   const answers = profile && typeof profile === "object" ? parseProfile(profile as Record<string, unknown>) : undefined;
   const cleanName = typeof name === "string" ? name.trim().replace(/\s+/g, " ").replace(/’/g, "'") : "";
   if (!answers || !NAME.test(cleanName)) return "invalid";
+  const query = profileQuery(answers);
   const grants = recommend(await getOpportunities(), answers).map((r) => recommendationLine(r));
-  return { name: cleanName, description: describeProfile(answers), query: profileQuery(answers), grants };
+  return { name: cleanName, description: describeProfile(answers), query: `${query}&pase=${profilePass(query)}`, grants };
 }
 
 export async function POST(request: Request) {
@@ -35,5 +37,6 @@ export async function POST(request: Request) {
 
   // The same answer whether or not the address was already on the list, so nobody can find out who subscribes.
   const ok = await subscribe(email, profile);
-  return Response.json({ ok }, { status: ok ? 200 : 502 });
+  const headers: HeadersInit = ok && profile ? { "Set-Cookie": openGrantsCookie() } : {};
+  return Response.json({ ok }, { status: ok ? 200 : 502, headers });
 }

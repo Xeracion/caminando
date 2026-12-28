@@ -1,6 +1,6 @@
 import { formatShortDate } from "./dates";
 import { getLifecycle } from "./lifecycle";
-import { NATIONALITIES, nationalityName, nationalityPlural } from "./nationalities";
+import { findNationality, nationalityName, nationalityPlural } from "./nationalities";
 import { searchOpportunities, type RawSearchParams } from "./search";
 import { AREA_LABEL, LEVEL_LABEL, type Opportunity, type StudyArea, type StudyLevel } from "./types";
 
@@ -25,6 +25,8 @@ const MAX_RESULTS = 5;
 const MIN_RESULTS = 3;
 const MAX_PER_COUNTRY = 2;
 const MAX_RESERVED = 1;
+/** How many a reader sees whole before leaving an email. The rest open for subscribers. */
+const OPEN_RESULTS = 2;
 /** Closer than this there is no time to gather the documents. */
 const TIGHT_DAYS = 10;
 
@@ -32,7 +34,8 @@ export const AREA_OPTIONS = (Object.keys(AREA_LABEL) as StudyArea[]).filter((a) 
 
 /** Undefined unless country and level are real options, so nothing else gets past this point. */
 export function parseProfile(params: RawSearchParams | Record<string, unknown>): Profile | undefined {
-  const nacionalidad = NATIONALITIES.find((n) => n.code === params.nacionalidad)?.code;
+  // The country is typed, so it can arrive by name.
+  const nacionalidad = typeof params.nacionalidad === "string" ? findNationality(params.nacionalidad)?.code : undefined;
   const nivel = (Object.keys(LEVEL_LABEL) as StudyLevel[]).find((l) => l === params.nivel);
   if (!nacionalidad || !nivel) return undefined;
   return { nacionalidad, nivel, area: AREA_OPTIONS.find((a) => a === params.area) };
@@ -126,6 +129,11 @@ export function recommend(opportunities: Opportunity[], profile: Profile, today:
   pick(rank(matches), chosen, MAX_RESULTS);
   pick(rank(unconfirmed), chosen, MIN_RESULTS);
   return chosen.map((opportunity) => ({ opportunity, ...explain(opportunity, profile) }));
+}
+
+/** Which of them anyone sees whole. "Becas de ventanilla" are never among those. */
+export function openToAll(recommendations: Recommendation[]): Recommendation[] {
+  return recommendations.filter((r) => !r.opportunity.reserved).slice(0, OPEN_RESULTS);
 }
 
 /** One line per grant for the email: "Beca X (cierra el 31 ene)". */

@@ -10,8 +10,27 @@ import { SUBSCRIBER_COOKIE } from "./subscriber-cookie";
 const KEY_HASH = Buffer.from("35524b21e47796c572a5464fb4f657d594557bcbb79aed4e7e1ff23288a1649c", "hex");
 const YEAR_S = 31_536_000;
 
-const sign = (expires: string) =>
-  createHmac("sha256", process.env.KIT_API_KEY ?? "").update(`caminante:${expires}`).digest();
+const hmac = (text: string) => createHmac("sha256", process.env.KIT_API_KEY ?? "").update(text).digest();
+const sign = (expires: string) => hmac(`caminante:${expires}`);
+
+const GRANTS_COOKIE = "mis-becas";
+const grantsPass = () => hmac("mis-becas").toString("base64url").slice(0, 22);
+/** Goes in the address that the email carries, so that it opens on any device. Each one only fits its own profile. */
+export const profilePass = (query: string) => hmac(`mis-becas:${query}`).toString("base64url").slice(0, 22);
+
+/**
+ * Whoever leaves an email sees all of /mis-becas at once, without waiting to confirm it. It is an invitation
+ * and not a lock: it opens names and reasons, never the details of a reserved grant, which ask for hasAccess().
+ */
+export const openGrantsCookie = () => `${GRANTS_COOKIE}=${grantsPass()}; Path=/; Max-Age=${YEAR_S}; SameSite=Lax; Secure; HttpOnly`;
+
+export function canSeeAllGrants(cookies: { get(name: string): { value: string } | undefined }, query: string, pass: unknown): boolean {
+  return (
+    hasAccess(cookies.get(SUBSCRIBER_COOKIE)?.value) ||
+    cookies.get(GRANTS_COOKIE)?.value === grantsPass() ||
+    pass === profilePass(query)
+  );
+}
 
 /** A year of access for whoever brings the key from an email. It says nothing about who they are. */
 export function openAccess(key: unknown): string | null {

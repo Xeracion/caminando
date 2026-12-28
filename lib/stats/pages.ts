@@ -13,7 +13,7 @@ const SECTIONS: [string, string][] = [
   ["/guias", "Guías"],
   ["/recursos", "Recursos"],
   ["/historias", "Historias"],
-  ["/sobre-pam", "Sobre nosotros"],
+  ["/sobre-pam", "Sobre Pam"],
   ["/guardadas", "Becas guardadas"],
   ["/trabajo", "Trabajo"],
   ["/migracion", "Migración"],

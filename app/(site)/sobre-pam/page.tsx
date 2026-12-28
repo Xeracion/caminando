@@ -8,7 +8,7 @@ import { getAccessibleExternalLinkProps } from "@/lib/a11y";
 
 export const metadata: Metadata = {
   title: "Sobre Pam Guerrero",
-  description: "Pam Guerrero, doctora en Turismo, ganó cinco becas y fundó Caminando.lat. Su trayectoria y cómo se verifica cada convocatoria.",
+  description: "Soy Pam Guerrero, doctora en Turismo. Gané cinco becas y fundé Caminando.lat. Esta es mi trayectoria y así verifico cada convocatoria.",
   alternates: { canonical: "/sobre-pam" },
 };
 
@@ -28,15 +28,15 @@ const THESIS_URL = "https://www.udg.edu/es/ed/Tesis-doctorals/llista-de-tesis/co
 
 const METHOD = [
   {
-    title: "Partimos de la fuente",
+    title: "Parto de la fuente",
     text: "Cada ficha enlaza la página de la universidad, el gobierno o la entidad de donde salen los datos.",
   },
   {
-    title: "Decimos lo que no sabemos",
-    text: "Si una convocatoria no publica una fecha o una nacionalidad, la ficha lo indica en lugar de suponerlo.",
+    title: "Digo lo que no sé",
+    text: "Si una convocatoria no publica una fecha o una nacionalidad, lo indico en la ficha en lugar de suponerlo.",
   },
   {
-    title: "Fechamos la revisión",
+    title: "Pongo fecha a la revisión",
     text: "La última verificación aparece en la ficha cuando existe, para que sepas si conviene comprobarla de nuevo.",
   },
 ];
@@ -72,15 +72,15 @@ export default async function SobrePamPage() {
           <div className="lg:self-end">
             {settings.aboutPageEyebrow ? <p className="mb-3 text-paper/80">{settings.aboutPageEyebrow}</p> : null}
             <h1 className="text-[2.6rem] font-medium leading-[1.05] tracking-[-0.015em] sm:text-6xl">
-              {settings.aboutPageTitle || "Pam Guerrero ganó cinco becas. Ahora te ayuda con la tuya."}
+              {settings.aboutPageTitle || "Soy Pam Guerrero. Gané cinco becas y ahora te ayudo con la tuya."}
             </h1>
             <p className="mt-6 text-xl leading-relaxed">
               {settings.aboutPageIntro ||
-                "Buscó becas, las ganó y estudió con ellas en Ecuador, España, China y Malta. Hoy es doctora en Turismo por la Universidad de Girona y dirige Caminando.lat para que encontrar una beca no dependa de conocer a la persona correcta."}
+                "Busqué becas, las gané y estudié con ellas en Ecuador, España, China y Malta. Hoy soy doctora en Turismo por la Universidad de Girona y dirijo Caminando.lat para que encontrar una beca no dependa de conocer a la persona correcta."}
             </p>
             <p className="mt-4 text-lg text-paper/85">
               {settings.aboutPageMission ||
-                "La misión es simple: que ningún latinoamericano con talento se quede sin intentarlo por no saber que la oportunidad ya existía."}
+                "Mi misión es simple: que ningún latinoamericano con talento se quede sin intentarlo por no saber que la oportunidad ya existía."}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <Link href="/becas" className="bg-sun px-7 py-4 font-semibold text-navy-deep hover:bg-sun-deep">
@@ -114,7 +114,7 @@ export default async function SobrePamPage() {
 
       <section>
         <div className="mx-auto grid max-w-page gap-10 px-6 py-20 lg:grid-cols-[1fr_1.6fr]">
-          <h2 className="text-4xl font-medium tracking-[-0.01em] sm:text-5xl">Cinco becas</h2>
+          <h2 className="text-4xl font-medium tracking-[-0.01em] sm:text-5xl">Mis cinco becas</h2>
           <ol>
             {SCHOLARSHIPS.map((b) => (
               <li key={b.place} className="grid gap-x-8 gap-y-1 border-t border-line py-6 sm:grid-cols-[12rem_1fr] sm:items-baseline">
@@ -137,7 +137,7 @@ export default async function SobrePamPage() {
         <div>
           <h2 className="text-4xl font-medium tracking-[-0.01em]">De la universidad a esta web</h2>
           <p className="mt-5 text-lg">
-            Se doctoró en 2024 con una{" "}
+            Me doctoré en 2024 con una{" "}
             <a
               href={THESIS_URL}
               {...getAccessibleExternalLinkProps("Lista de tesis de la Universidad de Girona")}
@@ -145,17 +145,17 @@ export default async function SobrePamPage() {
             >
               tesis sobre la gobernanza de los destinos turísticos emergentes
             </a>
-            . Antes fue docente en la Universidad Técnica del Norte, la Universidad Politécnica Estatal del Carchi y la
+            . Antes fui docente en la Universidad Técnica del Norte, la Universidad Politécnica Estatal del Carchi y la
             Universidad Estatal Amazónica, en Ecuador, y ponente en congresos de turismo.
           </p>
-          <p className="mt-4 text-lg text-ink-muted">Ha recorrido más de 30 países y vive en España.</p>
+          <p className="mt-4 text-lg text-ink-muted">He recorrido más de 30 países y vivo en España.</p>
         </div>
         </div>
       </section>
 
       <section className="border-t border-line">
         <div className="mx-auto grid max-w-page gap-10 px-6 py-20 lg:grid-cols-[1fr_1.6fr]">
-          <h2 className="text-4xl font-medium tracking-[-0.01em]">Cómo trabajamos cada beca</h2>
+          <h2 className="text-4xl font-medium tracking-[-0.01em]">Cómo trabajo cada beca</h2>
           <dl>
             {METHOD.map((m) => (
               <div key={m.title} className="border-t border-line py-6">

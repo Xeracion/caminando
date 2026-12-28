@@ -373,7 +373,7 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
         <div className="border-t border-line py-10">
           <p className="font-display text-2xl">
             {hasFilters
-              ? "No encontramos nada con esa búsqueda."
+              ? "No encontré nada con esa búsqueda."
               : "Todavía no hay convocatorias publicadas aquí."}
           </p>
           {hasFilters ? (
@@ -403,7 +403,7 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
         <section className="mt-12">
           <h2 className="text-3xl font-medium">También podrían servirte</h2>
           <p className="mb-6 mt-2 max-w-xl text-ink-muted">
-            No tenemos confirmado si cumplen todos tus filtros
+            No tengo confirmado si cumplen todos tus filtros
             {filters.nacionalidad ? `, por ejemplo si admiten a personas de ${nationalityName(filters.nacionalidad)}` : ""}.
             Compruébalo en la fuente oficial.
           </p>

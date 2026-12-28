@@ -195,7 +195,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
           <div className="max-w-2xl">
             {closed ? (
               <p className="mb-8 border-l-2 border-navy-light pl-5 text-lg">
-                Esta convocatoria ya cerró. La mantenemos como referencia para la próxima edición.
+                Esta convocatoria ya cerró. La mantengo como referencia para la próxima edición.
               </p>
             ) : null}
             <RichSummary value={o.summary} className="text-xl leading-relaxed" />
@@ -211,7 +211,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
                   <Link href="/recursos" className="text-navy-light underline underline-offset-4">
                     plantillas para copiar
                   </Link>
-                  . Caminando.lat no gestiona esta beca. Las bases que publica la institución son las que valen: revísalas
+                  . Yo no gestiono esta beca. Las bases que publica la institución son las que valen: revísalas
                   antes de postular.
                 </p>
               </>

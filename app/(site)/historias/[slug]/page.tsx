@@ -77,7 +77,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
           </div>
         ) : (
           <p className="rounded-sm border border-dashed border-line-strong p-8 text-center text-sm text-ink-muted">
-            El reportaje completo está en preparación — por ahora, el resumen de arriba es todo lo que tenemos
+            El reportaje completo está en preparación — por ahora, el resumen de arriba es todo lo que tengo
             publicado de esta historia.
           </p>
         )}

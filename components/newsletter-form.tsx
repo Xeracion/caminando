@@ -27,7 +27,7 @@ export function NewsletterForm({ className = "mt-8", profile }: { className?: st
     return (
       <p role="status" className={`${className} max-w-lg text-lg font-semibold`}>
         {profile
-          ? "Tus becas van de camino a tu correo. Ábrelo y confirma tu suscripción para recibir también las próximas. Si no lo ves, mira en spam. Si ya estabas en la lista, las tendrás en mi próximo correo."
+          ? "Tus becas van de camino a tu correo. Ábrelo y confirma tu suscripción para recibir también las próximas. Si no lo ves, mira en spam. Si ya estabas en la lista, guarda el enlace de esta página: aquí siguen tus becas."
           : "Falta un paso: abre el correo que te acabo de enviar y confirma tu suscripción. Si no lo ves, mira en spam. Si ya estabas en la lista, entra con el enlace de cualquiera de mis correos."}
       </p>
     );

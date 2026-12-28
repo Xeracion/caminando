@@ -53,10 +53,11 @@ export async function subscribe(email: string, profile?: SubscriberProfile): Pro
     // one is what sends the confirmation email.
     const created = await send("POST", "subscribers", { email_address: email, state: "inactive" });
     if (!created.ok) return false;
-    if (profile) {
-      // Before the form, whose email reads them. Apart from the creation, which may skip them for someone already there.
-      const { subscriber } = (await created.json()) as { subscriber?: { id?: number } };
-      const saved = await send("PUT", `subscribers/${subscriber?.id}`, {
+    const { subscriber } = (await created.json()) as { subscriber?: { id?: number; state?: string } };
+    // Only while unconfirmed: this form doesn't prove whose address it is, so it must not rewrite
+    // the name or the grants of someone already on the list. Goes before the form, whose email reads them.
+    if (profile && subscriber?.state === "inactive") {
+      const saved = await send("PUT", `subscribers/${subscriber.id}`, {
         email_address: email,
         first_name: profile.name,
         fields: toKitFields(profile),

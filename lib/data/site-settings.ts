@@ -2,7 +2,7 @@ import type { SiteSettings } from "../types";
 
 /** Headline copy and photos chosen by Pam. A field left out falls back to the text written in its component. */
 const siteSettings: SiteSettings = {
-  heroHeadline: "Encuentra tu beca en dos clics",
+  heroHeadline: "Deja de dar vueltas",
   heroImageUrl: "/images/portada.jpg",
   heroImageAlt: "Nubes vistas desde la ventanilla de un avión",
   founderImageUrl: "/images/pam-guerrero.jpg",

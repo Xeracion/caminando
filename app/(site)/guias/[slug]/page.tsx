@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PortableText } from "@portabletext/react";
-import { GuideList } from "@/components/guides-section";
+import { GuideList } from "@/components/guide-list";
 import { PageHeader } from "@/components/page-header";
 import { getGuide, getGuides } from "@/lib/data/guides";
 import { formatClosingDate } from "@/lib/dates";

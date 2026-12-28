@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { OpportunityRow } from "./opportunity-row";
-import { RouteProgress } from "./route-progress";
+import { ResultsHeader } from "./results-header";
 import { rememberResults } from "@/lib/last-results";
 import { findSimilarActive, isActiveOrClosing, isSingleNationality, sortByUrgency } from "@/lib/lifecycle";
 import { NATIONALITIES, nationalityName } from "@/lib/nationalities";
@@ -422,7 +422,7 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
   if (nextSteps) {
     return (
       <>
-        <RouteProgress filters={filters} total={matches.length} />
+        <ResultsHeader filters={filters} total={matches.length} />
         <div className="mx-auto grid max-w-page gap-x-20 px-6 pt-6 lg:grid-cols-[minmax(0,1fr)_21.875rem] lg:pt-11">
           <div>
             <div className="pb-5">

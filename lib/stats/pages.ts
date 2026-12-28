@@ -8,6 +8,7 @@ import { NATIONALITIES, nationalityPath } from "@/lib/nationalities";
 /** A new section has to be added here to be counted. */
 const SECTIONS: [string, string][] = [
   ["/", "Inicio"],
+  ["/mis-becas", "Becas recomendadas"],
   ["/becas", "Buscador de becas"],
   ["/oportunidades", "Todas las oportunidades"],
   ["/guias", "Guías"],

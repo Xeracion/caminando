@@ -37,7 +37,7 @@ export function StatusLabel({ opportunity }: { opportunity: Opportunity }) {
 }
 
 /** What the date column says: the deadline when there is one, the state of the call otherwise. */
-function dateColumn(o: Opportunity): { main: string; note?: string; urgent?: boolean; days?: boolean } {
+export function dateColumn(o: Opportunity): { main: string; note?: string; urgent?: boolean; days?: boolean } {
   if (o.category === "migracion") {
     return { main: "Guía", note: o.lastReviewed ? `Revisada el ${formatShortDate(o.lastReviewed)}` : undefined };
   }

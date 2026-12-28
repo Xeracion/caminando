@@ -248,6 +248,12 @@ export const countries: Country[] = [
     tagline: "Posgrados en inglés con descuento de matrícula para cualquier nacionalidad.",
   },
   {
+    slug: "taiwan",
+    name: "Taiwán",
+    region: "Asia",
+    tagline: "Investigación sobre Asia en chino o en inglés",
+  },
+  {
     slug: "turquia",
     name: "Turquía",
     region: "Asia",

@@ -76,14 +76,17 @@ export default function PrivacidadPage() {
         <>
           <h3>Al suscribirte al boletín</h3>
           <p>
-            Te pedimos solo tu correo electrónico, para enviarte becas y otras oportunidades. No recibirás el boletín
-            hasta que confirmes la suscripción desde el mensaje que te enviamos. Los envíos se hacen con Kit, que
-            registra si abres los correos y qué enlaces pulsas; lo usamos para saber qué contenidos resultan útiles.
+            Te pido solo tu correo electrónico, para enviarte becas, consejos y novedades de mis webinars, cursos y
+            productos. No recibirás nada hasta que confirmes la suscripción desde el mensaje que te llega. Los envíos se
+            hacen con Kit, que registra si abres los correos y qué enlaces pulsas; lo uso para saber qué contenidos
+            resultan útiles. Al suscribirte puedes abrir la Maleta para postular. Tu navegador recuerda que ya confirmaste,
+            para no volver a pedírtelo.
           </p>
           <p>
             Base legal: tu consentimiento. Puedes retirarlo cuando quieras con el enlace de baja que lleva cada correo.
-            Conservamos tu dirección mientras sigas en la lista. Tras la baja guardamos solo lo necesario para no
-            volver a escribirte, salvo que nos pidas borrarlo todo. Para suscribirte debes tener al menos 14 años.
+            Conservo tu dirección mientras sigas en la lista. Tras la baja guardo solo lo necesario para no volver a
+            escribirte, salvo que me pidas borrarlo todo. No hay edad mínima, pero si tienes menos de 14 años necesitas el
+            permiso de tu madre, padre o tutor. Si sé que falta ese permiso, borraré tus datos.
           </p>
         </>
       ) : null}
@@ -91,7 +94,7 @@ export default function PrivacidadPage() {
       <h2>Cookies</h2>
       <p>
         Caminando.lat no usa cookies de publicidad ni de seguimiento, y por eso no te muestra un aviso para aceptarlas.
-        Solo utiliza el almacenamiento de tu navegador para recordar las becas que decides guardar y, hasta que cierras la pestaña, tu última búsqueda.
+        Solo utiliza el almacenamiento de tu navegador para recordar las becas que decides guardar, si ya confirmaste la suscripción y, hasta que cierras la pestaña, tu última búsqueda.
         {describesStats
           ? " Las visitas se cuentan sin cookies. La única que existe es técnica y mantiene abierta la sesión de quien administra la web."
           : null}

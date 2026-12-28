@@ -30,7 +30,7 @@ export default async function SuscripcionConfirmadaPage() {
           <section>
             <h2 className="text-3xl font-medium">Tus becas de ventanilla</h2>
             <p className="mb-6 mt-3 max-w-xl text-lg text-ink-muted">
-              Completas y con tiempo para prepararlas. Ya las tienes abiertas en este dispositivo.
+              Completas y con tiempo para prepararlas.
             </p>
             {reserved.map((o) => (
               <OpportunityRow key={o.slug} opportunity={o} country={countries.find((c) => c.slug === o.countrySlug)} />

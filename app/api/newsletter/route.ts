@@ -1,6 +1,5 @@
 import { isNewsletterEnabled, subscribe } from "@/lib/newsletter";
 import { isFlooding } from "@/lib/stats/throttle";
-import { subscriberCookie } from "@/lib/subscriber-cookie";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -15,8 +14,7 @@ export async function POST(request: Request) {
   const email = typeof body?.email === "string" ? body.email.trim() : "";
   if (email.length > 254 || !EMAIL.test(email)) return Response.json({ error: "email" }, { status: 400 });
 
-  const result = await subscribe(email);
-  if (result === "failed") return Response.json({ ok: false }, { status: 502 });
-  if (result === "pending") return Response.json({ ok: true });
-  return Response.json({ ok: true, active: true }, { headers: { "Set-Cookie": subscriberCookie } });
+  // The same answer whether or not the address was already on the list, so nobody can find out who subscribes.
+  const ok = await subscribe(email);
+  return Response.json({ ok }, { status: ok ? 200 : 502 });
 }

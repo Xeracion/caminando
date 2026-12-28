@@ -10,7 +10,7 @@ const FORM_ID = 10390202;
 
 export const isNewsletterEnabled = Boolean(apiKey);
 
-async function post(path: string, body: Record<string, string>): Promise<Response> {
+async function post(path: string, body: Record<string, string>): Promise<boolean> {
   const response = await fetch(`https://api.kit.com/v4/${path}`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-Kit-Api-Key": apiKey ?? "" },
@@ -18,23 +18,19 @@ async function post(path: string, body: Record<string, string>): Promise<Respons
     signal: AbortSignal.timeout(8000),
   });
   if (!response.ok) console.error(`Kit answered ${response.status} to ${path}`);
-  return response;
+  return response.ok;
 }
 
-/** "active" when the address had already confirmed; "pending" when the confirmation email is on its way. */
-export async function subscribe(email: string): Promise<"active" | "pending" | "failed"> {
-  if (!isNewsletterEnabled) return "failed";
+export async function subscribe(email: string): Promise<boolean> {
+  if (!isNewsletterEnabled) return false;
   try {
     // Kit only accepts existing subscribers in a form, and adding an inactive
     // one is what sends the confirmation email.
-    const created = await post("subscribers", { email_address: email, state: "inactive" });
-    if (!created.ok) return "failed";
-    // Kit leaves the state of someone already on the list as it was.
-    const { subscriber } = (await created.json()) as { subscriber?: { state?: string } };
-    if (subscriber?.state === "active") return "active";
-    const added = await post(`forms/${FORM_ID}/subscribers`, { email_address: email });
-    return added.ok ? "pending" : "failed";
+    return (
+      (await post("subscribers", { email_address: email, state: "inactive" })) &&
+      (await post(`forms/${FORM_ID}/subscribers`, { email_address: email }))
+    );
   } catch {
-    return "failed";
+    return false;
   }
 }

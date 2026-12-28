@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { getAccessibleExternalLinkProps } from "@/lib/a11y";
 import { useIsSubscriber } from "@/lib/subscription";
 import type { ReservedDetails } from "@/lib/types";
@@ -16,9 +16,10 @@ const FILLER = [
 /** Everything needed to apply for a reserved grant: the form for new readers, the details for subscribers. */
 export function ReservedGrant({ slug }: { slug: string }) {
   const subscribed = useIsSubscriber();
+  const [refused, setRefused] = useState(false);
   return (
     <div id="ventanilla" className="scroll-mt-24">
-      {subscribed ? <Details slug={slug} /> : <Invitation />}
+      {subscribed && !refused ? <Details slug={slug} onRefused={() => setRefused(true)} /> : <Invitation />}
     </div>
   );
 }
@@ -33,7 +34,7 @@ function Invitation() {
           cubre, qué piden y el enlace oficial para solicitarla.
         </p>
         <NewsletterForm className="" />
-        <p className="mt-4 text-sm text-ink-muted">¿Ya te suscribiste? Escribe el mismo correo y se abre aquí.</p>
+        <p className="mt-4 text-sm text-ink-muted">¿Ya te suscribiste? Entra en este dispositivo con el enlace de cualquiera de mis correos.</p>
       </section>
       <div aria-hidden="true" className="select-none blur-[6px]">
         {FILLER.map((section) => (
@@ -44,13 +45,18 @@ function Invitation() {
   );
 }
 
-function Details({ slug }: { slug: string }) {
+function Details({ slug, onRefused }: { slug: string; onRefused: () => void }) {
   const [details, setDetails] = useState<ReservedDetails | "error" | null>(null);
+
+  const refused = useEffectEvent(onRefused);
 
   useEffect(() => {
     fetch(`/api/ventanilla/${slug}`)
-      .then((response) => (response.ok ? response.json() : "error"))
-      .then(setDetails, () => setDetails("error"));
+      .then(async (response) => {
+        if (response.status === 401) refused();
+        else setDetails(response.ok ? await response.json() : "error");
+      })
+      .catch(() => setDetails("error"));
   }, [slug]);
 
   if (details === "error") {

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { getGuides } from "@/lib/data/guides";
 import type { Guide } from "@/lib/types";
 
 export function GuideList({ guides, headingLevel: Heading = "h3" }: { guides: Guide[]; headingLevel?: "h2" | "h3" }) {
@@ -19,22 +18,5 @@ export function GuideList({ guides, headingLevel: Heading = "h3" }: { guides: Gu
         </li>
       ))}
     </ul>
-  );
-}
-
-export async function GuidesSection() {
-  const guides = await getGuides();
-  return (
-    <section className="border-t border-line">
-      <div className="mx-auto max-w-page px-6 py-20 sm:py-28">
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-8">
-          <h2 className="text-4xl font-medium tracking-[-0.01em] sm:text-5xl">Aprende a conseguirla</h2>
-          <Link href="/recursos" className="font-semibold text-navy-light underline underline-offset-4">
-            Plantillas para copiar
-          </Link>
-        </div>
-        <GuideList guides={guides.slice(0, 4)} />
-      </div>
-    </section>
   );
 }

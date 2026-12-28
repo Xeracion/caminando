@@ -76,11 +76,16 @@ export default function PrivacidadPage() {
         <>
           <h3>Al suscribirte al boletín</h3>
           <p>
-            Te pido solo tu correo electrónico, para enviarte becas, consejos y novedades de mis webinars, cursos y
+            Te pido tu correo electrónico para enviarte becas, consejos y novedades de mis webinars, cursos y
             productos. No recibirás nada hasta que confirmes la suscripción desde el mensaje que te llega. Los envíos se
             hacen con Kit, que registra si abres los correos y qué enlaces pulsas; lo uso para saber qué contenidos
             resultan útiles. Al confirmar se te abren los detalles de las becas reservadas a suscriptores, y una cookie técnica
             lo recuerda en tu navegador durante un año.
+          </p>
+          <p>
+            Si me pides que te envíe tus becas, guardo también tu nombre, tu país, el nivel y el área que elegiste y las
+            becas que te propuse. Con eso te saludo por tu nombre y te envío las que encajan contigo. Si solo las miras en la
+            web, no guardo nada de eso junto a tu nombre ni a tu correo.
           </p>
           <p>
             Base legal: tu consentimiento. Puedes retirarlo cuando quieras con el enlace de baja que lleva cada correo.
@@ -138,7 +143,8 @@ export default function PrivacidadPage() {
         Vivas en el país que vivas, puedes pedirnos acceder a tus datos, corregirlos, borrarlos, limitar su uso, oponerte
         a él o recibirlos en un formato que puedas llevar a otro servicio. Escribe a{" "}
         <a href={`mailto:${LEGAL_OWNER.email}`}>{LEGAL_OWNER.email}</a> y te responderemos en el plazo máximo de un
-        mes. No tomamos decisiones automatizadas ni elaboramos perfiles que te afecten.
+        mes. Las becas que propongo se eligen con reglas automáticas a partir de tu país, tu nivel y tu área. Es solo una
+        sugerencia: puedes ver todas las demás y no decide si te conceden una beca.
       </p>
       <p>
         Si crees que no hemos tratado bien tus datos, puedes reclamar ante la{" "}

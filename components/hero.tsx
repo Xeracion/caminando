@@ -1,52 +1,45 @@
-import { Suspense } from "react";
 import Image from "next/image";
-import { RouteFinder, RouteSteps, type LevelCounts } from "./route-finder";
-import { getCountries } from "@/lib/data/countries";
+import Link from "next/link";
+import { ProfileForm } from "./profile-form";
 import { getOpportunities } from "@/lib/data/opportunities";
 import { getSiteSettings } from "@/lib/data/site-settings";
-import { NATIONALITIES } from "@/lib/nationalities";
-import { searchOpportunities } from "@/lib/search";
-import { LEVEL_LABEL, type StudyLevel } from "@/lib/types";
+import { isActiveOrClosing } from "@/lib/lifecycle";
 
-/** The home page opens on the route itself: four stops, the first one ready to answer. */
+/** The home page is one question: who are you, so I can show you only your grants. */
 export async function Hero() {
-  const [settings, opportunities, countries] = await Promise.all([getSiteSettings(), getOpportunities(), getCountries()]);
-  const levels = Object.keys(LEVEL_LABEL) as StudyLevel[];
-  const counts: LevelCounts = Object.fromEntries(
-    NATIONALITIES.map((n) => [
-      n.code,
-      Object.fromEntries(
-        levels.map((nivel) => [
-          nivel,
-          searchOpportunities(opportunities, countries, { categoria: "beca", nacionalidad: n.code, nivel }).matches.length,
-        ]),
-      ),
-    ]),
-  );
+  const [settings, opportunities] = await Promise.all([getSiteSettings(), getOpportunities()]);
+  const current = opportunities.filter((o) => o.category === "beca" && isActiveOrClosing(o)).length;
 
   return (
-    <section id="ruta" className="on-navy overflow-hidden bg-navy text-paper">
-      <div className="relative mx-auto max-w-page px-6 pb-10 pt-6 lg:pb-12 lg:pt-14">
-        <h1 className="max-w-[43rem] text-[2.7rem] font-medium leading-none tracking-[-0.025em] sm:text-7xl lg:max-w-[48rem] lg:text-wrap lg:text-[5.75rem] lg:leading-[0.98]">
-          {settings.heroHeadline || "Encuentra tu beca en dos clics"}
-        </h1>
-        <p className="mt-6 hidden max-w-[41rem] text-xl leading-normal text-paper/85 sm:block">
-          {settings.heroSubheadline ||
-            "Elige tu país y lo que quieres estudiar. Verás las becas a las que puedes postular y los pasos para pedirlas."}
-        </p>
-
-        {settings.heroImageUrl ? (
-          <div className="absolute right-6 top-11 hidden h-61 w-50.5 overflow-hidden rounded-[92px/100px] shadow-[0_0_0_7px_#28466a,0_0_0_9px_#0a1f38] lg:block">
-            {/* Framed on the glass of the aircraft window. */}
-            <div className="absolute -left-[103px] -top-[18px] h-[285px] w-[404px]">
-              <Image src={settings.heroImageUrl} alt={settings.heroImageAlt ?? ""} fill sizes="404px" priority className="object-cover" />
-            </div>
+    <section className="on-navy bg-navy text-paper">
+      <div className="mx-auto max-w-page px-6 pb-12 pt-10 sm:pb-20 sm:pt-16 lg:pb-24">
+        <div className="flex items-center justify-between gap-12">
+          <div>
+            <h1 className="max-w-[46rem] text-[2.9rem] font-medium leading-none tracking-[-0.025em] sm:text-7xl lg:text-[5.75rem] lg:leading-[0.98]">
+              {settings.heroHeadline || "Encuentra las becas que van contigo"}
+            </h1>
+            <p className="mt-5 max-w-[36rem] text-lg leading-normal text-paper/85 sm:mt-7 sm:text-xl">
+              {settings.heroSubheadline || `Hay ${current} becas vigentes. Te muestro solo entre 3 y 5: las que mejor encajan con tu perfil.`}
+            </p>
           </div>
-        ) : null}
-
-        <Suspense fallback={<RouteSteps counts={counts} />}>
-          <RouteFinder counts={counts} />
-        </Suspense>
+          {settings.heroImageUrl ? (
+            <div className="relative mr-3 hidden h-73 w-60 shrink-0 overflow-hidden rounded-[110px/120px] shadow-[0_0_0_8px_#28466a,0_0_0_11px_#0a1f38] lg:block">
+              {/* Framed on the glass of the aircraft window. */}
+              <div className="absolute -left-[122px] -top-[21px] h-[339px] w-[480px]">
+                <Image src={settings.heroImageUrl} alt={settings.heroImageAlt ?? ""} fill sizes="480px" priority className="object-cover" />
+              </div>
+            </div>
+          ) : null}
+        </div>
+        <div className="mt-8 sm:mt-12">
+          <ProfileForm />
+        </div>
+        <p className="mt-6">
+          ¿Prefieres buscar por tu cuenta?{" "}
+          <Link href="/becas" className="inline-block py-1 font-semibold text-sun underline underline-offset-4">
+            Ver todas las becas
+          </Link>
+        </p>
       </div>
     </section>
   );

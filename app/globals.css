@@ -162,33 +162,3 @@ body {
 .on-navy :focus-visible {
   outline-color: var(--color-sun);
 }
-
-/*
- * The route on the home page (components/route-finder.tsx). Below lg it is a
- * vertical list; from lg the four stops share a row and the current one gets
- * the wide column.
- */
-@media (min-width: 64rem) {
-  .route-grid {
-    display: grid;
-    grid-template-rows: auto 1fr;
-  }
-
-  .route-grid[data-current="1"] {
-    grid-template-columns: 53.125% 16.406% 16.406% 14.063%;
-  }
-
-  .route-grid[data-current="2"] {
-    grid-template-columns: 16.406% 53.125% 16.406% 14.063%;
-  }
-}
-
-.route-panel {
-  animation: route-panel 0.35s ease-out;
-}
-
-@keyframes route-panel {
-  from {
-    opacity: 0;
-  }
-}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { GuideList } from "@/components/guides-section";
+import { GuideList } from "@/components/guide-list";
 import { PageHeader } from "@/components/page-header";
 import { getGuides } from "@/lib/data/guides";
 

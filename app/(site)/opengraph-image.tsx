@@ -1,13 +1,13 @@
 import { renderShareImage, shareContentType, shareSize } from "@/lib/share-image";
 
-export const alt = "Caminando.lat: encuentra tu beca en dos clics";
+export const alt = "Caminando.lat: encuentra las becas que van contigo";
 export const size = shareSize;
 export const contentType = shareContentType;
 
 export default function Image() {
   return renderShareImage({
-    title: "Encuentra tu beca en dos clics",
+    title: "Encuentra las becas que van contigo",
     dek: "Becas internacionales para latinoamericanos",
-    stops: [{ value: "Elige tu país" }, { value: "Elige tu nivel" }, { value: "Mira tus becas" }],
+    stops: [{ value: "Tu país" }, { value: "Lo que quieres estudiar" }, { value: "Tus 3 a 5 becas" }],
   });
 }

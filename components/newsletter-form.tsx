@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
+import { announceSubscription } from "@/lib/subscription";
 
 export function NewsletterForm({ className = "mt-8" }: { className?: string }) {
   const id = useId();
-  const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "done" | "active" | "error">("idle");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -16,7 +17,17 @@ export function NewsletterForm({ className = "mt-8" }: { className?: string }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email: data.get("email"), website: data.get("website") }),
     }).catch(() => null);
-    setState(response?.ok ? "done" : "error");
+    const answer = response?.ok ? ((await response.json().catch(() => ({}))) as { active?: boolean }) : null;
+    setState(!answer ? "error" : answer.active ? "active" : "done");
+    if (answer?.active) announceSubscription();
+  }
+
+  if (state === "active") {
+    return (
+      <p role="status" className={`${className} max-w-lg text-lg font-semibold`}>
+        Ya estabas en la lista, caminante. Las becas de ventanilla quedan abiertas en este dispositivo.
+      </p>
+    );
   }
 
   if (state === "done") {

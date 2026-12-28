@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
-import { RememberSubscription } from "@/components/subscriber-link";
+import { RememberSubscription } from "@/components/remember-subscription";
+import { OpportunityRow } from "@/components/opportunity-row";
+import { getCountries } from "@/lib/data/countries";
+import { getOpportunities } from "@/lib/data/opportunities";
 import { getAccessibleExternalLinkProps } from "@/lib/a11y";
 import { getNextWebinar } from "@/lib/data/webinar";
+import { sortByUrgency } from "@/lib/lifecycle";
 
 export const metadata: Metadata = {
   title: "Suscripción confirmada",
@@ -13,20 +17,26 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 /** Where Kit sends people after they click the link in the confirmation email. */
-export default function SuscripcionConfirmadaPage() {
+export default async function SuscripcionConfirmadaPage() {
   const webinar = getNextWebinar();
+  const [opportunities, countries] = await Promise.all([getOpportunities(), getCountries()]);
+  const reserved = sortByUrgency(opportunities.filter((o) => o.reserved));
   return (
     <main>
       <RememberSubscription />
-      <PageHeader title="Ya está: te escribo yo" dek="Tu suscripción está confirmada. Te enviaré becas y consejos para que no te pierdas ninguna." />
+      <PageHeader title="Ya eres caminante" dek="Tu suscripción está confirmada. Te escribiré con becas y consejos para que no te pierdas ninguna." />
       <div className="mx-auto max-w-page px-6 pb-24">
-        <h2 className="text-3xl font-medium">Tu Maleta para postular</h2>
-        <p className="mt-3 max-w-xl text-lg text-ink-muted">
-          Un plan de doce semanas, la carta de motivación comentada, las plantillas completas y el repaso final.
-        </p>
-        <Link href="/maleta" className="mt-6 inline-block bg-sun px-7 py-4 font-semibold text-navy-deep hover:bg-sun-deep">
-          Abrir la Maleta
-        </Link>
+        {reserved.length > 0 ? (
+          <section>
+            <h2 className="text-3xl font-medium">Tus becas de ventanilla</h2>
+            <p className="mb-6 mt-3 max-w-xl text-lg text-ink-muted">
+              Completas y con tiempo para prepararlas. Ya las tienes abiertas en este dispositivo.
+            </p>
+            {reserved.map((o) => (
+              <OpportunityRow key={o.slug} opportunity={o} country={countries.find((c) => c.slug === o.countrySlug)} />
+            ))}
+          </section>
+        ) : null}
         {webinar ? (
           <p className="mt-12 max-w-xl border-t border-line pt-8 text-lg">
             El domingo {webinar.day} de {webinar.month}, a las {webinar.time} de España, la Embajada de Ecuador en España y yo
@@ -46,6 +56,7 @@ export default function SuscripcionConfirmadaPage() {
             Buscar becas para tu país y tu nivel
           </Link>
         </p>
+        <p className="mt-10 font-display text-2xl">Seguimos caminando. Pam</p>
       </div>
     </main>
   );

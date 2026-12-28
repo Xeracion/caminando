@@ -84,7 +84,15 @@ export interface Opportunity {
   documents?: string[];
   /** Pam's own advice on this call. Only her words, never drafted for her. */
   pamNote?: string;
+  /** Set when reading: its details are left out here and only open for subscribers. */
+  reserved?: boolean;
 }
+
+/** The part of a reserved grant that subscribers get. */
+export type ReservedDetails = Pick<
+  Opportunity,
+  "fundingNote" | "benefits" | "requirements" | "documents" | "pamNote" | "officialUrl" | "sourceName"
+> & { applyUrl?: string };
 
 export interface Guide {
   slug: string;

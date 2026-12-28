@@ -5,10 +5,12 @@ import { notFound } from "next/navigation";
 import { toPlainText } from "@portabletext/react";
 import { APPLY_LABEL, OpportunityRow, StatusLabel } from "@/components/opportunity-row";
 import { BackToResults } from "@/components/back-to-results";
+import { ListSection } from "@/components/list-section";
 import { Newsletter } from "@/components/newsletter";
 import { NextSteps } from "@/components/next-steps";
 import { PageHeader } from "@/components/page-header";
 import { PamNote } from "@/components/pam-note";
+import { ReservedGrant } from "@/components/reserved-grant";
 import { SaveButton } from "@/components/save-button";
 import { ShareLink } from "@/components/share-link";
 import { RichSummary } from "@/components/rich-summary";
@@ -46,22 +48,6 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
       <dt className="text-sm text-ink-muted">{label}</dt>
       <dd className="mt-0.5">{children}</dd>
     </div>
-  );
-}
-
-function ListSection({ title, items }: { title: string; items?: string[] }) {
-  if (!items?.length) return null;
-  return (
-    <section className="mt-12">
-      <h2 className="text-3xl font-medium">{title}</h2>
-      <ul className="mt-4">
-        {items.map((item) => (
-          <li key={item} className="border-t border-line py-3.5 text-lg leading-relaxed">
-            {item}
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }
 
@@ -164,6 +150,14 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
               <Fact label="Última verificación">{formatClosingDate(o.lastVerified ?? o.lastReviewed)}</Fact>
             </dl>
 
+            {o.reserved ? (
+              <a
+                href="#ventanilla"
+                className="mt-6 flex items-center justify-center bg-sun px-6 py-4 font-semibold text-navy-deep transition-colors hover:bg-sun-deep"
+              >
+                Ver cómo solicitarla
+              </a>
+            ) : null}
             {!closed && applyUrl ? (
               <a
                 href={applyUrl}
@@ -199,6 +193,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
               </p>
             ) : null}
             <RichSummary value={o.summary} className="text-xl leading-relaxed" />
+            {o.reserved ? <ReservedGrant slug={o.slug} /> : null}
             <PamNote note={o.pamNote} />
             <ListSection title="Qué cubre" items={o.benefits} />
             <ListSection title="Requisitos" items={o.requirements} />
@@ -235,7 +230,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
           </section>
         ) : null}
       </div>
-      {o.category === "beca" ? <Newsletter compact /> : null}
+      {o.category === "beca" && !o.reserved ? <Newsletter compact /> : null}
     </main>
   );
 }

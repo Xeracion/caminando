@@ -13,16 +13,16 @@ export function clientAddress(headers: Headers): string {
 }
 
 /**
- * True when one address sends more than `limit` requests in a minute.
+ * True when one address sends more than `limit` requests in a minute. Each `scope` counts apart.
  * Kept only in this server's memory and forgotten every minute: addresses are never stored.
  */
-export function isFlooding(headers: Headers, limit: number): boolean {
+export function isFlooding(headers: Headers, limit: number, scope = ""): boolean {
   // Starting over when full keeps a crowd of addresses from shutting out everyone else.
   if (Date.now() - windowStart > WINDOW_MS || hits.size >= MAX_ADDRESSES) {
     windowStart = Date.now();
     hits = new Map();
   }
-  const address = clientAddress(headers);
+  const address = scope + clientAddress(headers);
   const count = (hits.get(address) ?? 0) + 1;
   hits.set(address, count);
   return count > limit;

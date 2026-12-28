@@ -79,8 +79,8 @@ export default function PrivacidadPage() {
             Te pido solo tu correo electrónico, para enviarte becas, consejos y novedades de mis webinars, cursos y
             productos. No recibirás nada hasta que confirmes la suscripción desde el mensaje que te llega. Los envíos se
             hacen con Kit, que registra si abres los correos y qué enlaces pulsas; lo uso para saber qué contenidos
-            resultan útiles. Al suscribirte puedes abrir la Maleta para postular. Tu navegador recuerda que ya confirmaste,
-            para no volver a pedírtelo.
+            resultan útiles. Al confirmar se te abren los detalles de las becas reservadas a suscriptores, y una cookie técnica
+            lo recuerda en tu navegador durante un año.
           </p>
           <p>
             Base legal: tu consentimiento. Puedes retirarlo cuando quieras con el enlace de baja que lleva cada correo.
@@ -94,9 +94,10 @@ export default function PrivacidadPage() {
       <h2>Cookies</h2>
       <p>
         Caminando.lat no usa cookies de publicidad ni de seguimiento, y por eso no te muestra un aviso para aceptarlas.
-        Solo utiliza el almacenamiento de tu navegador para recordar las becas que decides guardar, si ya confirmaste la suscripción y, hasta que cierras la pestaña, tu última búsqueda.
+        Solo utiliza el almacenamiento de tu navegador para recordar las becas que decides guardar y, hasta que cierras la pestaña, tu última búsqueda.
+        {describesNewsletter ? " Si confirmas la suscripción, una cookie técnica lo recuerda; solo dice que sí, sin tu correo ni ningún identificador." : null}
         {describesStats
-          ? " Las visitas se cuentan sin cookies. La única que existe es técnica y mantiene abierta la sesión de quien administra la web."
+          ? " Las visitas se cuentan sin cookies. Quien administra la web usa otra cookie técnica, que mantiene abierta su sesión."
           : null}
       </p>
 

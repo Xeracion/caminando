@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { RememberSubscription } from "@/components/subscriber-link";
+import { getAccessibleExternalLinkProps } from "@/lib/a11y";
 import { getNextWebinar } from "@/lib/data/webinar";
 
 export const metadata: Metadata = {
@@ -28,8 +29,16 @@ export default function SuscripcionConfirmadaPage() {
         </Link>
         {webinar ? (
           <p className="mt-12 max-w-xl border-t border-line pt-8 text-lg">
-            El {webinar.day} de {webinar.month} hago un webinar con {webinar.with}. Te escribiré con la hora y el enlace para
-            entrar.
+            El domingo {webinar.day} de {webinar.month}, a las {webinar.time} de España, la Embajada de Ecuador en España y yo
+            hacemos un webinar gratis sobre becas. La inscripción va aparte:{" "}
+            <a
+              href={webinar.signUpUrl}
+              {...getAccessibleExternalLinkProps("Inscríbete aquí en el webinar (se abre en una pestaña nueva)")}
+              className="font-semibold text-navy-light underline underline-offset-4"
+            >
+              inscríbete aquí
+            </a>
+            .
           </p>
         ) : null}
         <p className={webinar ? "mt-6" : "mt-12"}>

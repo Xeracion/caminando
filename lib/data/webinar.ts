@@ -1,6 +1,16 @@
-/** Pam's next webinar, as she announced it on 2026-12-28. It leaves the site by itself once the day has passed. */
-const NEXT = { date: "2027-01-17", day: "17", month: "enero", with: "la Embajada de Ecuador en España" };
+/**
+ * Pam's next webinar, with the details from her "Webinar embajada" project. It leaves the site by itself once it ends.
+ * Say "la Embajada y yo", never "becas de la Embajada" (universities award them), and don't use the embassy's emblem.
+ */
+const NEXT = {
+  ends: "2027-01-17T12:00:00+01:00",
+  day: "17",
+  month: "enero",
+  time: "11:00",
+  signUpUrl:
+    "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=8K_B576jDEKGD1DF6p4dh66VJrZIGGdCppzCYFV7BmBUOTYwSUpMVlVFTlNGQVNKMFQxMlkxM0cyMi4u",
+};
 
 export function getNextWebinar(now: Date = new Date()) {
-  return now <= new Date(`${NEXT.date}T23:59:59+01:00`) ? NEXT : null;
+  return now < new Date(NEXT.ends) ? NEXT : null;
 }

@@ -38,9 +38,26 @@ export function nationalityPath(name: string): string {
 }
 
 export function nationalitySlug(name: string): string {
-  return name
+  return plain(name).replace(/ /g, "-");
+}
+
+/** Lower case and without accents, the way people type on a phone. */
+const plain = (text: string) =>
+  text
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/ /g, "-");
+    .trim();
+
+/** By code, or by name as someone would type it. */
+export function findNationality(text: string) {
+  return NATIONALITIES.find((n) => n.code === text || plain(n.name) === plain(text));
+}
+
+/** The countries that start with what has been typed, then those with another word that does ("s" → El Salvador). */
+export function suggestNationalities(typed: string) {
+  const start = plain(typed);
+  const first = NATIONALITIES.filter((n) => plain(n.name).startsWith(start));
+  const later = NATIONALITIES.filter((n) => !first.includes(n) && plain(n.name).includes(` ${start}`));
+  return start ? [...first, ...later] : NATIONALITIES;
 }

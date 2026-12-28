@@ -1,15 +1,27 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
-import type { Profile } from "@/lib/recommend";
+import { rememberMyGrants } from "@/lib/last-results";
+import { profileQuery, type Profile } from "@/lib/recommend";
 
-const FIELD = "w-full border border-line-strong bg-paper px-4 py-3.5 text-base placeholder:text-ink-muted";
+const FIELD = "w-full rounded-xl border border-line-strong bg-paper px-4 py-3.5 text-base placeholder:text-ink-muted";
 
 /** With a `profile` it also asks for the name, and the confirmation email carries the grants chosen for it. */
-export function NewsletterForm({ className = "mt-8", profile }: { className?: string; profile?: Profile }) {
+export function NewsletterForm({
+  className = "mt-8",
+  profile,
+  sent = false,
+}: {
+  className?: string;
+  profile?: Profile;
+  /** This browser already left an email, so there is nothing to ask unless it was mistyped. */
+  sent?: boolean;
+}) {
   const id = useId();
-  const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const router = useRouter();
+  const [state, setState] = useState<"idle" | "again" | "sending" | "done" | "error">("idle");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -20,16 +32,48 @@ export function NewsletterForm({ className = "mt-8", profile }: { className?: st
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email: data.get("email"), website: data.get("website"), name: data.get("name") ?? undefined, profile }),
     }).catch(() => null);
+    if (response?.ok && profile) {
+      rememberMyGrants(`/mis-becas?${profileQuery(profile)}`);
+      // The server has just opened them all to this browser.
+      router.refresh();
+    }
     setState(response?.ok ? "done" : "error");
+  }
+
+  if (sent && state === "idle") {
+    return (
+      <div className={`${className} max-w-lg text-lg`}>
+        <p className="font-semibold">Aquí las tienes todas.</p>
+        <p className="mt-3">Confirma el correo que te envié y te seguiré mandando las que encajen contigo.</p>
+        <button
+          type="button"
+          onClick={() => setState("again")}
+          className="mt-3 cursor-pointer py-1 text-base font-semibold text-navy-light underline underline-offset-4"
+        >
+          ¿No te llegó? Escribe tu correo otra vez
+        </button>
+      </div>
+    );
   }
 
   if (state === "done") {
     return (
-      <p role="status" className={`${className} max-w-lg text-lg font-semibold`}>
-        {profile
-          ? "Tus becas van de camino a tu correo. Ábrelo y confirma tu suscripción para recibir también las próximas. Si no lo ves, mira en spam. Si ya estabas en la lista, guarda el enlace de esta página: aquí siguen tus becas."
-          : "Falta un paso: abre el correo que te acabo de enviar y confirma tu suscripción. Si no lo ves, mira en spam. Si ya estabas en la lista, entra con el enlace de cualquiera de mis correos."}
-      </p>
+      <div role="status" className={`${className} max-w-lg text-lg`}>
+        {profile ? (
+          <>
+            <p className="font-semibold">¡Listo! Ya las ves todas aquí, y van de camino a tu correo.</p>
+            <p className="mt-3">Ábrelo y confirma, y te seguiré mandando las que encajen contigo. Si no lo ves, mira en spam.</p>
+            <a href="#tus-becas" className="mt-5 block rounded-xl bg-sun px-7 py-3.5 text-center font-semibold text-navy-deep hover:bg-sun-deep">
+              Ver mis becas
+            </a>
+          </>
+        ) : (
+          <p className="font-semibold">
+            Falta un paso: abre el correo que te acabo de enviar y confirma tu suscripción. Si no lo ves, mira en spam. Si ya
+            estabas en la lista, entra con el enlace de cualquiera de mis correos.
+          </p>
+        )}
+      </div>
     );
   }
 
@@ -67,9 +111,9 @@ export function NewsletterForm({ className = "mt-8", profile }: { className?: st
         <button
           type="submit"
           disabled={state === "sending"}
-          className="shrink-0 bg-sun px-7 py-3.5 font-semibold text-navy-deep transition-colors hover:bg-sun-deep disabled:opacity-70"
+          className="shrink-0 rounded-xl bg-sun px-7 py-3.5 font-semibold text-navy-deep transition-colors hover:bg-sun-deep disabled:opacity-70"
         >
-          {state === "sending" ? "Enviando…" : profile ? "Enviarme mis becas" : "Suscribirme"}
+          {state === "sending" ? "Enviando…" : profile ? "Ver y recibir mis becas" : "Suscribirme"}
         </button>
       </div>
       <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />

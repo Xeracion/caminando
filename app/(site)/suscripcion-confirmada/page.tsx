@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MyGrantsLink } from "@/components/my-grants-link";
 import { PageHeader } from "@/components/page-header";
 import { RememberSubscription } from "@/components/remember-subscription";
 import { OpportunityRow } from "@/components/opportunity-row";
@@ -26,6 +27,7 @@ export default async function SuscripcionConfirmadaPage() {
       <RememberSubscription />
       <PageHeader title="Ya eres caminante" dek="Tu suscripción está confirmada. Te escribiré con becas y consejos para que no te pierdas ninguna." />
       <div className="mx-auto max-w-page px-6 pb-24">
+        <MyGrantsLink />
         {reserved.length > 0 ? (
           <section>
             <h2 className="text-3xl font-medium">Tus becas de ventanilla</h2>

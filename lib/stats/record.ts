@@ -1,7 +1,7 @@
 import "server-only";
 import { getCountries } from "@/lib/data/countries";
 import { getOpportunities } from "@/lib/data/opportunities";
-import { NATIONALITIES, nationalityPath } from "@/lib/nationalities";
+import { findNationality, NATIONALITIES, nationalityPath } from "@/lib/nationalities";
 import { AREA_LABEL, FUNDING_LABEL, LEVEL_LABEL } from "@/lib/types";
 import { today } from "./days";
 import type { StatsEvent } from "./events";
@@ -50,8 +50,12 @@ function sourceOf(arrival: { referrer?: unknown; campaign?: unknown }, userAgent
 /** The counter for a filter from the site's own lists, or nothing if the browser sent something else. */
 async function filterField(filter: unknown): Promise<string | undefined> {
   if (typeof filter !== "string") return undefined;
+  if (filter.startsWith("nacionalidad:")) {
+    // On the home page the country is typed, so it comes by name.
+    const nationality = findNationality(filter.slice("nacionalidad:".length));
+    return nationality && `nacionalidad:${nationality.code}`;
+  }
   const options = {
-    nacionalidad: NATIONALITIES.map((n) => n.code),
     nivel: Object.keys(LEVEL_LABEL),
     area: Object.keys(AREA_LABEL),
     financiacion: Object.keys(FUNDING_LABEL),

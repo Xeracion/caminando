@@ -85,7 +85,8 @@ export default function PrivacidadPage() {
           <p>
             Si me pides que te envíe tus becas, guardo también tu nombre, tu país, el nivel y el área que elegiste y las
             becas que te propuse. Con eso te saludo por tu nombre y te envío las que encajan contigo. Si solo las miras en la
-            web, no guardo nada de eso junto a tu nombre ni a tu correo.
+            web, no guardo nada de eso junto a tu nombre ni a tu correo. Tu navegador recuerda qué becas me pediste para
+            llevarte de vuelta a ellas al confirmar; ese dato no sale de él.
           </p>
           <p>
             Base legal: tu consentimiento. Puedes retirarlo cuando quieras con el enlace de baja que lleva cada correo.
@@ -100,7 +101,7 @@ export default function PrivacidadPage() {
       <p>
         Caminando.lat no usa cookies de publicidad ni de seguimiento, y por eso no te muestra un aviso para aceptarlas.
         Solo utiliza el almacenamiento de tu navegador para recordar las becas que decides guardar y, hasta que cierras la pestaña, tu última búsqueda.
-        {describesNewsletter ? " Si confirmas la suscripción, una cookie técnica lo recuerda; solo lleva una fecha de caducidad firmada, sin tu correo ni ningún identificador." : null}
+        {describesNewsletter ? " Si confirmas la suscripción, una cookie técnica lo recuerda; solo lleva una fecha de caducidad firmada, sin tu correo ni ningún identificador. Si me dejas tu correo para ver tus becas, otra recuerda durante un año que ya puedes verlas todas, también sin identificarte." : null}
         {describesStats
           ? " Las visitas se cuentan sin cookies. Quien administra la web usa otra cookie técnica, que mantiene abierta su sesión."
           : null}

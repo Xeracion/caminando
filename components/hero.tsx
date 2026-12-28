@@ -36,7 +36,7 @@ export async function Hero() {
           <ProfileForm />
         </div>
         <p className="mt-6">
-          Con eso reviso {current} becas vigentes y te doy entre 3 y 5. ¿Prefieres buscar por tu cuenta?{" "}
+          Con eso reviso {current} becas vigentes y te elijo entre 3 y 5. ¿Prefieres buscar por tu cuenta?{" "}
           <Link href="/becas" className="inline-block py-1 font-semibold text-sun underline underline-offset-4">
             Ver todas las becas
           </Link>

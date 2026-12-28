@@ -1,6 +1,9 @@
+import { CountryField } from "./country-field";
 import { AREA_OPTIONS, type Profile } from "@/lib/recommend";
-import { NATIONALITIES } from "@/lib/nationalities";
 import { AREA_LABEL, LEVEL_LABEL } from "@/lib/types";
+
+const FIELD =
+  "relative block border-b border-line-strong px-5 pb-2.5 pt-3.5 has-[:focus-visible]:bg-surface-2 has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-navy-light first:rounded-t-2xl lg:border-b-0 lg:border-r lg:py-4 lg:first:rounded-l-2xl lg:first:rounded-tr-none lg:nth-3:border-r-0";
 
 function Field({
   name,
@@ -18,13 +21,13 @@ function Field({
   required?: boolean;
 }) {
   return (
-    <label className="relative block border-b border-line-strong px-5 pb-2.5 pt-3.5 has-[:focus-visible]:bg-surface-2 lg:border-b-0 lg:border-r lg:py-4">
+    <label className={FIELD}>
       <span className="block text-sm text-ink-muted">{label}</span>
       <select
         name={name}
         defaultValue={value ?? ""}
         required={required}
-        className="mt-0.5 w-full cursor-pointer appearance-none truncate bg-transparent pr-7 text-lg font-semibold outline-none"
+        className="mt-0.5 w-full cursor-pointer appearance-none truncate bg-transparent pr-7 text-lg font-semibold outline-none!"
       >
         <option value="">{empty}</option>
         {options.map(([v, l]) => (
@@ -45,16 +48,9 @@ export function ProfileForm({ profile }: { profile?: Profile }) {
   return (
     <form
       action="/mis-becas"
-      className="border border-line-strong bg-paper text-ink lg:grid lg:grid-cols-[1fr_1fr_1.25fr_auto]"
+      className="rounded-2xl border border-line-strong bg-paper text-ink lg:grid lg:grid-cols-[1fr_1fr_1.25fr_auto]"
     >
-      <Field
-        name="nacionalidad"
-        label="Soy de"
-        empty="Elige tu país"
-        required
-        value={profile?.nacionalidad}
-        options={NATIONALITIES.map((n) => [n.code, n.name])}
-      />
+      <CountryField value={profile?.nacionalidad} className={FIELD} />
       <Field
         name="nivel"
         label="Quiero estudiar"
@@ -72,7 +68,7 @@ export function ProfileForm({ profile }: { profile?: Profile }) {
       />
       <button
         type="submit"
-        className="w-full cursor-pointer bg-sun px-9 py-5 text-lg font-bold text-navy-deep transition-colors hover:bg-sun-deep"
+        className="m-2.5 w-[calc(100%-1.25rem)] cursor-pointer rounded-xl bg-sun px-9 py-4 text-lg font-bold text-navy-deep transition-colors hover:bg-sun-deep lg:m-2 lg:w-auto"
       >
         Dame mis becas
       </button>

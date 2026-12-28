@@ -44,7 +44,7 @@ const ROUTE_PAGE_SIZE = 6;
 /** How many rows are open, in the address so that coming back to the list finds them again. */
 const SHOWN_PARAM = "ver";
 
-const QUICK = "h-11 border-[1.5px] border-navy font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-navy-light";
+const QUICK = "h-11 rounded-xl border-[1.5px] border-navy font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-navy-light";
 
 type Props = {
   opportunities: Opportunity[];
@@ -250,7 +250,7 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
         value={filters.q ?? ""}
         onChange={(e) => setFilter("q", e.target.value)}
         placeholder="Carrera, universidad…"
-        className="mt-1.5 w-full border border-line-strong bg-paper px-3 py-3 text-base placeholder:text-ink-muted"
+        className="mt-1.5 w-full rounded-xl border border-line-strong bg-paper px-4 py-3 text-base placeholder:text-ink-muted"
       />
     </div>
   );
@@ -429,7 +429,7 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
               {quickFilters}
               <div className="sr-only">{count}</div>
             </div>
-            <div id="explorer-filters" hidden={!panelOpen} className="mb-6 bg-surface-2 p-6">
+            <div id="explorer-filters" hidden={!panelOpen} className="mb-6 rounded-2xl bg-surface-2 p-6">
               <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
                 {searchField}
                 {filterFields}

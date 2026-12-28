@@ -36,10 +36,9 @@ export default async function GuidePage({ params }: Params) {
             headline: guide.title,
             description: guide.dek,
             dateModified: guide.updated,
-            author: { "@type": "Organization", name: "Caminando.lat" },
-            ...(guide.reviewedByPam
-              ? { editor: { "@type": "Person", name: "Pam Guerrero", url: "https://caminando.lat/sobre-pam" } }
-              : {}),
+            author: guide.reviewedByPam
+              ? { "@type": "Person", name: "Pam Guerrero", url: "https://caminando.lat/sobre-pam" }
+              : { "@type": "Organization", name: "Caminando.lat" },
           }).replace(/</g, "\\u003c"),
         }}
       />
@@ -56,7 +55,7 @@ export default async function GuidePage({ params }: Params) {
         <p className="text-ink-muted">
           {guide.reviewedByPam ? (
             <>
-              Revisada por{" "}
+              Por{" "}
               <Link href="/sobre-pam" className="text-navy-light underline underline-offset-4">
                 Pam Guerrero
               </Link>

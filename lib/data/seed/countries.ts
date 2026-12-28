@@ -15,8 +15,8 @@ export const countries: Country[] = [
   },
   {
     slug: "argentina",
-    name: "Sudamérica",
-    region: "Argentina",
+    name: "Argentina",
+    region: "Sudamérica",
     tagline: "Maestrías en línea en ciencias sociales con beca de la OEA.",
   },
   {
@@ -45,8 +45,8 @@ export const countries: Country[] = [
   },
   {
     slug: "bolivia",
-    name: "Sudamérica",
-    region: "Bolivia",
+    name: "Bolivia",
+    region: "Sudamérica",
     tagline: "Maestría presencial en administración de empresas.",
   },
   {
@@ -57,8 +57,8 @@ export const countries: Country[] = [
   },
   {
     slug: "brunei",
-    name: "Asia",
-    region: "Brunéi",
+    name: "Brunéi",
+    region: "Asia",
     tagline: "Maestrías con beca del Gobierno en sus universidades públicas.",
   },
   {
@@ -75,8 +75,8 @@ export const countries: Country[] = [
   },
   {
     slug: "chile",
-    name: "Sudamérica",
-    region: "Chile",
+    name: "Chile",
+    region: "Sudamérica",
     tagline: "Doctorados con beca nacional, también para otros países de la OEA.",
   },
   {
@@ -99,8 +99,8 @@ export const countries: Country[] = [
   },
   {
     slug: "costa-rica",
-    name: "Centroamérica",
-    region: "Costa Rica",
+    name: "Costa Rica",
+    region: "Centroamérica",
     tagline: "Maestría en paz y desarrollo en la universidad creada por Naciones Unidas.",
   },
   {
@@ -111,8 +111,8 @@ export const countries: Country[] = [
   },
   {
     slug: "ecuador",
-    name: "Sudamérica",
-    region: "Ecuador",
+    name: "Ecuador",
+    region: "Sudamérica",
     tagline: "Becas del Estado para estudiar una carrera, un posgrado o inglés en el país.",
   },
   {
@@ -177,8 +177,8 @@ export const countries: Country[] = [
   },
   {
     slug: "india",
-    name: "Asia",
-    region: "India",
+    name: "India",
+    region: "Asia",
     tagline: "Cursos cortos con los gastos cubiertos para profesionales con experiencia.",
   },
   {
@@ -195,8 +195,8 @@ export const countries: Country[] = [
   },
   {
     slug: "israel",
-    name: "Asia",
-    region: "Israel",
+    name: "Israel",
+    region: "Asia",
     tagline: "Cursos cortos para profesionales sobre agricultura, ciudades y educación ambiental.",
   },
   {
@@ -243,8 +243,8 @@ export const countries: Country[] = [
   },
   {
     slug: "panama",
-    name: "Centroamérica",
-    region: "Panamá",
+    name: "Panamá",
+    region: "Centroamérica",
     tagline: "Carreras y maestrías a distancia, en español.",
   },
   {

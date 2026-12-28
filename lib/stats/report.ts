@@ -1,11 +1,10 @@
 import "server-only";
 import { getCountries } from "@/lib/data/countries";
-import { getGuides } from "@/lib/data/guides";
 import { getOpportunities } from "@/lib/data/opportunities";
-import { getStories } from "@/lib/data/stories";
 import { nationalityName } from "@/lib/nationalities";
 import { AREA_LABEL, FUNDING_LABEL, LEVEL_LABEL } from "@/lib/types";
 import { daysUntil, today } from "./days";
+import { getPages } from "./pages";
 import { readDays, type Counters } from "./store";
 
 export const PERIODS = [
@@ -20,7 +19,7 @@ export type Figure = { label: string; value: number; previous?: number };
 export type GrantRow = { slug: string; title: string; views: number; saved: number; official: number };
 
 function addUp(days: Counters[]): Counters {
-  const sum: Counters = {};
+  const sum: Counters = Object.create(null);
   for (const day of days) for (const [field, n] of Object.entries(day)) sum[field] = (sum[field] ?? 0) + n;
   return sum;
 }
@@ -33,6 +32,8 @@ function group(sum: Counters, name: string): [string, number][] {
     .map(([field, n]): [string, number] => [field.slice(prefix.length), n])
     .sort((a, b) => b[1] - a[1]);
 }
+
+const named = (labels: Record<string, string>) => (value: string) => (Object.hasOwn(labels, value) ? labels[value] : value);
 
 const dayLabel = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", timeZone: "UTC" });
 const monthLabel = new Intl.DateTimeFormat("es-ES", { month: "short", year: "2-digit", timeZone: "UTC" });
@@ -47,33 +48,15 @@ function overTime(days: string[], counters: Counters[]): Row[] {
   return Array.from(rows, ([label, value]) => ({ label, value }));
 }
 
-const PAGE_NAMES: Record<string, string> = {
-  "/": "Inicio",
-  "/becas": "Buscador de becas",
-  "/oportunidades": "Todas las oportunidades",
-  "/guias": "Guías",
-  "/recursos": "Recursos",
-  "/historias": "Historias",
-  "/sobre-pam": "Sobre nosotros",
-  "/guardadas": "Becas guardadas",
-  "/trabajo": "Trabajo",
-  "/migracion": "Migración",
-  "/contacto": "Contacto",
-  "/prensa": "Prensa",
-  "/privacidad": "Privacidad",
-  "/aviso-legal": "Aviso legal",
-};
-
 export async function getReport(length: number) {
   const days = daysUntil(today(), length);
   // A year against the year before would mean reading two years on every visit to the panel.
   const previousDays = length > 90 ? [] : daysUntil(days[0], length + 1).slice(0, -1);
-  const [all, opportunities, countries, guides, stories] = await Promise.all([
+  const [all, opportunities, countries, pages] = await Promise.all([
     readDays([...previousDays, ...days]),
     getOpportunities(),
     getCountries(),
-    getGuides(),
-    getStories(),
+    getPages(),
   ]);
   const current = all.slice(previousDays.length);
   const sum = addUp(current);
@@ -86,12 +69,6 @@ export async function getReport(length: number) {
     value: sum[field] ?? 0,
     previous: comparable ? (previous[field] ?? 0) : undefined,
   });
-
-  const names: Record<string, string> = { ...PAGE_NAMES };
-  for (const o of opportunities) names[`/oportunidades/${o.slug}`] = o.title;
-  for (const c of countries) names[`/paises/${c.slug}`] = `País: ${c.name}`;
-  for (const g of guides) names[`/guias/${g.slug}`] = g.title;
-  for (const s of stories) names[`/historias/${s.slug}`] = s.headline;
 
   const grants: GrantRow[] = opportunities
     .map((o) => ({
@@ -120,13 +97,13 @@ export async function getReport(length: number) {
     timeline: overTime(days, current),
     grants,
     nationalities: rows("nacionalidad", nationalityName),
-    levels: rows("nivel", (v) => LEVEL_LABEL[v as keyof typeof LEVEL_LABEL] ?? v),
+    levels: rows("nivel", named(LEVEL_LABEL)),
     destinations: rows("destino", (v) => countryName.get(v) ?? v),
-    areas: rows("area", (v) => AREA_LABEL[v as keyof typeof AREA_LABEL] ?? v),
-    funding: rows("financiacion", (v) => FUNDING_LABEL[v as keyof typeof FUNDING_LABEL] ?? v),
+    areas: rows("area", named(AREA_LABEL)),
+    funding: rows("financiacion", named(FUNDING_LABEL)),
     countries: rows("pais", (v) => (v === "ZZ" ? "Sin identificar" : (regions.of(v) ?? v))),
     sources: rows("origen"),
     devices: rows("dispositivo", (v) => (v === "movil" ? "Móvil o tableta" : "Ordenador")),
-    pages: rows("pagina", (v) => names[v] ?? v),
+    pages: rows("pagina", (v) => pages.get(v) ?? v),
   };
 }

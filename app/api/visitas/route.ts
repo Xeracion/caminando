@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   if (!origin || !URL.canParse(origin) || new URL(origin).host !== request.headers.get("host")) return done();
   if (Number(request.headers.get("content-length") ?? Infinity) > MAX_BODY) return done();
-  if (isFlooding(request.headers, "visita", MAX_EVENTS)) return done();
+  if (isFlooding(request.headers, MAX_EVENTS)) return done();
   // Whoever is signed in to the panel is us, not a visitor.
   if (await hasSession()) return done();
 

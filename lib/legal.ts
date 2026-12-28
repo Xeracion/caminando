@@ -9,4 +9,4 @@ export const LEGAL_OWNER = {
 export const CONTACT_EMAIL = "hola@caminando.lat";
 
 /** Date of the last change to either text, as YYYY-MM-DD. */
-export const LEGAL_UPDATED = "2026-12-27";
+export const LEGAL_UPDATED = "2026-12-28";

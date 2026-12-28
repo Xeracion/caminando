@@ -49,7 +49,7 @@ function Change({ figure: { value, previous }, days }: { figure: Figure; days: n
 }
 
 function BarList({ title, note, rows, limit = 8 }: { title: string; note?: string; rows: Row[]; limit?: number }) {
-  const max = Math.max(1, ...rows.map((r) => r.value));
+  const max = rows.reduce((most, r) => Math.max(most, r.value), 1);
   const item = (row: Row) => (
     <li key={row.label} className="py-2">
       <div className="flex items-baseline justify-between gap-4">

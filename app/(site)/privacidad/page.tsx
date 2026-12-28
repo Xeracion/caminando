@@ -50,6 +50,10 @@ export default function PrivacidadPage() {
             esos datos en el momento y no los guarda en las estadísticas. Los totales se conservan sin un plazo fijo, y solo
             los ve el equipo de Caminando.lat.
           </p>
+          <p>
+            Ese equipo consulta los totales en una página con contraseña. Si alguien intenta entrar en ella, guardamos
+            durante diez minutos un código derivado de su dirección IP para frenar los accesos abusivos.
+          </p>
           <p>Base legal: nuestro interés legítimo en saber qué contenidos son útiles y mejorar la web.</p>
         </>
       ) : null}

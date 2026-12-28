@@ -14,7 +14,7 @@ function roundUp(n: number): number {
 
 export function VisitsChart({ rows }: { rows: Row[] }) {
   const [active, setActive] = useState<number>();
-  const max = roundUp(Math.max(...rows.map((r) => r.value)));
+  const max = roundUp(rows.reduce((most, r) => Math.max(most, r.value), 0));
   const last = rows.length - 1;
   const labelled = [0, Math.round(last / 2), last];
   const current = active === undefined ? undefined : rows[active];

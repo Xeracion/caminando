@@ -1,12 +1,11 @@
 import "server-only";
 import { getCountries } from "@/lib/data/countries";
-import { getGuides } from "@/lib/data/guides";
 import { getOpportunities } from "@/lib/data/opportunities";
-import { getStories } from "@/lib/data/stories";
-import { NATIONALITIES, nationalitySlug } from "@/lib/nationalities";
+import { NATIONALITIES, nationalityPath } from "@/lib/nationalities";
 import { AREA_LABEL, FUNDING_LABEL, LEVEL_LABEL } from "@/lib/types";
 import { today } from "./days";
 import type { StatsEvent } from "./events";
+import { getPages } from "./pages";
 import { addToDay } from "./store";
 
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|monitor|python|curl|wget/i;
@@ -43,52 +42,35 @@ function sourceOf(arrival: { referrer?: unknown; campaign?: unknown }, userAgent
     if (!/^[a-z0-9.-]{1,60}$/.test(host)) continue;
     const known = SOURCES.find(([pattern]) => pattern.test(host));
     if (known) return known[1];
-    if (host.includes(".")) return host.replace(/^www\./, "");
+    if (host.includes(".")) return "Otras webs";
   }
   return "Directo o sin datos";
 }
 
-/** Content pages must exist. Top-level ones only need the right shape, so new sections count without listing them here. */
-async function isRealPage(path: string): Promise<boolean> {
-  const [, section = "", slug, extra, ...rest] = path.split("/");
-  if (rest.length > 0) return false;
-  if (slug === undefined) return /^[a-z0-9-]{0,40}$/.test(section);
-  if (section === "becas" && slug === "para") return NATIONALITIES.some((n) => nationalitySlug(n.name) === extra);
-  if (extra !== undefined) return false;
-  const lists = {
-    oportunidades: getOpportunities,
-    paises: getCountries,
-    historias: getStories,
-    guias: getGuides,
+/** The counter for a filter from the site's own lists, or nothing if the browser sent something else. */
+async function filterField(filter: unknown): Promise<string | undefined> {
+  if (typeof filter !== "string") return undefined;
+  const options = {
+    nacionalidad: NATIONALITIES.map((n) => n.code),
+    nivel: Object.keys(LEVEL_LABEL),
+    area: Object.keys(AREA_LABEL),
+    financiacion: Object.keys(FUNDING_LABEL),
+    destino: (await getCountries()).map((c) => c.slug),
   };
-  if (!Object.hasOwn(lists, section)) return false;
-  return (await lists[section as keyof typeof lists]()).some((item) => item.slug === slug);
-}
-
-async function isRealFilter(filter: string): Promise<boolean> {
-  const [name, value] = filter.split(":");
-  switch (name) {
-    case "nacionalidad":
-      return NATIONALITIES.some((n) => n.code === value);
-    case "nivel":
-      return Object.hasOwn(LEVEL_LABEL, value);
-    case "area":
-      return Object.hasOwn(AREA_LABEL, value);
-    case "financiacion":
-      return Object.hasOwn(FUNDING_LABEL, value);
-    case "destino":
-      return (await getCountries()).some((c) => c.slug === value);
-    default:
-      return false;
+  for (const [name, values] of Object.entries(options)) {
+    const value = values.find((v) => filter === `${name}:${v}`);
+    if (value) return `${name}:${value}`;
   }
+  return undefined;
 }
 
+/** Counters an event adds to. Every one comes from a closed list, so requests can't create new ones. */
 async function toFields(event: StatsEvent, headers: Headers): Promise<string[]> {
   switch (event.type) {
     case "pagina": {
-      if (typeof event.path !== "string" || !(await isRealPage(event.path))) return [];
+      if (typeof event.path !== "string" || !(await getPages()).has(event.path)) return [];
       const fields = ["total:paginas", `pagina:${event.path}`];
-      const nationality = NATIONALITIES.find((n) => event.path === `/becas/para/${nationalitySlug(n.name)}`);
+      const nationality = NATIONALITIES.find((n) => event.path === nationalityPath(n.name));
       if (nationality) fields.push(`nacionalidad:${nationality.code}`);
       if (event.arrival) {
         const userAgent = headers.get("user-agent") ?? "";
@@ -104,9 +86,8 @@ async function toFields(event: StatsEvent, headers: Headers): Promise<string[]> 
     }
     case "busqueda": {
       if (!Array.isArray(event.filters)) return [];
-      const filters = [...new Set(event.filters.filter((f) => typeof f === "string"))].slice(0, 5);
-      const real = await Promise.all(filters.map(isRealFilter));
-      return filters.filter((_, i) => real[i]);
+      const fields = await Promise.all(event.filters.slice(0, 5).map(filterField));
+      return [...new Set(fields.filter((f) => f !== undefined))];
     }
     case "guardada":
     case "oficial": {

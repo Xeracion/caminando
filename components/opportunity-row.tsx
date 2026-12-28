@@ -3,6 +3,7 @@ import { CATEGORY_LABEL, FUNDING_LABEL, LEVEL_LABEL, type Country, type Opportun
 import { formatClosingDate, formatShortDate } from "@/lib/dates";
 import { getLifecycle, type LifecycleStatus } from "@/lib/lifecycle";
 import { SaveButton } from "./save-button";
+import { ShareLink } from "./share-link";
 import { RichSummary } from "./rich-summary";
 
 export const APPLY_LABEL: Record<OpportunityCategory, string> = {
@@ -35,7 +36,7 @@ export function StatusLabel({ opportunity }: { opportunity: Opportunity }) {
 }
 
 /** What the date column says: the deadline when there is one, the state of the call otherwise. */
-function dateColumn(o: Opportunity): { main: string; note?: string; urgent?: boolean } {
+function dateColumn(o: Opportunity): { main: string; note?: string; urgent?: boolean; days?: boolean } {
   if (o.category === "migracion") {
     return { main: "Guía", note: o.lastReviewed ? `Revisada el ${formatShortDate(o.lastReviewed)}` : undefined };
   }
@@ -43,8 +44,8 @@ function dateColumn(o: Opportunity): { main: string; note?: string; urgent?: boo
   // Only notes short enough to read as a caption; the rest wait in the detail page.
   const shortNote = o.deadlineNote && o.deadlineNote.length <= 48 ? o.deadlineNote : undefined;
   if (daysLeft !== undefined && o.closingDate) {
-    const note = daysLeft === 0 ? "Cierra hoy" : daysLeft === 1 ? "Cierra mañana" : `Quedan ${daysLeft} días`;
-    return { main: formatShortDate(o.closingDate), note, urgent: status === "por-cerrar" };
+    const note = daysLeft === 0 ? "Cierra hoy" : daysLeft === 1 ? "Cierra mañana" : `${daysLeft} días`;
+    return { main: formatShortDate(o.closingDate), note, urgent: status === "por-cerrar", days: daysLeft > 1 };
   }
   switch (status) {
     case "proxima":
@@ -80,17 +81,24 @@ export function OpportunityRow({
   const date = dateColumn(o);
 
   return (
-    <article className="group relative grid grid-cols-[5.25rem_minmax(0,1fr)] gap-x-3 border-t border-line py-5 sm:grid-cols-[9rem_minmax(0,1fr)_6.5rem] sm:gap-x-6 sm:py-6">
+    <article id={o.slug} className="group relative scroll-mt-24 grid grid-cols-[5.25rem_minmax(0,1fr)] gap-x-3 border-t border-line py-5 sm:grid-cols-[9rem_minmax(0,1fr)_6.5rem] sm:gap-x-6 sm:py-6">
       <div>
         <p className="font-data font-bold sm:font-display sm:text-[2rem] sm:font-medium sm:leading-none">{date.main}</p>
         {date.note ? (
           <p className={`mt-1 text-sm leading-snug sm:mt-2 ${date.urgent ? "font-semibold text-urgent-text" : "text-ink-muted"}`}>
+            {/* On phones the column only fits the number. */}
+            {date.days ? <span className="sr-only sm:not-sr-only">Quedan </span> : null}
             {date.note}
           </p>
         ) : null}
       </div>
 
       <div>
+        {o.funding === "completa" ? (
+          <p className="mb-1.5">
+            <span className="bg-sun px-2 py-0.5 text-sm font-bold text-navy-deep">{FUNDING_LABEL.completa}</span>
+          </p>
+        ) : null}
         <Heading className="text-[1.35rem] font-medium leading-[1.15] sm:text-[1.7rem]">
           <Link
             href={`/oportunidades/${o.slug}`}
@@ -128,7 +136,12 @@ export function OpportunityRow({
           {VIEW_LABEL[o.category]}
         </span>
         {o.category === "beca" ? (
-          <SaveButton slug={o.slug} title={o.title} className="relative z-10 -ml-1 mt-1 px-1 py-1.5 text-sm sm:ml-0 sm:w-full sm:justify-center" />
+          <div className="relative z-10 -ml-1 mt-1 flex gap-x-5 text-sm sm:ml-0 sm:flex-col sm:items-center">
+            <SaveButton slug={o.slug} title={o.title} className="px-1 py-2.5 sm:py-1.5" />
+            <ShareLink slug={o.slug} title={o.title} className="px-1 py-2.5 sm:py-1.5">
+              Compartir
+            </ShareLink>
+          </div>
         ) : null}
       </div>
     </article>

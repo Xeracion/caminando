@@ -4,10 +4,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { toPlainText } from "@portabletext/react";
 import { APPLY_LABEL, OpportunityRow, StatusLabel } from "@/components/opportunity-row";
+import { BackToResults } from "@/components/back-to-results";
+import { Newsletter } from "@/components/newsletter";
 import { NextSteps } from "@/components/next-steps";
 import { PageHeader } from "@/components/page-header";
 import { PamNote } from "@/components/pam-note";
 import { SaveButton } from "@/components/save-button";
+import { ShareLink } from "@/components/share-link";
 import { RichSummary } from "@/components/rich-summary";
 import { getOpportunities, getOpportunity } from "@/lib/data/opportunities";
 import { getCountries, getCountry } from "@/lib/data/countries";
@@ -109,10 +112,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
       <PageHeader
         eyebrow={
           <>
-            <Link href={hubPath} className="font-semibold text-paper underline-offset-4 hover:underline">
-              <span aria-hidden="true">← </span>
-              {HUB_NAME[o.category]}
-            </Link>
+            <BackToResults slug={o.slug} fallbackHref={hubPath} fallbackLabel={HUB_NAME[o.category]} />
             <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1">
               {country ? (
                 <Link href={`/paises/${country.slug}`} className="inline-block underline-offset-4 first-letter:uppercase hover:underline">
@@ -177,6 +177,9 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
             {o.category === "beca" ? (
               <div className="mt-2 flex flex-wrap gap-x-6">
                 <SaveButton slug={o.slug} title={o.title} className="py-3" />
+                <ShareLink slug={o.slug} title={o.title} className="py-3">
+                  Compartir
+                </ShareLink>
                 {!closed && o.closingDate ? (
                   <a
                     href={`/oportunidades/${o.slug}/calendario`}
@@ -232,6 +235,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
           </section>
         ) : null}
       </div>
+      {o.category === "beca" ? <Newsletter compact /> : null}
     </main>
   );
 }

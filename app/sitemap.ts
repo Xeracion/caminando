@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site";
 import type { MetadataRoute } from "next";
 import { getCountries } from "@/lib/data/countries";
 import { getStories } from "@/lib/data/stories";
@@ -5,7 +6,6 @@ import { getGuides } from "@/lib/data/guides";
 import { NATIONALITIES, nationalityPath } from "@/lib/nationalities";
 import { getOpportunities } from "@/lib/data/opportunities";
 
-const SITE_URL = "https://caminando.lat";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [countries, stories, opportunities, guides] = await Promise.all([

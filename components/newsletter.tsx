@@ -3,7 +3,22 @@ import { getAccessibleExternalLinkProps } from "@/lib/a11y";
 import { isNewsletterEnabled } from "@/lib/newsletter";
 import { CAMINANDO_INSTAGRAM } from "@/lib/pam-guerrero";
 
-export function Newsletter({ title, body }: { title?: string; body?: string }) {
+/** `compact` is the shorter invitation at the end of the grant pages; it stays out while there is no newsletter. */
+export function Newsletter({ title, body, compact = false }: { title?: string; body?: string; compact?: boolean }) {
+  if (compact) {
+    return isNewsletterEnabled ? (
+      <section className="border-t border-line">
+        <div className="mx-auto grid max-w-page gap-x-16 px-6 py-14 lg:grid-cols-2 lg:py-16">
+          <div>
+            <h2 className="text-3xl font-medium sm:text-4xl">Que la próxima beca te llegue al correo</h2>
+            <p className="mt-3 text-lg text-ink-muted">Una oportunidad nueva cada semana. Puedes darte de baja cuando quieras.</p>
+          </div>
+          <NewsletterForm className="mt-6 lg:mt-1" />
+        </div>
+      </section>
+    ) : null;
+  }
+
   return (
     <section id="newsletter" className="mx-auto max-w-page px-6 py-20 sm:py-28">
       {isNewsletterEnabled ? (

@@ -1,13 +1,23 @@
 import Link from "next/link";
 import { getCountries } from "@/lib/data/countries";
+import { getOpportunities } from "@/lib/data/opportunities";
 import { getSiteSettings } from "@/lib/data/site-settings";
 import { isNewsletterEnabled } from "@/lib/newsletter";
 import { PAM_GUERRERO_WEBSITE, CAMINANDO_INSTAGRAM } from "@/lib/pam-guerrero";
 import { getAccessibleExternalLinkProps } from "@/lib/a11y";
+import { isActiveOrClosing } from "@/lib/lifecycle";
+import type { OpportunityCategory } from "@/lib/types";
 import { InstagramIcon } from "./instagram-icon";
 
 export async function SiteFooter() {
-  const [countries, settings] = await Promise.all([getCountries(), getSiteSettings()]);
+  const [countries, opportunities, settings] = await Promise.all([getCountries(), getOpportunities(), getSiteSettings()]);
+  const current = opportunities.filter((o) => isActiveOrClosing(o));
+  const has = (category: OpportunityCategory) => current.some((o) => o.category === category);
+  const calls = (slug: string) => current.filter((o) => o.countrySlug === slug).length;
+  const topCountries = countries
+    .filter((c) => c.slug !== "varios-paises")
+    .sort((a, b) => calls(b.slug) - calls(a.slug))
+    .slice(0, 5);
 
   return (
     <footer className="border-t border-line bg-paper">
@@ -17,7 +27,7 @@ export async function SiteFooter() {
             <h3 className="font-body text-sm font-semibold">
               Oportunidades
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-3 text-sm [&_a]:inline-block [&_a]:py-1.5">
               <li>
                 <Link href="/oportunidades" className="hover:text-navy-light">
                   Directorio completo
@@ -28,23 +38,27 @@ export async function SiteFooter() {
                   Becas
                 </Link>
               </li>
-              <li>
-                <Link href="/trabajo" className="hover:text-navy-light">
-                  Trabajo
-                </Link>
-              </li>
-              <li>
-                <Link href="/migracion" className="hover:text-navy-light">
-                  Migración
-                </Link>
-              </li>
+              {has("trabajo") ? (
+                <li>
+                  <Link href="/trabajo" className="hover:text-navy-light">
+                    Trabajo
+                  </Link>
+                </li>
+              ) : null}
+              {has("migracion") ? (
+                <li>
+                  <Link href="/migracion" className="hover:text-navy-light">
+                    Migración
+                  </Link>
+                </li>
+              ) : null}
             </ul>
           </div>
 
           <div>
             <h3 className="font-body text-sm font-semibold">Países</h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {countries.slice(0, 5).map((c) => (
+            <ul className="mt-3 text-sm [&_a]:inline-block [&_a]:py-1.5">
+              {topCountries.map((c) => (
                 <li key={c.slug}>
                   <Link href={`/paises/${c.slug}`} className="hover:text-navy-light">
                     {c.name}
@@ -56,7 +70,7 @@ export async function SiteFooter() {
 
           <div>
             <h3 className="font-body text-sm font-semibold">Aprende</h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-3 text-sm [&_a]:inline-block [&_a]:py-1.5">
               <li>
                 <Link href="/guias" className="hover:text-navy-light">
                   Guías
@@ -84,7 +98,7 @@ export async function SiteFooter() {
 
           <div>
             <h3 className="font-body text-sm font-semibold">Compañía</h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-3 text-sm [&_a]:inline-block [&_a]:py-1.5">
               <li>
                 <Link href="/sobre-pam" className="hover:text-navy-light">
                   Sobre nosotros

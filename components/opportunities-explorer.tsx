@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { OpportunityRow } from "./opportunity-row";
 import { RouteProgress } from "./route-progress";
-import { findSimilarActive, isActiveOrClosing, sortByUrgency } from "@/lib/lifecycle";
+import { rememberResults } from "@/lib/last-results";
+import { findSimilarActive, isActiveOrClosing, isSingleNationality, sortByUrgency } from "@/lib/lifecycle";
 import { NATIONALITIES, nationalityName } from "@/lib/nationalities";
 import {
   filtersToQuery,
@@ -14,6 +15,7 @@ import {
   type FilterKey,
   type Filters,
 } from "@/lib/search";
+import { asksForField } from "@/lib/search-terms";
 import {
   AREA_LABEL,
   CATEGORY_LABEL,
@@ -33,9 +35,16 @@ const toOptions = (labels: Record<string, string>): Option[] =>
 /** Facets that only becas carry; dropped when another category is selected. */
 const GRANT_ONLY: FilterKey[] = ["nacionalidad", "nivel", "area", "financiacion"];
 
+/** On the route, the filters that are in view without opening the panel. */
+const SHOWN_ELSEWHERE = new Set<FilterKey>(["nacionalidad", "nivel", "pais", "area"]);
+
 const PAGE_SIZE = 20;
 /** On the route, a first handful that can be read whole before "Qué hacer ahora". */
 const ROUTE_PAGE_SIZE = 6;
+/** How many rows are open, in the address so that coming back to the list finds them again. */
+const SHOWN_PARAM = "ver";
+
+const QUICK = "h-11 border-[1.5px] border-navy font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-navy-light";
 
 type Props = {
   opportunities: Opportunity[];
@@ -54,19 +63,25 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
   const [panelOpen, setPanelOpen] = useState(false);
   const [visaOnly, setVisaOnly] = useState(false);
   const [remoteOnly, setRemoteOnly] = useState(false);
-  const [visible, setVisible] = useState(nextSteps ? ROUTE_PAGE_SIZE : PAGE_SIZE);
+  const pageSize = nextSteps ? ROUTE_PAGE_SIZE : PAGE_SIZE;
+  const [visible, setVisible] = useState(() => Math.max(pageSize, Number(searchParams.get(SHOWN_PARAM)) || 0));
   const [showUnconfirmed, setShowUnconfirmed] = useState(false);
 
   const category = lockedCategory ?? filters.categoria;
   const countryBySlug = useMemo(() => new Map(countries.map((c) => [c.slug, c])), [countries]);
 
-  function apply(next: Filters) {
+  function apply(next: Filters, shown = pageSize) {
     setFilters(next);
-    setVisible(nextSteps ? ROUTE_PAGE_SIZE : PAGE_SIZE);
-    const query = filtersToQuery(next);
+    setVisible(shown);
+    const query = [filtersToQuery(next), shown > pageSize ? `${SHOWN_PARAM}=${shown}` : ""].filter(Boolean).join("&");
     // Keeps the URL shareable without asking the server for the page again.
     window.history.replaceState(null, "", query ? `${pathname}?${query}` : pathname);
   }
+
+  useEffect(() => {
+    const query = searchParams.toString();
+    rememberResults(query ? `${pathname}?${query}` : pathname);
+  }, [pathname, searchParams]);
 
   function setFilter(key: FilterKey, value: string) {
     const next = { ...filters, [key]: value || undefined };
@@ -80,10 +95,29 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
     apply({});
   }
 
-  const { matches, unconfirmed } = useMemo(() => {
+  const { matches, unconfirmed, suggestions, byArea } = useMemo(() => {
     const pool = opportunities.filter((o) => (!visaOnly || o.visaSponsorship) && (!remoteOnly || o.remote));
     const result = searchOpportunities(pool, countries, { ...filters, categoria: category });
-    return { matches: sortByUrgency(result.matches), unconfirmed: sortByUrgency(result.unconfirmed) };
+    // What names the search goes first. Then, for someone who hasn't said where
+    // they are from, what is open to more than one country.
+    const rank = (o: Opportunity) =>
+      (filters.q && !result.named.has(o) ? 2 : 0) + (!filters.nacionalidad && isSingleNationality(o) ? 1 : 0);
+    const order = (list: Opportunity[]) => sortByUrgency(list).sort((a, b) => rank(a) - rank(b));
+
+    let suggestions: Opportunity[] = [];
+    if (result.matches.length + result.unconfirmed.length === 0) {
+      const { nacionalidad, nivel } = filters;
+      for (const wider of [{ ...filters, q: undefined }, { nacionalidad, nivel }, {}]) {
+        suggestions = order(searchOpportunities(pool, countries, { ...wider, categoria: category }).matches).slice(0, ROUTE_PAGE_SIZE);
+        if (suggestions.length > 0) break;
+      }
+    }
+    return {
+      matches: order(result.matches),
+      unconfirmed: order(result.unconfirmed),
+      suggestions,
+      byArea: asksForField(filters.q) && result.matches.some((o) => !result.named.has(o)),
+    };
   }, [opportunities, countries, filters, category, visaOnly, remoteOnly]);
 
   const fields = useMemo(() => {
@@ -145,6 +179,66 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
     />
   );
 
+  const fullFunding = useMemo(
+    () => searchOpportunities(opportunities, countries, { ...filters, categoria: category, financiacion: "completa" }).matches.length,
+    [opportunities, countries, filters, category],
+  );
+  const fullOnly = filters.financiacion === "completa";
+
+  const quickFilters = (
+    <div className="flex flex-wrap gap-2">
+      {fullFunding > 0 || fullOnly ? (
+        <button
+          type="button"
+          aria-pressed={fullOnly}
+          onClick={() => setFilter("financiacion", fullOnly ? "" : "completa")}
+          className={`${QUICK} cursor-pointer px-3 ${fullOnly ? "bg-navy text-paper" : "hover:bg-surface-2"}`}
+        >
+          Beca completa ({fullFunding})
+        </button>
+      ) : null}
+      {fields
+        .filter((f) => f.key === "pais" || f.key === "area")
+        .map((f) => {
+          const label = f.key === "pais" ? "Destino" : "Área";
+          const chosen = f.options.find((o) => o.value === filters[f.key])?.label;
+          return (
+            <div key={f.key} className={`${QUICK} relative flex items-center gap-2 px-3 ${chosen ? "bg-navy text-paper" : "hover:bg-surface-2"}`}>
+              {/* The select covers the button, so it keeps the width of its label and not of the longest option. */}
+              <span aria-hidden="true" className="max-w-40 truncate">
+                {chosen ?? label}
+              </span>
+              <span aria-hidden="true" className="text-xs">
+                ▾
+              </span>
+              <select
+                aria-label={f.label}
+                value={filters[f.key] ?? ""}
+                onChange={(e) => setFilter(f.key, e.target.value)}
+                className="absolute inset-0 w-full cursor-pointer text-base text-ink opacity-0"
+              >
+                <option value="">{f.any}</option>
+                {f.options.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          );
+        })}
+      <button
+        type="button"
+        onClick={() => setPanelOpen((open) => !open)}
+        aria-expanded={panelOpen}
+        aria-controls="explorer-filters"
+        className={`${QUICK} cursor-pointer px-3 hover:bg-surface-2`}
+      >
+        {panelOpen ? "Cerrar" : "Buscar y más filtros"}
+      </button>
+    </div>
+  );
+
   const searchField = (
     <div>
       <label htmlFor="explorer-q" className="text-sm font-semibold">
@@ -155,15 +249,17 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
         type="search"
         value={filters.q ?? ""}
         onChange={(e) => setFilter("q", e.target.value)}
-        placeholder="Universidad, programa…"
+        placeholder="Carrera, universidad…"
         className="mt-1.5 w-full border border-line-strong bg-paper px-3 py-3 text-base placeholder:text-ink-muted"
       />
     </div>
   );
 
+  // On the route, destination and area are always in view above the list.
+  const panelFields = nextSteps ? fields.filter((f) => f.key !== "pais" && f.key !== "area") : fields;
   const filterFields = (
     <>
-      {fields.map((f) => (
+      {panelFields.map((f) => (
         <div key={f.key}>
           <label htmlFor={`filter-${f.key}`} className="text-sm font-semibold">
             {f.label}
@@ -227,8 +323,8 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
     </>
   );
 
-  // The route header already shows, and lets you change, these two.
-  const shownChips = nextSteps ? activeChips.filter((c) => c.key !== "nacionalidad" && c.key !== "nivel") : activeChips;
+  // The route header and the quick filters already show, and let you change, the rest.
+  const shownChips = nextSteps ? activeChips.filter((c) => !SHOWN_ELSEWHERE.has(c.key) && !(c.key === "financiacion" && fullOnly)) : activeChips;
   const chips = (
     <>
       {shownChips.map((chip) => (
@@ -254,13 +350,18 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
   const next = Math.min(remaining, PAGE_SIZE);
   const results = (
     <>
+      {byArea ? (
+        <p className="pb-4 text-ink-muted">
+          Incluye becas de tu área que no nombran “{filters.q}”. Confirma en cada una que admita tu carrera.
+        </p>
+      ) : null}
       {matches.slice(0, visible).map(renderRow)}
 
       {remaining > 0 ? (
         <p className="border-t border-line pt-5">
           <button
             type="button"
-            onClick={() => setVisible((n) => n + PAGE_SIZE)}
+            onClick={() => apply(filters, visible + PAGE_SIZE)}
             className="cursor-pointer py-1 font-semibold text-navy-light underline underline-offset-4"
           >
             {next === remaining ? (next === 1 ? "Ver la que falta" : `Ver las otras ${next}`) : `Ver ${next} más`}
@@ -268,18 +369,20 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
         </p>
       ) : null}
 
-      {matches.length === 0 ? (
-        <div className="border-t border-line py-12">
+      {matches.length + unconfirmed.length === 0 ? (
+        <div className="border-t border-line py-10">
           <p className="font-display text-2xl">
             {hasFilters
-              ? "Ninguna convocatoria cumple todos esos filtros."
+              ? "No encontramos nada con esa búsqueda."
               : "Todavía no hay convocatorias publicadas aquí."}
           </p>
           {hasFilters ? (
-            <p className="mt-2 max-w-lg text-ink-muted">Quita alguno o consulta también las convocatorias cerradas.</p>
+            <p className="mt-2 max-w-lg text-ink-muted">Prueba con otra palabra o quita algún filtro.{suggestions.length > 0 ? " Mientras tanto, mira estas:" : ""}</p>
           ) : null}
         </div>
       ) : null}
+
+      {suggestions.map(renderRow)}
 
       {unconfirmed.length > 0 && !(showUnconfirmed || matches.length === 0) ? (
         <p className="mt-3 text-ink-muted">
@@ -322,18 +425,9 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
         <RouteProgress filters={filters} total={matches.length} />
         <div className="mx-auto grid max-w-page gap-x-20 px-6 pt-6 lg:grid-cols-[minmax(0,1fr)_21.875rem] lg:pt-11">
           <div>
-            <div className="flex flex-wrap items-center justify-between gap-x-6 pb-4">
-              <p className="hidden text-ink-muted sm:block">Primero, las que tienen la fecha más cerca</p>
+            <div className="pb-5">
+              {quickFilters}
               <div className="sr-only">{count}</div>
-              <button
-                type="button"
-                onClick={() => setPanelOpen((open) => !open)}
-                aria-expanded={panelOpen}
-                aria-controls="explorer-filters"
-                className="cursor-pointer py-1.5 font-semibold text-navy-light underline underline-offset-4"
-              >
-                {panelOpen ? "Cerrar los filtros" : "Filtrar por destino, área o palabra"}
-              </button>
             </div>
             <div id="explorer-filters" hidden={!panelOpen} className="mb-6 bg-surface-2 p-6">
               <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
@@ -348,12 +442,9 @@ export function OpportunitiesExplorer({ opportunities, countries, lockedCategory
           {/* On phones the way forward stays in reach until the steps themselves come into view. */}
           <a
             href="#que-hacer"
-            className="sticky bottom-0 z-20 -mx-6 mt-8 flex items-center justify-between bg-sun px-6 py-3.5 leading-snug text-navy-deep lg:hidden"
+            className="sticky bottom-0 z-20 -mx-6 mt-8 flex items-center justify-between bg-sun px-6 py-3 leading-snug text-navy-deep lg:hidden"
           >
-            <span>
-              <strong className="block text-lg">Qué hacer ahora</strong>
-              Elige tres o cuatro y pide tus documentos
-            </span>
+            <strong className="text-lg">Qué hacer ahora</strong>
             <span aria-hidden="true" className="text-2xl font-bold">
               ↓
             </span>

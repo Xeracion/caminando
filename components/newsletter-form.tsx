@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
-export function NewsletterForm() {
+export function NewsletterForm({ className = "mt-8" }: { className?: string }) {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -20,14 +20,14 @@ export function NewsletterForm() {
 
   if (state === "done") {
     return (
-      <p role="status" className="mt-8 max-w-lg text-lg font-semibold">
+      <p role="status" className={`${className} max-w-lg text-lg font-semibold`}>
         Falta un paso: abre el correo que te enviamos y confirma tu suscripción. Si no lo ves, mira en spam.
       </p>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-8 max-w-lg">
+    <form onSubmit={handleSubmit} className={`${className} max-w-lg`}>
       <div className="flex flex-col gap-3 sm:flex-row">
         <label htmlFor="newsletter-email" className="sr-only">
           Correo electrónico

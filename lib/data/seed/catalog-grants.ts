@@ -6306,6 +6306,30 @@ const entries: Entry[] = [
     sourceName: "Brunel University London",
     lastVerified: "2026-12-28",
   },
+  {
+    slug: "babson-global-scholars-2027",
+    countrySlug: "estados-unidos",
+    title: "Global Scholars de Babson College 2027",
+    summary: "Matrícula completa durante los cuatro años del grado para estudiantes internacionales con necesidad económica.",
+    levels: ["pregrado"],
+    fundingNote: "Matrícula completa durante cuatro años. Con más necesidad, también ayuda para vivir",
+    openToLatam: true,
+    closingDate: "2027-02-01",
+    deadlineNote: "Es la fecha del CSS PROFILE en Regular Decision. En Early Decision es el 15 de noviembre.",
+    benefits: [
+      "Si tu necesidad económica es mayor, ayudas adicionales para alojamiento y comida, libros, seguro médico y viaje.",
+    ],
+    requirements: [
+      "Solicitar la admisión por Early Decision o Regular Decision.",
+      "Demostrar necesidad económica. Pedir ayuda se tiene en cuenta en la admisión.",
+    ],
+    documents: [
+      "Formulario CSS PROFILE, en la web de College Board.",
+    ],
+    officialUrl: "https://www.babson.edu/tuition-and-financial-aid/undergraduate/financial-aid/financial-aid-for-international-students/global-scholars-program/",
+    sourceName: "Babson College",
+    lastVerified: "2026-12-27",
+  },
 ];
 
 export const catalogGrants: Opportunity[] = entries.map((e) => ({

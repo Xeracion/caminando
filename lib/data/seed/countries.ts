@@ -251,7 +251,7 @@ export const countries: Country[] = [
     slug: "taiwan",
     name: "Taiwán",
     region: "Asia",
-    tagline: "Investigación sobre Asia en chino o en inglés",
+    tagline: "Estancias de investigación sobre Taiwán y el sudeste asiático.",
   },
   {
     slug: "turquia",

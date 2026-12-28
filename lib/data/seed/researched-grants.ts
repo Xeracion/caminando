@@ -66,6 +66,7 @@ const grants: (Omit<Opportunity, "summary"> & { summary: string })[] = [
       "Crédito para que profesionales colombianos cursen posgrados en el exterior. Una parte se condona como beca al terminar los estudios y volver a Colombia.",
     level: "Maestría, doctorado y especialización en salud",
     levels: ["maestria", "doctorado"],
+    areas: ["todas"],
     funding: "parcial",
     fundingNote: "Crédito de hasta 50.000 USD, con parte condonable",
     nationalities: ["CO"],
@@ -81,7 +82,7 @@ const grants: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     officialUrl: "https://sites.colfuturo.org/links/Reglamento_2026/20260618reglamentopcb2026v3.pdf",
     sourceName: "COLFUTURO, reglamento 2026",
     sourceTier: "B",
-    lastVerified: "2026-12-26",
+    lastVerified: "2026-12-28",
   },
   {
     slug: "knight-hennessy-scholars-2027",

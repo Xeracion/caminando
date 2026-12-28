@@ -5,5 +5,8 @@ export const LEGAL_OWNER = {
   email: "hola@pamguerrero.com",
 };
 
+/** Public inbox of the site, for press, collaborations and support. */
+export const CONTACT_EMAIL = "hola@caminando.lat";
+
 /** Date of the last change to either text, as YYYY-MM-DD. */
 export const LEGAL_UPDATED = "2026-12-27";

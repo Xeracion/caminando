@@ -26,6 +26,12 @@ export const countries: Country[] = [
     tagline: "Una universidad internacional en Viena con becas en todos los niveles.",
   },
   {
+    slug: "azerbaiyan",
+    name: "Azerbaiyán",
+    region: "Asia",
+    tagline: "Beca del Gobierno para grado, maestría y doctorado.",
+  },
+  {
     slug: "belgica",
     name: "Bélgica",
     region: "Europa",
@@ -72,6 +78,12 @@ export const countries: Country[] = [
     name: "Dinamarca",
     region: "Europa",
     tagline: "Matrícula y ayuda mensual del Estado danés en algunas maestrías.",
+  },
+  {
+    slug: "egipto",
+    name: "Egipto",
+    region: "África",
+    tagline: "Posgrados en inglés con beca en El Cairo.",
   },
   {
     slug: "emiratos-arabes-unidos",
@@ -158,10 +170,22 @@ export const countries: Country[] = [
     tagline: "Maestrías financiadas por su programa de cooperación técnica.",
   },
   {
+    slug: "malta",
+    name: "Malta",
+    region: "Europa",
+    tagline: "Cursos de inglés con alojamiento.",
+  },
+  {
     slug: "mexico",
     name: "México",
     region: "Norteamérica",
     tagline: "Becas nacionales de posgrado y convenios con universidades.",
+  },
+  {
+    slug: "noruega",
+    name: "Noruega",
+    region: "Europa",
+    tagline: "Becas de maestría para expedientes muy altos.",
   },
   {
     slug: "nueva-zelanda",
@@ -222,6 +246,12 @@ export const countries: Country[] = [
     name: "Tailandia",
     region: "Asia",
     tagline: "Posgrados en inglés con descuento de matrícula para cualquier nacionalidad.",
+  },
+  {
+    slug: "taiwan",
+    name: "Taiwán",
+    region: "Asia",
+    tagline: "Estancias de investigación sobre Taiwán y el sudeste asiático.",
   },
   {
     slug: "turquia",

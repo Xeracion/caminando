@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LegalPage, OwnerDetails } from "@/components/legal-page";
 import { LEGAL_OWNER } from "@/lib/legal";
 import { isNewsletterEnabled } from "@/lib/newsletter";
+import { isStatsEnabled } from "@/lib/stats/store";
 
 export const metadata: Metadata = {
   title: "Política de privacidad",
@@ -13,8 +14,8 @@ export const metadata: Metadata = {
 export default function PrivacidadPage() {
   // The newsletter is described only while the form is really there.
   const describesNewsletter = isNewsletterEnabled;
-  // Becomes isStatsEnabled when lib/stats is merged, so this appears once visits are really counted.
-  const describesStats: boolean = false;
+  // Appears only while visits are really counted.
+  const describesStats = isStatsEnabled;
 
   return (
     <LegalPage
@@ -45,9 +46,13 @@ export default function PrivacidadPage() {
           </p>
           <p>
             Solo guardamos totales por día, que no permiten saber qué hizo cada persona. Para obtenerlos, el servidor
-            deduce el país a partir de la dirección IP y lee el tipo de dispositivo que indica tu navegador. Usa esos
-            datos en el momento y no los guarda en las estadísticas. Los totales se conservan sin un plazo fijo, y solo
+            deduce el país a partir de la dirección IP y lee el dispositivo y la aplicación que indica tu navegador. Usa
+            esos datos en el momento y no los guarda en las estadísticas. Los totales se conservan sin un plazo fijo, y solo
             los ve el equipo de Caminando.lat.
+          </p>
+          <p>
+            Ese equipo consulta los totales en una página con contraseña. Si alguien intenta entrar en ella, guardamos
+            durante diez minutos un código derivado de su dirección IP para frenar los accesos abusivos.
           </p>
           <p>Base legal: nuestro interés legítimo en saber qué contenidos son útiles y mejorar la web.</p>
         </>

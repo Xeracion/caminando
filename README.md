@@ -35,6 +35,9 @@ Abre [http://localhost:3000](http://localhost:3000).
 - **Boletín** (`lib/newsletter.ts`): funciona con Kit y necesita `KIT_API_KEY`.
 - **Privacidad y aviso legal** (`lib/legal.ts`): describen solo lo que la web
   hace. Si cambia lo que se recoge, cambian en el mismo despliegue.
+- **Estadísticas** (`lib/stats/`, panel en `/estadisticas`): contadores por día en
+  Redis, sin cookies ni datos de cada visita. Se activan con `KV_REST_API_URL`,
+  `KV_REST_API_TOKEN` y `STATS_PASSWORD`.
 - **Arquitectura SEO**: metadata por página, `sitemap.ts`/`robots.ts`,
   `generateStaticParams` para hubs de país, JSON-LD (Organization,
   BreadcrumbList) y URLs de filtros con `canonical` hacia la versión limpia.

@@ -5,8 +5,8 @@ import { isFlooding } from "@/lib/stats/throttle";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** Only letters: the name goes into an email, which must not carry anyone else's message or links. */
-const NAME = /^\p{L}[\p{L}\p{M}' -]{0,39}$/u;
+/** Up to three words of letters: the name goes into an email, which must not carry anyone else's message or links. */
+const NAME = /^(?=.{1,30}$)\p{L}[\p{L}\p{M}'-]*(?: \p{L}[\p{L}\p{M}'-]*){0,2}$/u;
 
 type Body = { email?: unknown; website?: unknown; name?: unknown; profile?: unknown };
 

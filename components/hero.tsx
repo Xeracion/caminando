@@ -16,10 +16,10 @@ export async function Hero() {
         <div className="flex items-center justify-between gap-12">
           <div>
             <h1 className="max-w-[46rem] text-[2.9rem] font-medium leading-none tracking-[-0.025em] sm:text-7xl lg:text-[5.75rem] lg:leading-[0.98]">
-              {settings.heroHeadline || "Deja de buscar en un mar de becas"}
+              {settings.heroHeadline || "Deja de dar vueltas"}
             </h1>
-            <p className="mt-5 max-w-[36rem] text-lg leading-normal text-paper/85 sm:mt-7 sm:text-xl">
-              {settings.heroSubheadline || "Te doy las que son específicamente para ti."}
+            <p className="mt-5 max-w-[36rem] text-balance font-display text-[1.75rem] leading-[1.15] text-sun sm:mt-6 sm:text-4xl">
+              {settings.heroSubheadline || "Te llevo a las becas que son para ti"}
             </p>
           </div>
           {settings.heroImageUrl ? (
@@ -32,7 +32,7 @@ export async function Hero() {
           ) : null}
         </div>
         <div className="mt-8 sm:mt-12">
-          <h2 className="mb-3 text-2xl font-medium sm:text-3xl">Cuéntame de ti</h2>
+          <h2 className="mb-3 font-body text-lg font-semibold">Cuéntame de ti</h2>
           <ProfileForm />
         </div>
         <p className="mt-6">

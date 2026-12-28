@@ -45,7 +45,7 @@ export function NewsletterForm({ className = "mt-8", profile }: { className?: st
               id={`${id}-name`}
               name="name"
               required
-              maxLength={40}
+              maxLength={30}
               autoComplete="given-name"
               placeholder="Tu nombre"
               className={FIELD}

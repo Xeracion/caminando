@@ -2,6 +2,8 @@ import type { Opportunity } from "../../types";
 import { textToBlocks } from "../../portable-text";
 
 const VERIFIED = "2026-12-27";
+/** Entries checked again for Pam's Reels. */
+const REELS_CHECK = "2026-12-28";
 
 /** Shared by the calls whose official page doesn't publish a deadline. */
 const UNCONFIRMED_DEADLINE =
@@ -24,7 +26,12 @@ const open: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     level: "Pregrado, Maestría, Diplomado y formación por experiencia profesional",
     levels: ["pregrado", "maestria", "curso"],
     areas: ["ingenieria", "sociales", "negocios", "artes", "derecho"],
-    fundingNote: "Porcentaje de cobertura no especificado",
+    fundingNote: "100 % en el curso de inteligencia artificial y del 50 % al 80 % en los demás programas",
+    benefits: [
+      "Inteligencia artificial: hasta 500 becas que cubren el valor total del curso, con materiales y certificado digital.",
+      "Pregrado, maestría y reconocimiento de experiencia: del 50 % al 80 % del programa, solo si se reúnen al menos 100 estudiantes.",
+      "Todo es en línea. No cubre conexión a internet, equipos ni manutención.",
+    ],
     deadlineNote: UNCONFIRMED_DEADLINE,
     requirements: ["Ser parte de la comunidad ecuatoriana residente en España."],
     documents: [
@@ -39,7 +46,7 @@ const open: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     sourceName: "Universidad Metropolitana del Ecuador (UMET)",
     nationalities: ["EC"],
     sourceTier: "B",
-    lastVerified: VERIFIED,
+    lastVerified: REELS_CHECK,
   },
   {
     slug: "beca-del-82-para-maestrias-virtuales-para-mujeres-ecuatorianas",
@@ -69,6 +76,38 @@ const open: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     lastVerified: VERIFIED,
   },
   {
+    slug: "beca-emprendimiento-formato-educativo-ecuatorianos-en-espana",
+    category: "beca",
+    countrySlug: "espana",
+    title: "400 becas para un máster en línea, con o sin título universitario",
+    summary:
+      "Formato Educativo Escuela de Negocios, con la Embajada del Ecuador en España, ofrece 400 becas para estudiar un máster en línea de 12 meses. También puedes entrar sin título universitario si demuestras experiencia profesional.",
+    level: "Maestría (título propio, no oficial)",
+    levels: ["maestria"],
+    areas: ["negocios"],
+    funding: "parcial",
+    fundingNote: "Pagas 800 € sin título universitario o 900 € con título",
+    closingDate: "2027-11-17",
+    deadlineNote: "Hay tres inicios: 1 de marzo, 26 de julio y 29 de noviembre de 2027.",
+    benefits: [
+      "Sin título universitario: beca del 79 %. El precio baja de 3.850 € a 800 €.",
+      "Con título universitario: beca del 77 %. El precio baja de 3.850 € a 900 €.",
+      "Más de 50 especialidades, en línea, y pago en 12 meses.",
+    ],
+    requirements: [
+      "Ser ecuatoriano o ecuatoriana y residir en España, o ser de segunda generación.",
+      "Tener más de 22 años.",
+      "Tener título universitario o experiencia profesional que puedas acreditar.",
+    ],
+    documents: ["Currículum."],
+    applicationUrl: "https://www.formatoedu.com/inscripciones-beca-emprendimiento-ecuador/",
+    officialUrl: "https://www.formatoedu.com/inscripciones-beca-emprendimiento-ecuador/",
+    sourceName: "Formato Educativo Escuela de Negocios",
+    nationalities: ["EC"],
+    sourceTier: "B",
+    lastVerified: REELS_CHECK,
+  },
+  {
     slug: "1-000-becas-unemi-posgrados-para-ecuatorianos-as-en-espana",
     category: "beca",
     countrySlug: "espana",
@@ -78,6 +117,10 @@ const open: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     levels: ["maestria"],
     areas: ["ingenieria", "sociales", "negocios", "derecho", "educacion"],
     fundingNote: "25 %, 50 % y hasta 100 % de la matrícula",
+    benefits: [
+      "100 %: 10 becas. 50 %: 490 becas. Las dos son para marketing, finanzas, economía, comunicación y tecnologías de la información.",
+      "25 %: 500 becas para educación y derecho.",
+    ],
     deadlineNote: UNCONFIRMED_DEADLINE,
     requirements: [
       "Título de tercer nivel registrado en la SENESCYT. Si es extranjero, apostillado o legalizado por vía consular.",
@@ -94,7 +137,7 @@ const open: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     sourceName: "UNEMI Posgrados",
     nationalities: ["EC"],
     sourceTier: "B",
-    lastVerified: VERIFIED,
+    lastVerified: REELS_CHECK,
   },
   {
     slug: "mas-de-2-000-becas-uees-para-ecuatorianos-as-en-espana",
@@ -104,15 +147,15 @@ const open: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     summary: "La Universidad Espíritu Santo (UEES) ofrece más de 2.000 becas a ecuatorianos que residen en España para cursos de formación continua, carreras en línea y maestrías.",
     level: "Formación continua, Pregrado y Maestría",
     levels: ["curso", "pregrado", "maestria"],
-    fundingNote: "Hasta el 80 %, según el programa",
+    fundingNote: "La página oficial no publica el porcentaje. Pide el precio final por escrito antes de aceptar",
     deadlineNote: UNCONFIRMED_DEADLINE,
     requirements: ["Ser ecuatoriano o ecuatoriana y residir en España."],
-    applicationUrl: "https://online.uees.edu.ec/espana/becas-embajada-ecuador-espana",
-    officialUrl: "https://online.uees.edu.ec/espana/becas-embajada-ecuador-espana",
+    applicationUrl: "https://online.uees.edu.ec/becas-ecuatorianos-en-exterior/becas-embajada-ecuador-espana/",
+    officialUrl: "https://online.uees.edu.ec/becas-ecuatorianos-en-exterior/becas-embajada-ecuador-espana/",
     sourceName: "Universidad Espíritu Santo (UEES)",
     nationalities: ["EC"],
     sourceTier: "B",
-    lastVerified: VERIFIED,
+    lastVerified: REELS_CHECK,
   },
   {
     slug: "100-becas-next-ibs-para-ecuatorianos-as",
@@ -204,26 +247,30 @@ const open: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     levels: ["pregrado"],
     areas: ["todas"],
     fundingNote: "25 %, 50 %, 75 % o 100 % de la matrícula",
-    deadlineNote:
-      "La convocatoria del periodo abril-agosto de 2026 cerró el 31 de marzo de 2026. La Embajada mantiene la beca en su listado de diciembre: consulta en el portal de la UTPL el plazo del próximo periodo.",
-    benefits: ["10 becas del 100 %, 20 del 75 %, 30 del 50 % y 90 del 25 % en la convocatoria de 2026."],
+    closingDate: "2027-04-04",
+    deadlineNote: "Para quienes entran por primera vez, en el periodo de abril a agosto de 2027.",
+    benefits: [
+      "25 % (90 becas): basta con cumplir los requisitos generales.",
+      "50 % (30 becas): si quien paga tus estudios está en desempleo y recibe un subsidio, o si la vivienda supone una carga económica.",
+      "75 % (20 becas): para grupos de atención prioritaria.",
+      "100 % (10 becas): para situaciones de vulnerabilidad económica y social.",
+    ],
     requirements: [
       "Ser ecuatoriano o ecuatoriana y residir en España.",
-      "Ser estudiante de nuevo ingreso en la UTPL y haber completado la inscripción.",
-      "La beca completa se reserva a situaciones de vulnerabilidad económica y social.",
+      "Ser estudiante de nuevo ingreso en una carrera en línea de la UTPL y haber completado la inscripción.",
+      "Tener título de bachiller ecuatoriano, o extranjero validado en Ecuador.",
     ],
     documents: [
-      "Solicitud firmada.",
-      "Justificante de residencia en España: NIE, DNI o empadronamiento.",
-      "Justificante de subsidios o pensiones, si los recibes.",
+      "Formulario de solicitud firmado, que se genera al registrarte.",
+      "Certificado de empadronamiento en España de los últimos dos meses.",
+      "Para el 50 %, el 75 % y el 100 %, un documento oficial que acredite tu situación.",
     ],
-    applicationUrl: "https://becas.utpl.edu.ec/beca-migrantes/",
-    officialUrl:
-      "https://www.cancilleria.gob.ec/espana/2026/03/18/beca-migrantes-utpl-abre-convocatoria-para-ecuatorianos-residentes-en-espana/",
-    sourceName: "Embajada del Ecuador en España",
+    applicationUrl: "https://becas.utpl.edu.ec/tipos-de-becas/migrantes-utpl",
+    officialUrl: "https://becas.utpl.edu.ec/tipos-de-becas/migrantes-utpl",
+    sourceName: "Universidad Técnica Particular de Loja (UTPL)",
     nationalities: ["EC"],
     sourceTier: "B",
-    lastVerified: VERIFIED,
+    lastVerified: REELS_CHECK,
   },
   {
     slug: "becas-aleph-marketing-politico-ecuatorianos-en-espana",
@@ -266,6 +313,7 @@ const open: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     fundingNote: "Cursos gratuitos o financiados en parte o por completo",
     deadlineNote: "La página no indica plazo. La inscripción se hace con el formulario de la propia web.",
     benefits: [
+      "Curso de inglés de nivel A1 con beca del 100 %.",
       "Cursos y talleres gratuitos o financiados.",
       "Orientación para homologar títulos en España.",
       "Acompañamiento en la búsqueda de empleo y el autoempleo.",
@@ -276,7 +324,7 @@ const open: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     sourceName: "Talentoteca, Fundación Universidad-Empresa",
     nationalities: ["EC"],
     sourceTier: "B",
-    lastVerified: VERIFIED,
+    lastVerified: REELS_CHECK,
   },
 ];
 
@@ -297,11 +345,20 @@ const past: typeof open = [
     levels: ["curso"],
     deadlineNote:
       "Sigue en el listado de la Embajada de diciembre de 2026, pero la página no publica plazo ni qué parte cubre la beca. Pregunta a Grupo Aranda antes de matricularte.",
+    benefits: [
+      "Certificados de Profesionalidad: 16, entre ellos cocina, repostería, estética, atención a personas dependientes, electricidad y almacén.",
+      "Grados Superiores: Marketing y Publicidad, Administración y Finanzas, y Dirección de Cocina.",
+      "Si llamas para informarte, di el código ECUEMBA y pregunta el precio final.",
+    ],
+    requirements: [
+      "Tener nacionalidad ecuatoriana y residir en España o en Ecuador.",
+      "Si lo quieres para el arraigo socioformativo: Grupo Aranda indica que sus certificados sirven para pedirlo, pero estudiar no basta. Consulta tu caso con un abogado o una ONG antes de pagar.",
+    ],
     applicationUrl: "https://grupoarandainternacional.com/visado-estudiante-espana/landing-ecuador/",
     nationalities: ["EC"],
     sourceName: "Grupo Aranda",
     sourceTier: "B",
-    lastVerified: VERIFIED,
+    lastVerified: REELS_CHECK,
   },
   {
     slug: "becas-talentum-ecuador-para-masteres-ucm",

@@ -10,8 +10,8 @@ export function Newsletter({ title, body, compact = false }: { title?: string; b
       <section className="border-t border-line">
         <div className="mx-auto grid max-w-page gap-x-16 px-6 py-14 lg:grid-cols-2 lg:py-16">
           <div>
-            <h2 className="text-3xl font-medium sm:text-4xl">Que la próxima beca te llegue al correo</h2>
-            <p className="mt-3 text-lg text-ink-muted">Una oportunidad nueva cada semana. Puedes darte de baja cuando quieras.</p>
+            <h2 className="text-3xl font-medium sm:text-4xl">Suscríbete para que no te pierdas ninguna beca</h2>
+            <p className="mt-3 text-lg text-ink-muted">Te escribo cada semana y, al confirmar, se te abren las becas de ventanilla.</p>
           </div>
           <NewsletterForm className="mt-6 lg:mt-1" />
         </div>
@@ -24,10 +24,10 @@ export function Newsletter({ title, body, compact = false }: { title?: string; b
       {isNewsletterEnabled ? (
         <>
           <h2 className="max-w-3xl text-4xl font-medium tracking-[-0.01em] sm:text-5xl">
-            {title || "Una oportunidad nueva cada semana, directo a tu correo."}
+            {title || "Suscríbete para que no te pierdas ninguna beca"}
           </h2>
           <p className="mt-4 text-lg text-ink-muted">
-            {body || "Sin spam, sin ruido. Puedes darte de baja cuando quieras."}
+            {body || "Hazte caminante: te escribo cada semana y, al confirmar, se te abren las becas de ventanilla, las que reservo para mi lista."}
           </p>
           <NewsletterForm />
         </>

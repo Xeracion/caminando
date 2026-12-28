@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CATEGORY_LABEL, FUNDING_LABEL, LEVEL_LABEL, type Country, type Opportunity, type OpportunityCategory } from "@/lib/types";
 import { formatClosingDate, formatShortDate } from "@/lib/dates";
 import { getLifecycle, type LifecycleStatus } from "@/lib/lifecycle";
+import { ReservedLine } from "./reserved-line";
 import { SaveButton } from "./save-button";
 import { ShareLink } from "./share-link";
 import { RichSummary } from "./rich-summary";
@@ -107,7 +108,11 @@ export function OpportunityRow({
             {o.title}
           </Link>
         </Heading>
-        {coverage ? (
+        {o.reserved ? (
+          <ReservedLine>
+            <RichSummary value={o.summary} className="mt-1.5 line-clamp-2 max-w-2xl" />
+          </ReservedLine>
+        ) : coverage ? (
           <p className="mt-1.5">{coverage}</p>
         ) : (
           <RichSummary value={o.summary} className="mt-1.5 line-clamp-2 max-w-2xl" />

@@ -235,12 +235,11 @@ const grants: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     summary:
       "Becas del Gobierno de Hungría para grados, maestrías y estancias sin titulación. Además de la solicitud en línea, hace falta la nominación de la entidad socia de tu país.",
     level: "Pregrado y maestría",
-    levels: ["pregrado", "maestria"],
+    levels: ["pregrado", "maestria", "doctorado"],
     fundingNote: "Matrícula, 43.700 HUF al mes, alojamiento y seguro",
     nationalities: "AR BO BR CL CO CR CU DO EC SV HN MX PA PY PE UY VE".split(" "),
     closingDate: "2027-02-01",
-    deadlineNote:
-      "El plazo se amplió del 15 de enero al 1 de febrero de 2027. La entidad socia de tu país puede pedir trámites propios.",
+    deadlineNote: "El plazo se amplió del 15 de enero al 1 de febrero de 2027. La entidad socia de tu país puede pedir trámites propios: en Ecuador, enviar los documentos al Ministerio de Educación antes del 18 de enero.",
     benefits: [
       "Matrícula gratuita.",
       "43.700 HUF al mes (unos 120 €), que cubren solo una parte del coste de vida.",

@@ -14,8 +14,10 @@ import { ReservedGrant } from "@/components/reserved-grant";
 import { SaveButton } from "@/components/save-button";
 import { ShareLink } from "@/components/share-link";
 import { RichSummary } from "@/components/rich-summary";
+import { Webinar } from "@/components/webinar";
 import { getOpportunities, getOpportunity } from "@/lib/data/opportunities";
 import { getCountries, getCountry } from "@/lib/data/countries";
+import { announcesWebinar, getNextWebinar } from "@/lib/data/webinar";
 import { findSimilarActive, isActiveOrClosing } from "@/lib/lifecycle";
 import { formatClosingDate } from "@/lib/dates";
 import { getAccessibleExternalLinkProps } from "@/lib/a11y";
@@ -78,6 +80,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
   const closed = !isActiveOrClosing(o);
   const similar = findSimilarActive(o, opportunities);
   const hubPath = CATEGORY_HUB_PATH[o.category];
+  const webinar = announcesWebinar(o) ? getNextWebinar() : null;
   const applyUrl = o.applicationUrl ?? o.officialUrl;
 
   return (
@@ -194,6 +197,15 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
             ) : null}
             <RichSummary value={o.summary} className="text-xl leading-relaxed" />
             {o.reserved ? <ReservedGrant slug={o.slug} /> : null}
+            {webinar ? (
+              <p className="mt-8 border-l-4 border-sun pl-5">
+                El {webinar.day} de {webinar.month} te explico gratis cómo se pide una beca, junto a la Embajada de Ecuador en
+                España.{" "}
+                <a href="#webinar" className="font-semibold text-navy-light underline underline-offset-4">
+                  Apúntate al webinar
+                </a>
+              </p>
+            ) : null}
             <PamNote note={o.pamNote} />
             <ListSection title="Qué cubre" items={o.benefits} />
             <ListSection title="Requisitos" items={o.requirements} />
@@ -230,7 +242,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ sl
           </section>
         ) : null}
       </div>
-      {o.category === "beca" && !o.reserved ? <Newsletter compact /> : null}
+      {webinar ? <Webinar /> : o.category === "beca" && !o.reserved ? <Newsletter compact /> : null}
     </main>
   );
 }

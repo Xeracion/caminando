@@ -8,7 +8,7 @@ export function Webinar() {
   const webinar = getNextWebinar();
   if (!webinar) return null;
   return (
-    <section className="border-y border-line-strong bg-surface-2">
+    <section id="webinar" className="scroll-mt-20 border-y border-line-strong bg-surface-2">
       <div className="mx-auto grid max-w-page gap-x-16 gap-y-12 px-6 py-12 lg:grid-cols-[1.35fr_1fr] lg:py-16">
         <div className="grid gap-x-8 gap-y-6 sm:grid-cols-[auto_1fr]">
           <p className="flex items-baseline gap-3 self-start border-t-4 border-sun pt-3 leading-none sm:block">

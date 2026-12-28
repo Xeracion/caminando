@@ -14,6 +14,12 @@ export const countries: Country[] = [
     tagline: "Universidades de investigación que financian el posgrado completo.",
   },
   {
+    slug: "argentina",
+    name: "Sudamérica",
+    region: "Argentina",
+    tagline: "Maestrías en línea en ciencias sociales con beca de la OEA.",
+  },
+  {
     slug: "australia",
     name: "Australia",
     region: "Oceanía",
@@ -38,10 +44,22 @@ export const countries: Country[] = [
     tagline: "Becas del Gobierno de Flandes y prácticas en las instituciones europeas.",
   },
   {
+    slug: "bolivia",
+    name: "Sudamérica",
+    region: "Bolivia",
+    tagline: "Maestría presencial en administración de empresas.",
+  },
+  {
     slug: "brasil",
     name: "Brasil",
     region: "Sudamérica",
     tagline: "Universidad pública gratuita, con plazas para el resto de América Latina.",
+  },
+  {
+    slug: "brunei",
+    name: "Asia",
+    region: "Brunéi",
+    tagline: "Maestrías con beca del Gobierno en sus universidades públicas.",
   },
   {
     slug: "bulgaria",
@@ -54,6 +72,12 @@ export const countries: Country[] = [
     name: "Canadá",
     region: "Norteamérica",
     tagline: "Becas de entrada para grado y programas completos de maestría.",
+  },
+  {
+    slug: "chile",
+    name: "Sudamérica",
+    region: "Chile",
+    tagline: "Doctorados con beca nacional, también para otros países de la OEA.",
   },
   {
     slug: "china",
@@ -74,10 +98,22 @@ export const countries: Country[] = [
     tagline: "Becas completas en universidades públicas, con pasajes y ayuda mensual.",
   },
   {
+    slug: "costa-rica",
+    name: "Centroamérica",
+    region: "Costa Rica",
+    tagline: "Maestría en paz y desarrollo en la universidad creada por Naciones Unidas.",
+  },
+  {
     slug: "dinamarca",
     name: "Dinamarca",
     region: "Europa",
     tagline: "Matrícula y ayuda mensual del Estado danés en algunas maestrías.",
+  },
+  {
+    slug: "ecuador",
+    name: "Sudamérica",
+    region: "Ecuador",
+    tagline: "Becas del Estado para estudiar una carrera, un posgrado o inglés en el país.",
   },
   {
     slug: "egipto",
@@ -140,6 +176,12 @@ export const countries: Country[] = [
     tagline: "Becas estatales para grados y maestrías, con nominación desde el país de origen.",
   },
   {
+    slug: "india",
+    name: "Asia",
+    region: "India",
+    tagline: "Cursos cortos con los gastos cubiertos para profesionales con experiencia.",
+  },
+  {
     slug: "indonesia",
     name: "Indonesia",
     region: "Asia",
@@ -150,6 +192,12 @@ export const countries: Country[] = [
     name: "Irlanda",
     region: "Europa",
     tagline: "El Gobierno y las universidades financian maestrías y doctorados.",
+  },
+  {
+    slug: "israel",
+    name: "Asia",
+    region: "Israel",
+    tagline: "Cursos cortos para profesionales sobre agricultura, ciudades y educación ambiental.",
   },
   {
     slug: "italia",
@@ -192,6 +240,12 @@ export const countries: Country[] = [
     name: "Nueva Zelanda",
     region: "Oceanía",
     tagline: "Doctorados pagados, con tres plazos al año.",
+  },
+  {
+    slug: "panama",
+    name: "Centroamérica",
+    region: "Panamá",
+    tagline: "Carreras y maestrías a distancia, en español.",
   },
   {
     slug: "polonia",

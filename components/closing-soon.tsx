@@ -23,11 +23,11 @@ export async function ClosingSoon() {
           className="h-28 w-23 shrink-0 [&_img]:origin-[52%_38%] [&_img]:scale-[1.75]"
         />
         <p className="leading-snug">
-          Te guía{" "}
+          Soy{" "}
           <Link href="/sobre-pam" className="font-semibold text-navy-light underline underline-offset-4">
             Pam Guerrero
           </Link>
-          , doctora en Turismo y ganadora de cinco becas.
+          , doctora en Turismo. Gané cinco becas y aquí te guío para buscar la tuya.
         </p>
       </div>
 

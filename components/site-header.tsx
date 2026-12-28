@@ -8,7 +8,7 @@ const NAV = [
   { href: "/guias", label: "Guías" },
   { href: "/recursos", label: "Recursos" },
   { href: "/historias", label: "Historias" },
-  { href: "/sobre-pam", label: "Sobre nosotros" },
+  { href: "/sobre-pam", label: "Sobre Pam" },
   { href: "/guardadas", label: "Guardadas" },
 ];
 

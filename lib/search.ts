@@ -1,6 +1,7 @@
 import { toPlainText } from "@portabletext/react";
 import { getLifecycle, isActiveOrClosing } from "./lifecycle";
 import { nationalityName } from "./nationalities";
+import { normalizeText, parseQuery, type Criterion } from "./search-terms";
 import {
   AREA_LABEL,
   CATEGORY_LABEL,
@@ -42,28 +43,13 @@ export function filtersToQuery(filters: Filters): string {
   return params.toString();
 }
 
-export function normalizeText(text: string): string {
-  return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-}
-
-// "beca de maestría en Alemania" should search for "maestria" and "alemania".
-const STOPWORDS = new Set(
-  "a al con de del el en la las los para por un una y o beca becas estudiar estudio estudios quiero".split(" "),
-);
-
-function toTerms(query: string): string[] {
-  return normalizeText(query)
-    .split(/[^a-z0-9ñ]+/)
-    .filter((t) => t && !STOPWORDS.has(t))
-    .map((t) => (t.length > 4 ? t.replace(/s$/, "") : t));
-}
-
-function searchableText(o: Opportunity, countryName: string): string {
+function searchableText(o: Opportunity, country?: Country): string {
   return normalizeText(
     [
       o.title,
       toPlainText(o.summary as Parameters<typeof toPlainText>[0]),
-      countryName,
+      country?.name,
+      country?.region,
       CATEGORY_LABEL[o.category],
       o.level,
       o.fundingNote,
@@ -81,9 +67,9 @@ function searchableText(o: Opportunity, countryName: string): string {
 /** true / false when the entry says so; null when it doesn't state that facet. */
 type Match = boolean | null;
 
-function matchList(values: string[] | undefined, wanted: string, wildcard?: string): Match {
+function matchList(values: string[] | undefined, wanted: string | string[], wildcard?: string): Match {
   if (!values?.length) return null;
-  return values.includes(wanted) || (wildcard !== undefined && values.includes(wildcard));
+  return values.some((v) => v === wildcard || (Array.isArray(wanted) ? wanted.includes(v) : v === wanted));
 }
 
 function matchNationality(o: Opportunity, code: string): Match {
@@ -100,10 +86,24 @@ function matchStatus(o: Opportunity, wanted: string | undefined, today: Date): M
   return (status === "por-cerrar" ? "abierta" : status) === wanted;
 }
 
+/** `text` starts and ends with a space, so words only match from their beginning. */
+const mentions = (text: string, { words }: Criterion) => words.some((w) => text.includes(` ${w}`));
+
+function matchCriterion(o: Opportunity, text: string, c: Criterion): Match {
+  if (mentions(text, c)) return true;
+  if (c.nationality) return matchNationality(o, c.nationality);
+  if (c.levels) return matchList(o.levels, c.levels);
+  if (c.areas) return matchList(o.areas, c.areas, "todas");
+  if (c.funding) return o.funding ? o.funding === c.funding : null;
+  return false;
+}
+
 export interface SearchResult {
   matches: Opportunity[];
   /** Fit every filter they have data for, but don't state at least one of them. */
   unconfirmed: Opportunity[];
+  /** Mention the words of the query themselves, not just a facet that covers them. */
+  named: Set<Opportunity>;
 }
 
 export function searchOpportunities(
@@ -112,19 +112,20 @@ export function searchOpportunities(
   filters: Filters,
   today: Date = new Date(),
 ): SearchResult {
-  const countryName = new Map(countries.map((c) => [c.slug, c.name]));
-  const terms = toTerms(filters.q ?? "");
-  const result: SearchResult = { matches: [], unconfirmed: [] };
+  const countryBySlug = new Map(countries.map((c) => [c.slug, c]));
+  const criteria = parseQuery(filters.q ?? "");
+  const result: SearchResult = { matches: [], unconfirmed: [], named: new Set() };
 
   for (const o of opportunities) {
     if (filters.categoria && o.category !== (filters.categoria as OpportunityCategory)) continue;
     if (filters.pais && o.countrySlug !== filters.pais) continue;
-    if (terms.length > 0) {
-      const text = searchableText(o, countryName.get(o.countrySlug) ?? "");
-      if (!terms.every((t) => text.includes(t))) continue;
-    }
 
     const checks: Match[] = [matchStatus(o, filters.estado, today)];
+    if (criteria.length > 0) {
+      const text = ` ${searchableText(o, countryBySlug.get(o.countrySlug))} `;
+      checks.push(...criteria.map((c) => matchCriterion(o, text, c)));
+      if (criteria.every((c) => mentions(text, c))) result.named.add(o);
+    }
     if (filters.nacionalidad) checks.push(matchNationality(o, filters.nacionalidad));
     if (filters.nivel) checks.push(matchList(o.levels, filters.nivel));
     if (filters.area) checks.push(matchList(o.areas, filters.area, "todas"));

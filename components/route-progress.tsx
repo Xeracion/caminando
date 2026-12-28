@@ -15,6 +15,7 @@ const LEVEL_PHRASE: Record<StudyLevel, string> = {
 const STATUS_WORD: Record<string, string> = { abierta: "abierta", proxima: "próxima", cerrada: "cerrada" };
 
 function headline(filters: Filters, total: number): string {
+  if (total === 0 && filters.q) return `Sin resultados para “${filters.q}”`;
   const plural = total === 1 ? "" : "s";
   const status = STATUS_WORD[filters.estado ?? ""];
   const what = [`beca${plural}`, status ? `${status}${plural}` : null, LEVEL_PHRASE[filters.nivel as StudyLevel]].filter(Boolean).join(" ");

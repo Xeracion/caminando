@@ -7,8 +7,8 @@ import { VisitCounter } from "@/components/stats/visit-counter";
 import { isStatsEnabled } from "@/lib/stats/store";
 import { fontVariables } from "../fonts";
 import "../globals.css";
+import { SITE_URL } from "@/lib/site";
 
-const SITE_URL = "https://caminando.lat";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

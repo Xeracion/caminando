@@ -25,7 +25,6 @@ const open: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     levels: ["pregrado", "maestria", "curso"],
     areas: ["ingenieria", "sociales", "negocios", "artes", "derecho"],
     fundingNote: "Porcentaje de cobertura no especificado",
-    closingDate: "2027-03-30",
     deadlineNote: UNCONFIRMED_DEADLINE,
     requirements: ["Ser parte de la comunidad ecuatoriana residente en España."],
     documents: [
@@ -54,7 +53,6 @@ const open: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     areas: ["negocios", "ingenieria"],
     funding: "parcial",
     fundingNote: "Hasta el 82 % del coste del programa",
-    closingDate: "2027-03-30",
     deadlineNote: UNCONFIRMED_DEADLINE,
     benefits: ["Hasta el 82 % del coste del programa.", "Precio final aproximado para la estudiante: 700 €."],
     requirements: [
@@ -80,7 +78,6 @@ const open: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     levels: ["maestria"],
     areas: ["ingenieria", "sociales", "negocios", "derecho", "educacion"],
     fundingNote: "25 %, 50 % y hasta 100 % de la matrícula",
-    closingDate: "2027-03-30",
     deadlineNote: UNCONFIRMED_DEADLINE,
     requirements: [
       "Título de tercer nivel registrado en la SENESCYT. Si es extranjero, apostillado o legalizado por vía consular.",
@@ -108,7 +105,6 @@ const open: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     level: "Formación continua, Pregrado y Maestría",
     levels: ["curso", "pregrado", "maestria"],
     fundingNote: "Hasta el 80 %, según el programa",
-    closingDate: "2027-03-30",
     deadlineNote: UNCONFIRMED_DEADLINE,
     requirements: ["Ser ecuatoriano o ecuatoriana y residir en España."],
     applicationUrl: "https://online.uees.edu.ec/espana/becas-embajada-ecuador-espana",
@@ -129,7 +125,6 @@ const open: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     areas: ["negocios"],
     funding: "parcial",
     fundingNote: "Hasta el 50 % de la matrícula",
-    closingDate: "2027-03-30",
     deadlineNote: UNCONFIRMED_DEADLINE,
     benefits: [
       "Hasta el 50 % de la matrícula.",
@@ -153,7 +148,6 @@ const open: (Omit<Opportunity, "summary"> & { summary: string })[] = [
     levels: ["pregrado", "maestria"],
     funding: "parcial",
     fundingNote: "Entre el 10 % y el 50 % de la matrícula",
-    closingDate: "2027-03-30",
     deadlineNote: UNCONFIRMED_DEADLINE,
     benefits: [
       "Grado presencial: 10 % con nota media de 8, 15 % con 9 y 30 % con 9,5.",

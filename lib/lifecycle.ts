@@ -67,6 +67,11 @@ export function sortByUrgency(opportunities: Opportunity[], today: Date = new Da
   );
 }
 
+/** Only takes people from one country, so it says little to a reader from any other. */
+export function isSingleNationality(o: Opportunity): boolean {
+  return !o.openToLatam && o.nationalities?.length === 1;
+}
+
 export function findSimilarActive(
   target: Opportunity,
   all: Opportunity[],
@@ -76,7 +81,8 @@ export function findSimilarActive(
   const score = (o: Opportunity) =>
     (o.countrySlug === target.countrySlug ? 2 : 0) +
     (o.category === target.category ? 2 : 0) +
-    (o.levels?.some((l) => target.levels?.includes(l)) ? 1 : 0);
+    (o.levels?.some((l) => target.levels?.includes(l)) ? 1 : 0) -
+    (isSingleNationality(o) && !(isSingleNationality(target) && o.nationalities![0] === target.nationalities![0]) ? 5 : 0);
   return all
     .filter((o) => o.slug !== target.slug && isActiveOrClosing(o, today))
     .sort((a, b) => score(b) - score(a))

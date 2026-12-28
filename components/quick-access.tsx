@@ -55,10 +55,15 @@ function countLabel(opportunities: Opportunity[], category: (typeof ITEMS)[numbe
 export async function QuickAccess() {
   const [opportunities, settings, stories] = await Promise.all([getOpportunities(), getSiteSettings(), getStories()]);
 
+  // Work and migration join once they have something to show. Until then the
+  // grants and stories have their own sections on this page.
+  const items = ITEMS.filter((item) => !item.category || opportunities.some((o) => o.category === item.category && isActiveOrClosing(o)));
+  if (!items.some((item) => item.category && item.category !== "beca")) return null;
+
   return (
     <section className="border-t border-line">
       <div className="mx-auto grid max-w-page gap-x-8 px-6 py-16 sm:grid-cols-2 sm:gap-y-12 lg:grid-cols-4">
-        {ITEMS.map((item) => {
+        {items.map((item) => {
           const image = cardImage(settings, item);
           return (
             <Link

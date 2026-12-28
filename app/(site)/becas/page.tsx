@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ByNationality } from "@/components/by-nationality";
+import { Newsletter } from "@/components/newsletter";
 import { NextSteps } from "@/components/next-steps";
 import { OpportunitiesExplorer } from "@/components/opportunities-explorer";
 import { getOpportunities } from "@/lib/data/opportunities";
@@ -59,6 +60,7 @@ export default async function BecasPage({ searchParams }: { searchParams: Search
           </dl>
         </section>
       </div>
+      <Newsletter compact />
       <ByNationality />
     </main>
   );

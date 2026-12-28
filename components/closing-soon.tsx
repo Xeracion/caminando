@@ -4,13 +4,13 @@ import { getCountries } from "@/lib/data/countries";
 import { getOpportunities } from "@/lib/data/opportunities";
 import { getSiteSettings } from "@/lib/data/site-settings";
 import { formatShortDate } from "@/lib/dates";
-import { getLifecycle, isActiveOrClosing, sortByUrgency } from "@/lib/lifecycle";
+import { getLifecycle, isActiveOrClosing, isSingleNationality, sortByUrgency } from "@/lib/lifecycle";
 
 /** Right under the route: who guides you, and the nearest deadlines for those who only want to look. */
 export async function ClosingSoon() {
   const [settings, opportunities, countries] = await Promise.all([getSiteSettings(), getOpportunities(), getCountries()]);
   const current = sortByUrgency(opportunities.filter((o) => o.category === "beca" && isActiveOrClosing(o)));
-  const dated = current.filter((o) => getLifecycle(o).daysLeft !== undefined).slice(0, 4);
+  const dated = current.filter((o) => getLifecycle(o).daysLeft !== undefined && !isSingleNationality(o)).slice(0, 4);
   const countryName = new Map(countries.map((c) => [c.slug, c.name]));
 
   return (

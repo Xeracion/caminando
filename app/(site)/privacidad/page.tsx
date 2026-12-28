@@ -91,7 +91,7 @@ export default function PrivacidadPage() {
       <h2>Cookies</h2>
       <p>
         Caminando.lat no usa cookies de publicidad ni de seguimiento, y por eso no te muestra un aviso para aceptarlas.
-        Solo utiliza el almacenamiento de tu navegador para recordar las becas que decides guardar.
+        Solo utiliza el almacenamiento de tu navegador para recordar las becas que decides guardar y, hasta que cierras la pestaña, tu última búsqueda.
         {describesStats
           ? " Las visitas se cuentan sin cookies. La única que existe es técnica y mantiene abierta la sesión de quien administra la web."
           : null}

@@ -5,10 +5,9 @@ import { OpportunityRow } from "@/components/opportunity-row";
 import { PageHeader } from "@/components/page-header";
 import { getCountries } from "@/lib/data/countries";
 import { getOpportunities } from "@/lib/data/opportunities";
-import { sortByUrgency } from "@/lib/lifecycle";
+import { isSingleNationality, sortByUrgency } from "@/lib/lifecycle";
 import { NATIONALITIES, nationalityPath, nationalitySlug } from "@/lib/nationalities";
 import { searchOpportunities } from "@/lib/search";
-import type { Opportunity } from "@/lib/types";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -38,10 +37,9 @@ export default async function NationalityPage({ params }: Params) {
   const [opportunities, countries] = await Promise.all([getOpportunities(), getCountries()]);
   const countryBySlug = new Map(countries.map((c) => [c.slug, c]));
   const { matches } = searchOpportunities(opportunities, countries, { categoria: "beca", nacionalidad: n.code });
-  const onlyThem = (o: Opportunity) => !o.openToLatam && o.nationalities?.length === 1;
   const groups = [
-    { title: `Solo para ${n.plural}`, list: sortByUrgency(matches.filter(onlyThem)) },
-    { title: "Abiertas también a otros países", list: sortByUrgency(matches.filter((o) => !onlyThem(o))) },
+    { title: `Solo para ${n.plural}`, list: sortByUrgency(matches.filter(isSingleNationality)) },
+    { title: "Abiertas también a otros países", list: sortByUrgency(matches.filter((o) => !isSingleNationality(o))) },
   ].filter((g) => g.list.length > 0);
 
   return (

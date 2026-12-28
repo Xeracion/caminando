@@ -211,7 +211,7 @@ export function RouteSteps({
             id="home-q"
             name="q"
             type="search"
-            placeholder="Universidad, programa o país"
+            placeholder="Carrera, universidad o país"
             className="w-full min-w-0 border border-paper/50 bg-transparent px-4 py-3 text-base text-paper placeholder:text-paper/80"
           />
           <button type="submit" className="border border-l-0 border-paper/50 px-4 font-semibold text-sun transition-colors hover:bg-sun hover:text-navy-deep">

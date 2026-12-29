@@ -1,8 +1,10 @@
 import { getOpportunities } from "@/lib/data/opportunities";
-import { isNewsletterEnabled, subscribe, type SubscriberProfile } from "@/lib/newsletter";
-import { describeProfile, parseProfile, profileQuery, recommend, recommendationLine } from "@/lib/recommend";
+import { isNewsletterEnabled, subscribe } from "@/lib/newsletter";
+import { parseProfile, recommend, type Profile } from "@/lib/recommend";
 import { isFlooding } from "@/lib/stats/throttle";
-import { openGrantsCookie, profilePass } from "@/lib/subscriber-access";
+import { openGrantsCookie } from "@/lib/subscriber-access";
+import { describeForKit } from "@/lib/subscriber-profile";
+import { sendWelcomeEmail } from "@/lib/welcome-email";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -12,13 +14,10 @@ const NAME = /^(?=.{1,30}$)\p{L}[\p{L}\p{M}'-]*(?: \p{L}[\p{L}\p{M}'-]*){0,2}$/u
 type Body = { email?: unknown; website?: unknown; name?: unknown; profile?: unknown };
 
 /** The grants are worked out again here, so the email never repeats text sent by the browser. */
-async function readProfile({ name, profile }: Body): Promise<SubscriberProfile | "invalid"> {
+function readProfile({ name, profile }: Body): { name: string; profile: Profile } | "invalid" {
   const answers = profile && typeof profile === "object" ? parseProfile(profile as Record<string, unknown>) : undefined;
   const cleanName = typeof name === "string" ? name.trim().replace(/\s+/g, " ").replace(/’/g, "'") : "";
-  if (!answers || !NAME.test(cleanName)) return "invalid";
-  const query = profileQuery(answers);
-  const grants = recommend(await getOpportunities(), answers).map((r) => recommendationLine(r));
-  return { name: cleanName, description: describeProfile(answers), query: `${query}&pase=${profilePass(query)}`, grants };
+  return answers && NAME.test(cleanName) ? { name: cleanName, profile: answers } : "invalid";
 }
 
 export async function POST(request: Request) {
@@ -32,11 +31,14 @@ export async function POST(request: Request) {
   const email = typeof body?.email === "string" ? body.email.trim() : "";
   if (email.length > 254 || !EMAIL.test(email)) return Response.json({ error: "email" }, { status: 400 });
 
-  const profile = body?.profile ? await readProfile(body) : undefined;
-  if (profile === "invalid") return Response.json({ error: "profile" }, { status: 400 });
+  const person = body?.profile ? readProfile(body) : undefined;
+  if (person === "invalid") return Response.json({ error: "profile" }, { status: 400 });
 
   // The same answer whether or not the address was already on the list, so nobody can find out who subscribes.
-  const ok = await subscribe(email, profile);
-  const headers: HeadersInit = ok && profile ? { "Set-Cookie": openGrantsCookie() } : {};
-  return Response.json({ ok }, { status: ok ? 200 : 502, headers });
+  const chosen = person ? recommend(await getOpportunities(), person.profile) : [];
+  const sent = await sendWelcomeEmail({ email, ...person }, chosen);
+  const ok = sent || (await subscribe(email, person && describeForKit(person.name, person.profile, chosen)));
+  const headers: HeadersInit = ok && person ? { "Set-Cookie": openGrantsCookie() } : {};
+  // Kit writes only once to each address; our own email reaches everyone.
+  return Response.json({ ok, onlyNew: !sent }, { status: ok ? 200 : 502, headers });
 }

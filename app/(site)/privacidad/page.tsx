@@ -4,6 +4,7 @@ import { LegalPage, OwnerDetails } from "@/components/legal-page";
 import { LEGAL_OWNER } from "@/lib/legal";
 import { isNewsletterEnabled } from "@/lib/newsletter";
 import { isStatsEnabled } from "@/lib/stats/store";
+import { sendsWelcomeEmail } from "@/lib/welcome-email";
 
 export const metadata: Metadata = {
   title: "Política de privacidad",
@@ -118,6 +119,12 @@ export default function PrivacidadPage() {
           <li>
             Upstash, Inc. (Estados Unidos), que almacena los totales de visitas.{" "}
             <a href="https://upstash.com/trust/privacy">Su política de privacidad</a>.
+          </li>
+        ) : null}
+        {describesNewsletter && sendsWelcomeEmail ? (
+          <li>
+            Resend (Plus Five Five, Inc., Estados Unidos), que envía el mensaje para confirmar tu correo.{" "}
+            <a href="https://resend.com/legal/privacy-policy">Su política de privacidad</a>.
           </li>
         ) : null}
         {describesNewsletter ? (

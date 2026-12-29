@@ -36,6 +36,11 @@ export function canSeeAllGrants(cookies: { get(name: string): { value: string } 
 export function openAccess(key: unknown): string | null {
   if (!process.env.KIT_API_KEY || typeof key !== "string") return null;
   if (!timingSafeEqual(createHash("sha256").update(key).digest(), KEY_HASH)) return null;
+  return accessCookie();
+}
+
+/** Only for someone who has just proved that the mailbox is theirs. */
+export function accessCookie(): string {
   const expires = String(Math.floor(Date.now() / 1000) + YEAR_S);
   const value = `${expires}.${sign(expires).toString("base64url")}`;
   return `${SUBSCRIBER_COOKIE}=${value}; Path=/; Max-Age=${YEAR_S}; SameSite=Lax; Secure`;

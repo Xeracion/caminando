@@ -36,7 +36,8 @@ export default async function MisBecasPage({ searchParams }: { searchParams: Pro
   const seesAll = !isNewsletterEnabled || canSeeAllGrants(jar, query, params.pase);
   const open = seesAll ? recommendations : openToAll(recommendations);
   const rest = recommendations.filter((r) => !open.includes(r));
-  const canSend = isNewsletterEnabled && total > 0 && !hasAccess(jar.get(SUBSCRIBER_COOKIE)?.value);
+  const confirmed = hasAccess(jar.get(SUBSCRIBER_COOKIE)?.value);
+  const canSend = isNewsletterEnabled && total > 0 && !confirmed;
   const address = `/mis-becas?${query}${params.pase === profilePass(query) ? `&pase=${params.pase}` : ""}`;
 
   return (
@@ -44,6 +45,11 @@ export default async function MisBecasPage({ searchParams }: { searchParams: Pro
       <RememberResults address={address} />
       <header className="on-navy bg-navy text-paper">
         <div className="mx-auto max-w-page px-6 pb-8 pt-7 sm:pb-12 sm:pt-12">
+          {confirmed && params.bienvenida ? (
+            <p role="status" className="mb-5 text-xl font-semibold text-sun">
+              ¡Ya eres caminante! Tu correo está confirmado.
+            </p>
+          ) : null}
           <h1 className="max-w-4xl text-[2.6rem] font-medium leading-[1.02] tracking-[-0.02em] sm:text-7xl">
             {total === 0 ? "Hoy no tengo una beca para ti" : total === 1 ? "Esta beca puede ser para ti" : `Estas ${total} becas pueden ser para ti`}
           </h1>
@@ -68,7 +74,7 @@ export default async function MisBecasPage({ searchParams }: { searchParams: Pro
         <div>
           <ol id="tus-becas" className="scroll-mt-24">
             {open.map((r) => (
-              <RecommendedGrant key={r.opportunity.slug} recommendation={r} country={countryBySlug.get(r.opportunity.countrySlug)} />
+              <RecommendedGrant key={r.opportunity.slug} confirmed={confirmed} recommendation={r} country={countryBySlug.get(r.opportunity.countrySlug)} />
             ))}
           </ol>
           {rest.length > 0 ? <MoreGrants countries={rest.map((r) => countryBySlug.get(r.opportunity.countrySlug)?.name ?? "")} /> : null}

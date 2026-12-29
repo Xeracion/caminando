@@ -6,7 +6,7 @@ import type { Recommendation } from "@/lib/recommend";
 import { FUNDING_LABEL, type Country } from "@/lib/types";
 
 /** One of the few grants chosen for someone: why it fits, what to check and the way to apply. */
-export function RecommendedGrant({ recommendation, country }: { recommendation: Recommendation; country?: Country }) {
+export function RecommendedGrant({ recommendation, country, confirmed }: { recommendation: Recommendation; country?: Country; confirmed: boolean }) {
   const { opportunity: o, reasons, checks } = recommendation;
   const date = dateColumn(o);
   return (
@@ -38,7 +38,7 @@ export function RecommendedGrant({ recommendation, country }: { recommendation: 
           <strong className="font-semibold text-ink">Comprueba:</strong> {checks.join(" ")}
         </p>
       ) : null}
-      {o.reserved ? (
+      {o.reserved && !confirmed ? (
         <p className="mt-3 pl-[1.6rem] font-semibold text-navy-light">Beca de ventanilla: verás todos los detalles al confirmar tu correo.</p>
       ) : null}
       <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">

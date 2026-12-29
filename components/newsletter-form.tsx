@@ -24,6 +24,7 @@ export function NewsletterForm({
   const router = useRouter();
   const [state, setState] = useState<"idle" | "again" | "sending" | "done" | "error">("idle");
   const [email, setEmail] = useState("");
+  const [onlyNew, setOnlyNew] = useState(true);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,6 +40,8 @@ export function NewsletterForm({
       // The server has just opened them all to this browser.
       router.refresh();
     }
+    const answer = (await response?.json().catch(() => null)) as { onlyNew?: boolean } | null | undefined;
+    setOnlyNew(answer?.onlyNew !== false);
     setEmail(String(data.get("email") ?? "").trim());
     setState(response?.ok ? "done" : "error");
   }
@@ -62,7 +65,7 @@ export function NewsletterForm({
   if (state === "done") {
     return (
       <div role="status" className={`${className} max-w-lg text-lg`}>
-        <SignupCelebration email={email} withGrants={Boolean(profile)} />
+        <SignupCelebration email={email} withGrants={Boolean(profile)} onlyNew={onlyNew} />
         {profile ? (
           <>
             <p className="font-semibold">¡Listo! Ya las ves todas aquí, y van de camino a tu correo.</p>
@@ -73,8 +76,8 @@ export function NewsletterForm({
           </>
         ) : (
           <p className="font-semibold">
-            Falta un paso: abre el correo que te acabo de enviar y confirma tu suscripción. Si no lo ves, mira en spam. Si ya
-            estabas en la lista, entra con el enlace de cualquiera de mis correos.
+            Falta un paso: abre el correo que te acabo de enviar y confirma tu suscripción. Si no lo ves, mira en spam.
+            {onlyNew ? " Si ya estabas en la lista, entra con el enlace de cualquiera de mis correos." : null}
           </p>
         )}
       </div>

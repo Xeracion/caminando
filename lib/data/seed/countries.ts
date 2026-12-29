@@ -1,5 +1,6 @@
 import type { Country } from "../../types";
 
+/** Each one needs its flag for the emails: public/images/correo/banderas/<slug>.png, 96 by 72. */
 export const countries: Country[] = [
   {
     slug: "alemania",

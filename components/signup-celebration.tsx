@@ -22,7 +22,7 @@ const CONFETTI = Array.from({ length: 56 }, (_, i) => ({
   color: COLORS[i % COLORS.length],
 }));
 /** Opens when someone leaves an email: a party, and the way to the message they still have to confirm. */
-export function SignupCelebration({ email, withGrants }: { email: string; withGrants: boolean }) {
+export function SignupCelebration({ email, withGrants, onlyNew }: { email: string; withGrants: boolean; onlyNew: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const domain = email.split("@")[1]?.toLowerCase() ?? "";
   const mailbox = MAILBOXES.find((m) => m.domains.test(domain));
@@ -61,7 +61,7 @@ export function SignupCelebration({ email, withGrants }: { email: string; withGr
               <span className="sr-only"> (se abre en una pestaña nueva)</span>
             </a>
           ) : null}
-          <p className="mt-4 text-ink-muted">Si no lo ves, mira en spam. Si ya estabas en mi lista, no te llegará otro.</p>
+          <p className="mt-4 text-ink-muted">Si no lo ves, mira en spam.{onlyNew ? " Si ya estabas en mi lista, no te llegará otro." : null}</p>
           <button
             type="button"
             onClick={() => {

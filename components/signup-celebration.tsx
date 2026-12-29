@@ -20,24 +20,7 @@ const CONFETTI = Array.from({ length: 56 }, (_, i) => ({
   drift: ((i * 71) % 160) - 80,
   turn: 240 + ((i * 97) % 500),
   color: COLORS[i % COLORS.length],
-  foot: i % 4 === 0,
 }));
-/** A walk from side to side: left foot, right foot. */
-const STEPS = Array.from({ length: 8 }, (_, i) => ({ left: 6 + i * 11.5, up: i % 2 === 0 }));
-
-function Footprint({ className, style }: { className?: string; style?: CSSProperties }) {
-  return (
-    <svg viewBox="0 0 24 40" fill="currentColor" className={className} style={style}>
-      <path d="M11 13c5 0 8 3 7.5 8-.3 3-2 4.5-2 7.5 0 4-1 8.5-5 8.5S6.5 33 6.5 29c0-3-2-5.5-2-9.5C4.5 15.5 7 13 11 13Z" />
-      <ellipse cx="5.2" cy="8.2" rx="2.9" ry="3.7" />
-      <ellipse cx="10.8" cy="6.3" rx="2" ry="2.7" />
-      <ellipse cx="15" cy="7.3" rx="1.7" ry="2.3" />
-      <ellipse cx="18.5" cy="9.6" rx="1.5" ry="2" />
-      <ellipse cx="21" cy="13" rx="1.3" ry="1.8" />
-    </svg>
-  );
-}
-
 /** Opens when someone leaves an email: a party, and the way to the message they still have to confirm. */
 export function SignupCelebration({ email, withGrants }: { email: string; withGrants: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -60,20 +43,11 @@ export function SignupCelebration({ email, withGrants }: { email: string; withGr
       className="m-auto w-[min(30rem,calc(100vw-2rem))] overflow-visible rounded-3xl bg-transparent text-ink backdrop:bg-navy-deep/75"
     >
       <div className="overflow-hidden rounded-3xl bg-paper text-center shadow-2xl">
-        <div aria-hidden="true" className="relative h-32 bg-navy text-sun">
-          {STEPS.map((step, i) => (
-            <Footprint
-              key={i}
-              className="celebration-step absolute h-11"
-              style={{ left: `${step.left}%`, top: step.up ? "22%" : "46%", rotate: "82deg", scale: step.up ? "1 1" : "-1 1", animationDelay: `${i * 0.18}s` }}
-            />
-          ))}
-        </div>
+        <h2 id="celebracion" className="text-balance bg-navy px-6 py-9 text-4xl font-medium leading-tight text-white sm:px-9">
+          ¡Ya casi eres caminante!
+        </h2>
         <div className="px-6 pb-7 pt-6 sm:px-9">
-          <h2 id="celebracion" className="text-balance text-4xl font-medium leading-tight">
-            ¡Ya casi eres caminante!
-          </h2>
-          <p className="mt-3 text-lg">
+          <p className="text-lg">
             Te he escrito a <strong className="font-semibold [overflow-wrap:anywhere]">{email}</strong>. Abre el correo y confirma: es el último paso.
           </p>
           {mailbox ? (
@@ -114,11 +88,7 @@ export function SignupCelebration({ email, withGrants }: { email: string; withGr
             "--drift": `${piece.drift}px`,
             "--turn": `${piece.turn}deg`,
           } as CSSProperties;
-          return piece.foot ? (
-            <Footprint key={i} className="celebration-piece absolute -top-10 h-7" style={style} />
-          ) : (
-            <span key={i} className="celebration-piece absolute -top-10 h-3.5 w-2 rounded-[2px] bg-current" style={style} />
-          );
+          return <span key={i} className="celebration-piece absolute -top-10 h-3.5 w-2 rounded-[2px] bg-current" style={style} />;
         })}
       </div>
     </dialog>

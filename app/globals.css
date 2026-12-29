@@ -46,21 +46,12 @@
 .celebration-piece {
   animation: celebration-fall linear both;
 }
-.celebration-step {
-  animation: celebration-step 0.35s ease-out both;
-}
 @keyframes celebration-fall {
   from {
     transform: translate(0, 0) rotate(0);
   }
   to {
     transform: translate(var(--drift), 110vh) rotate(var(--turn));
-  }
-}
-@keyframes celebration-step {
-  from {
-    opacity: 0;
-    transform: translateY(-0.4rem);
   }
 }
 
